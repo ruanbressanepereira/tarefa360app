@@ -24,12 +24,13 @@ const UsuarioAPI = {
         }
     },
 
-    async criarAsync(nome, email, senha) {
+    async criarAsync(nome, email, senha, tipoUsuario) {
         try {
             const usuarioCriar = {
                 Nome: nome,
                 Email: email,
-                Senha: senha
+                Senha: senha,
+                TipoUsuario: (Number)(tipoUsuario)
             };
             const response = await HTTPClient.post(`/Usuario/Criar`, usuarioCriar);
             return response.data;
