@@ -45,7 +45,8 @@ const UsuarioAPI = {
             const usuarioAtualizar = {
                 Id: id,
                 Nome: nome,
-                Email: email
+                Email: email,
+                TipoUsuario: (Number)(tipoUsuario)
             };
             const response = await HTTPClient.put(`/Usuario/Atualizar`, usuarioAtualizar)
             return response.data;
