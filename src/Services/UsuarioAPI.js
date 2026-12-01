@@ -41,13 +41,14 @@ const UsuarioAPI = {
         }
     },
 
-    async atualizarAsync(id, nome, email, tipoUsuario) {
+    async atualizarAsync(id, nome, email, tipoUsuario, senha) {
         try {
             const usuarioAtualizar = {
                 Id: id,
                 Nome: nome,
                 Email: email,
-                TipoUsuario: (Number)(tipoUsuario)
+                TipoUsuario: (Number)(tipoUsuario),
+                Senha: senha
             };
             const response = await HTTPClient.put(`/Usuario/Atualizar`, usuarioAtualizar)
             return response.data;

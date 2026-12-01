@@ -23,8 +23,13 @@ export function EditarUsuario() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         if (isFormValid()) {
-            await UsuarioAPI.atualizarAsync(id, nome, email, tipoUsuario);
+            try{
+            await UsuarioAPI.atualizarAsync(id, nome, email, tipoUsuario, senha);
             navigate('/usuarios')
+            }
+            catch {
+                alert("Um erro ocorreu ao atualizar o usuário(a senha está correta?)");
+            }
         } else {
             alert('Por favor, preencha todos os campos.');
         }
