@@ -8,6 +8,9 @@ import { EditarUsuario } from './Pages/EditarUsuario/EditarUsuario';
 import { Tarefas } from './Pages/Tarefas/Tarefas';
 import { NovaTarefa} from './Pages/NovaTarefa/NovaTarefa';
 import { EditarTarefa } from './Pages/EditarTarefa/EditarTarefa';
+import { Projetos } from './Pages/Projetos/Projetos';
+import { NovoProjeto } from './Pages/NovoProjeto/NovoProjeto';
+import { EditarProjeto } from './Pages/EditarProjeto/EditarProjeto';
 
 function App() {
   return (
@@ -20,6 +23,9 @@ function App() {
         <Route path='/tarefas' element={<Tarefas />} />
         <Route path='/tarefa/nova' element={<NovaTarefa />} />
         <Route path='/tarefa/editar' element={<EditarTarefa />} />
+        <Route path='/projetos' element={<Projetos />} />
+        <Route path='/projeto/novo' element={<NovoProjeto />} />
+        <Route path='/projeto/editar' element={<EditarProjeto />} />
       </Routes>
     </BrowserRouter>
   );
