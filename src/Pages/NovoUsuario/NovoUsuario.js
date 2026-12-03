@@ -36,7 +36,7 @@ export function NovoUsuario() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         if (isFormValid()) {
-            await UsuarioAPI.criarAsync(nome, email, senha);
+            await UsuarioAPI.criarAsync(nome, email, senha, tipoUsuario);
             navigate('/usuarios')
         } else {
             alert('Por favor, preencha todos os campos.');

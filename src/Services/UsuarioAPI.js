@@ -24,12 +24,13 @@ const UsuarioAPI = {
         }
     },
 
-    async criarAsync(nome, email, senha) {
+    async criarAsync(nome, email, senha, tipoUsuario) {
         try {
             const usuarioCriar = {
                 Nome: nome,
                 Email: email,
-                Senha: senha
+                Senha: senha,
+                TipoUsuario: (Number)(tipoUsuario)
             };
             const response = await HTTPClient.post(`/Usuario/Criar`, usuarioCriar);
             return response.data;
@@ -40,12 +41,14 @@ const UsuarioAPI = {
         }
     },
 
-    async atualizarAsync(id, nome, email, tipoUsuario) {
+    async atualizarAsync(id, nome, email, tipoUsuario, senha) {
         try {
             const usuarioAtualizar = {
                 Id: id,
                 Nome: nome,
-                Email: email
+                Email: email,
+                TipoUsuario: (Number)(tipoUsuario),
+                Senha: senha
             };
             const response = await HTTPClient.put(`/Usuario/Atualizar`, usuarioAtualizar)
             return response.data;
