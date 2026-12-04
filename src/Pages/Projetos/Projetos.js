@@ -8,11 +8,16 @@ import { useEffect, useState } from "react";
 import ProjetoAPI from "../../Services/ProjetoAPI";
 import Modal from "react-bootstrap/Modal";
 import Button from "react-bootstrap/Button";
+import { Form } from "react-bootstrap";
 
 export function Projetos() {
     const [projetos, setProjetos] = useState([]);
     const [mostrarModal, setMostrarModal] = useState(false);
     const [projetoSelecionado, setProjetoSelecionado] = useState(null);
+    const [listaOriginal, setListaOriginal] = useState([])
+    const [listaDeNomes, setListaDeNomes] = useState([]);
+    const [nome, setNome] = useState("");
+
 
     const handleClickDeletar = (projeto) => {
         setProjetoSelecionado(projeto);
@@ -39,10 +44,28 @@ export function Projetos() {
         try {
             const listaProjetos = await ProjetoAPI.listarAsync(true);
             setProjetos(listaProjetos);
+            setListaDeNomes(listaProjetos);
+            setListaOriginal(listaProjetos);
         } catch (error) {
             console.error("Erro ao carregar projetos:", error);
         }
     }
+
+    const handleBuscarPorNome = async (nomeBuscado) => {
+        setNome(nomeBuscado);
+
+        if (nomeBuscado == "") {
+            setListaDeNomes(listaOriginal);
+        }
+        else {
+            try {
+                const projetosEncontrados = await ProjetoAPI.buscarPorNomeAsync(nomeBuscado);
+                setListaDeNomes(projetosEncontrados ?? []);
+            } catch (error) {
+                console.error("Erro ao buscar projetos:", error);
+            }
+        }
+    };
 
     useEffect(() => {
         carregarProjetos();
@@ -56,34 +79,43 @@ export function Projetos() {
                         <h3>Projetos</h3>
                         <Link to="/projeto/novo" className={style.botao_novo}>+ Novo</Link>
                     </div>
+                    <Form>
+                        <Form.Group>
+                            <Form.Label>Nome</Form.Label>
+                            <Form.Control
+                                type="text"
+                                placeholder="Nome do projeto"
+                                value={nome}
+                                onChange={(e) => handleBuscarPorNome(e.target.value)}
+                            />
+                        </Form.Group>
+                    </Form>
 
-                    <div className={style.tabela}>
-                        <Table responsive>
-                            <thead className={style.tabela_cabecalho}>
-                                <tr>
-                                    <th>Nome</th>
-                                    <th>Descrição</th>
-                                    <th>Ações</th>
+                    <Table responsive>
+                        <thead className={style.tabela_cabecalho}>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Descrição</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody className={style.tabela_corpo}>
+                            {listaDeNomes.map((projeto) => (
+                                <tr key={projeto.id}>
+                                    <td>{projeto.nome}</td>
+                                    <td>{projeto.descricao}</td>
+                                    <td>
+                                        <Link to="/projeto/editar" state={projeto.id} className={style.botao_editar}>
+                                            <MdEdit />
+                                        </Link>
+                                        <button onClick={() => handleClickDeletar(projeto)} className={style.botao_deletar}>
+                                            <MdDelete />
+                                        </button>
+                                    </td>
                                 </tr>
-                            </thead>
-                            <tbody className={style.tabela_corpo}>
-                                {projetos.map((projeto) => (
-                                    <tr key={projeto.id}>
-                                        <td>{projeto.nome}</td>
-                                        <td>{projeto.descricao}</td>
-                                        <td>
-                                            <Link to="/projeto/editar" state={projeto.id} className={style.botao_editar}>
-                                                <MdEdit />
-                                            </Link>
-                                            <button onClick={() => handleClickDeletar(projeto)} className={style.botao_deletar}>
-                                                <MdDelete />
-                                            </button>
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </Table>
-                    </div>
+                            ))}
+                        </tbody>
+                    </Table>
 
                     <Modal show={mostrarModal} onHide={handleFecharModal}>
                         <Modal.Header closeButton>
