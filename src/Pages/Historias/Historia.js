@@ -66,12 +66,12 @@ function Historia() {
 
                         <tbody className={style.tabela_corpo}>
                             {historias.map((historia) => (
-                                <tr key={historia.Id}>
+                                <tr key={historia.id}>
                                     <td>{historia.nome}</td>
-                                    <td>{ProjetoAPI.obterAsync(historia.Id)}.Nome</td>
+                                    <td>{ProjetoAPI.obterAsync(historia.id)}.nome</td>
                                     <td>Em breve</td>
                                     <td>
-                                        <Link to="/historia/editar" state={historia.Id} className={style.botao_editar}>
+                                        <Link to="/historia/editar" state={historia.id} className={style.botao_editar}>
                                             <MdEdit />
                                         </Link>
                                         <button onClick={() => handleClickDeletar(historia)} className={style.botao_deletar}>
@@ -106,3 +106,5 @@ function Historia() {
     )
 
 }
+
+export default Historia;
