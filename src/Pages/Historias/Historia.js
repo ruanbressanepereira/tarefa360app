@@ -104,7 +104,6 @@ function Historia() {
             </TopBar>
         </SideBar >
     )
-
 }
 
 export default Historia;
