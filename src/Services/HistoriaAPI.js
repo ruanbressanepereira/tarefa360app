@@ -1,0 +1,58 @@
+import { HttpStatusCode } from "axios";
+import { HTTPClient } from "./Client";
+
+export default HistoriaAPI = {
+    async ListarHistorias (projetoId)
+    {
+        const response = await HTTPClient.get(`historia/Listar/${projetoId}`)
+        return response.data;
+    },
+
+    async ListarTodasHistorias (Ativo)
+    {
+        const response = await HTTPClient.get(`historia/ListarTodas/${Ativo}`)
+        return response.data;
+    },
+
+    async ObterHistoria (Id)
+    {
+        const response = await HTTPClient.get(`historia/obter/${Id}`)
+        return response.data;
+    },
+
+    async DeletarHistoria (Id)
+    {
+        const response = await HTTPClient.delete(`Historia/Deletar/${Id}`)
+        return response.data;
+    },
+
+    async AtualizarHistoria (id, nome, projetoId, estado)
+    {
+        const Historia = {
+            Id: id,
+            Nome: nome,
+            ProjetoId: projetoId,
+            Estado: estado
+        }
+
+        const response = await HTTPClient.put("Historia/atualizar", Historia);
+        return response.data;
+    },
+
+    async RestaurarHistoria (Id)
+    {
+        const response = await HTTPClient.put(`Historia/Restaurar/${Id}`)
+        return response.data;
+    },
+
+    async CriarHistoria (nome, projetoId, estado)
+    {
+        const Historia = {
+            Nome: nome,
+            ProjetoId: projetoId,
+            Estado: estado
+        }
+        const response = await HTTPClient.post(`Historia/criar`, Historia)
+        return response.data;
+    }
+}
