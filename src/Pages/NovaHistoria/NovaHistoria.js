@@ -51,7 +51,7 @@ function NovaHistoria() {
                         <Form.Label>Descrição</Form.Label>
                         <Form.Control
                             type="text"
-                            placeholder="Criar pagina de usuários"
+                            placeholder="Criar pagina de usuários, incluindo login, lista de usuários, perfis, etc."
                             name="descricao"
                             value={descricao}
                             onChange={(e) => (setDescricao(e.target.value))}
