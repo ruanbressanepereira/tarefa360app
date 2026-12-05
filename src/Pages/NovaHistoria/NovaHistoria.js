@@ -12,7 +12,7 @@ function NovaHistoria() {
     async function handleSubmit(e) {
         e.preventDefault;
         try {
-            await HistoriaAPI.CriarHistoria(nome, projetoId, /*descricao, */ 1);
+            await HistoriaAPI.CriarHistoria(nome, projetoId/*, descricao */);
         }
         catch (error) {
             console.error(`Um erro ocorreu ao tentar criar a história: ${error}`)

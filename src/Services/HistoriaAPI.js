@@ -45,12 +45,11 @@ export default HistoriaAPI = {
         return response.data;
     },
 
-    async CriarHistoria (nome, projetoId, estado)
+    async CriarHistoria (nome, projetoId)
     {
         const Historia = {
             Nome: nome,
-            ProjetoId: projetoId,
-            Estado: estado
+            ProjetoId: projetoId
         }
         const response = await HTTPClient.post(`Historia/criar`, Historia)
         return response.data;
