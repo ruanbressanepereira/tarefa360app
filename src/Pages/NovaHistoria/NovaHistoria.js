@@ -4,6 +4,7 @@ import { SideBar } from "../../Components/SideBar/SideBar";
 import { TopBar } from "../../Components/TopBar/TopBar";
 import { Button, Form } from "react-bootstrap";
 import ProjetoAPI from "../../Services/ProjetoAPI";
+import style from "./NovaHistoria.module.css";
 
 function NovaHistoria() {
     const [nome, setNome] = useState("");
@@ -21,22 +22,19 @@ function NovaHistoria() {
         }
     }
 
-    function validarFormulario()
-    {
+    function validarFormulario() {
         return nome && descricao && projetoId !== 0
     }
 
     useEffect(() => {
         async function carregarProjetos() {
 
-            try
-            {
-const listaProjetos = await ProjetoAPI.listarAsync(true);
-            setProjetos(listaProjetos);
-            setProjetoId(listaProjetos[0]?.id)
+            try {
+                const listaProjetos = await ProjetoAPI.listarAsync(true);
+                setProjetos(listaProjetos);
+                setProjetoId(listaProjetos[0]?.id)
             }
-            catch (error)
-            {
+            catch (error) {
                 console.error(`Erro ao carregar a história: ${error}`)
             }
         }
@@ -47,46 +45,51 @@ const listaProjetos = await ProjetoAPI.listarAsync(true);
     return (
         <SideBar>
             <TopBar>
-                <Form onSubmit={handleSubmit}>
-                    <Form.Group controlId="formNome" className="mb3">
-                        <Form.Label>Nome</Form.Label>
-                        <Form.Control
-                            type="text"
-                            placeholder="Criar pagina de usuários"
-                            name="nome"
-                            value={nome}
-                            onChange={(e) => (setNome(e.target.value))}
-                            required
-                        />
-                    </Form.Group>
+                <div className={style.pagina_conteudo}>
+                    <h3>Nova História</h3>
+                    <Form onSubmit={handleSubmit} className={style.form}>
+                        <Form.Group controlId="formNome" className="mb3">
+                            <Form.Label>Nome</Form.Label>
+                            <Form.Control
+                                type="text"
+                                placeholder="Criar pagina de usuários"
+                                name="nome"
+                                value={nome}
+                                onChange={(e) => (setNome(e.target.value))}
+                                required
+                            />
+                        </Form.Group>
 
-                    <Form.Group controlId="formProjetoId">
-                        <Form.Label>Projeto</Form.Label>
-                        <Form.Control
-                            as="select"
-                            name="projetoId"
-                            value={projetoId}
-                            onChange={(e) => (setProjetoId(e.target.value))}
-                            required
-                        >
-                            {projetos.map((projeto) => (<option value={projeto.id}>{projeto.nome}</option>))}
+                        <Form.Group controlId="formProjetoId">
+                            <Form.Label>Projeto</Form.Label>
+                            <Form.Control
+                                as="select"
+                                name="projetoId"
+                                value={projetoId}
+                                onChange={(e) => (setProjetoId(e.target.value))}
+                                required
+                            >
+                                {projetos.map((projeto) => (<option value={projeto.id}>{projeto.nome}</option>))}
                             </Form.Control>
-                    </Form.Group>
+                        </Form.Group>
 
-                    <Form.Group controlId="formDescricao">
-                        <Form.Label>Descrição</Form.Label>
-                        <Form.Control
-                            type="text"
-                            placeholder="Criar pagina de usuários, incluindo login, lista de usuários, perfis, etc."
-                            name="descricao"
-                            value={descricao}
-                            onChange={(e) => (setDescricao(e.target.value))}
-                            required
-                        />
-                    </Form.Group>
+                        <Form.Group controlId="formDescricao">
+                            <Form.Label>Descrição</Form.Label>
+                            <Form.Control
+                                type="text"
+                                placeholder="Criar pagina de usuários, incluindo login, lista de usuários, perfis, etc."
+                                name="descricao"
+                                value={descricao}
+                                onChange={(e) => (setDescricao(e.target.value))}
+                                required
+                            />
+                        </Form.Group>
+                        <div className={style.botao}>
+                            <Button type="submit" disabled={!validarFormulario()}>Criar</Button>
+                        </div>
+                    </Form>
 
-                    <Button type="submit" disabled={!validarFormulario()}>Criar</Button>
-                </Form>
+                </div>
             </TopBar>
         </SideBar>
     )
