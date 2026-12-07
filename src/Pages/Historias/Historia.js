@@ -4,15 +4,19 @@ import { TopBar } from "../../Components/TopBar/TopBar";
 import ProjetoAPI from "../../Services/ProjetoAPI";
 import HistoriaAPI from "../../Services/HistoriaAPI";
 import style from "./Historia.module.css"
+import Modal from "react-bootstrap/Modal";
+import Table from "react-bootstrap/esm/Table";
+import Button from "react-bootstrap/Button";
+import { MdEdit, MdDelete } from "react-icons/md"
 import { Link } from "react-router-dom";
 
 function Historia() {
     const [historias, setHistorias] = useState([])
+    const [projetos, setProjetos] = useState([])
     const [mostrarModal, setMostrarModal] = useState(false);
     const [historiaSelecionada, setHistoriaSelecionada] = useState(null)
 
-    handleClickDeletar = (historia) =>
-    {
+    const handleClickDeletar = (historia) => {
         setHistoriaSelecionada(historia)
         setMostrarModal(true);
     }
@@ -22,28 +26,29 @@ function Historia() {
         setHistoriaSelecionada(null);
     };
 
-    async function handleDeletar () {
-        try
-        {
+    async function handleDeletar() {
+        try {
             await HistoriaAPI.DeletarHistoria(historiaSelecionada.Id)
             setHistorias(historias.filter((historia) => (historia.Id !== historiaSelecionada.Id)))
         }
-        catch (error)
-        {
+        catch (error) {
             console.error(`Um erro ocorreu ao tentar deletar a história: ${error}`)
         }
     }
 
     async function CarregarHistorias() {
         try {
-            await setHistorias(HistoriaAPI.ListarTodasHistorias(true))
+            const historias2 = await HistoriaAPI.ListarTodasHistorias(true)
+            setHistorias(historias2)
+            const projetos2 = await ProjetoAPI.listarAsync(true)
+            await setProjetos(projetos2)
         }
         catch (error) {
             console.error(`Erro ocorreu ao tentar carregar histórias: ${error}`)
         }
     }
 
-    useEffect(() => { CarregarHistorias }, [])
+    useEffect(() => { CarregarHistorias(); }, [])
 
     return (
         < SideBar >
@@ -54,6 +59,7 @@ function Historia() {
                         <Link to='/historia/novo' className={style.botao_novo}>+ Nova</Link>
                     </div>
 
+                    <div className={style.tabela}>
                     <Table responsive>
                         <thead className={style.tabela_cabecalho}>
                             <tr>
@@ -62,14 +68,12 @@ function Historia() {
                                 <th>Descrição</th>
                             </tr>
                         </thead>
-
-
                         <tbody className={style.tabela_corpo}>
                             {historias.map((historia) => (
                                 <tr key={historia.id}>
                                     <td>{historia.nome}</td>
-                                    <td>{ProjetoAPI.obterAsync(historia.id)}.nome</td>
-                                    <td>Em breve</td>
+                                    <td>{projetos.filter(p => p.id === historia.projetoId)[0]?.nome}</td>
+                                    <td>{historia.descricao}</td>
                                     <td>
                                         <Link to="/historia/editar" state={historia.id} className={style.botao_editar}>
                                             <MdEdit />
@@ -79,10 +83,10 @@ function Historia() {
                                         </button>
                                     </td>
                                 </tr>
-                            ))
-                            }
-                        </tbody>
+                            ))}
+                        </tbody>    
                     </Table>
+                    </div>
 
                     <Modal show={mostrarModal} onHide={handleFecharModal}>
                         <Modal.Header closeButton>

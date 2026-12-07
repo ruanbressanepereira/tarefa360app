@@ -1,10 +1,15 @@
-import { HttpStatusCode } from "axios";
 import { HTTPClient } from "./Client";
 
-export default HistoriaAPI = {
+const HistoriaAPI = {
     async ListarHistorias (projetoId)
     {
         const response = await HTTPClient.get(`historia/Listar/${projetoId}`)
+        return response.data;
+    },
+
+    async ListarHistoriasInativas (projetoId)
+    {
+        const response = await HTTPClient.get(`historia/ListarInativo/${projetoId}`)
         return response.data;
     },
 
@@ -55,3 +60,5 @@ export default HistoriaAPI = {
         return response.data;
     }
 }
+
+export default HistoriaAPI
