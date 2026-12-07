@@ -28,8 +28,8 @@ function Historia() {
 
     async function handleDeletar() {
         try {
-            await HistoriaAPI.DeletarHistoria(historiaSelecionada.Id)
-            setHistorias(historias.filter((historia) => (historia.Id !== historiaSelecionada.Id)))
+            await HistoriaAPI.DeletarHistoria(historiaSelecionada.id)
+            setHistorias(historias.filter((historia) => (historia.id !== historiaSelecionada.id)))
         }
         catch (error) {
             console.error(`Um erro ocorreu ao tentar deletar a história: ${error}`)
