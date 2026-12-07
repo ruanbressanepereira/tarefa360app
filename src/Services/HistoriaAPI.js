@@ -50,11 +50,12 @@ const HistoriaAPI = {
         return response.data;
     },
 
-    async CriarHistoria (nome, projetoId)
+    async CriarHistoria (nome, projetoId, descricao)
     {
         const Historia = {
             Nome: nome,
-            ProjetoId: projetoId
+            ProjetoId: projetoId,
+            Descricao: descricao
         }
         const response = await HTTPClient.post(`Historia/criar`, Historia)
         return response.data;

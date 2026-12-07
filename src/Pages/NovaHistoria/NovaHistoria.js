@@ -2,22 +2,47 @@ import { useEffect, useState } from "react";
 import HistoriaAPI from "../../Services/HistoriaAPI";
 import { SideBar } from "../../Components/SideBar/SideBar";
 import { TopBar } from "../../Components/TopBar/TopBar";
-import { Form } from "react-bootstrap";
+import { Button, Form } from "react-bootstrap";
+import ProjetoAPI from "../../Services/ProjetoAPI";
 
 function NovaHistoria() {
     const [nome, setNome] = useState("");
+    const [projetos, setProjetos] = useState([]);
     const [descricao, setDescricao] = useState("");
     const [projetoId, setProjetoId] = useState(Number)
 
     async function handleSubmit(e) {
-        e.preventDefault;
+        e.preventDefault();
         try {
-            await HistoriaAPI.CriarHistoria(nome, projetoId/*, descricao */);
+            await HistoriaAPI.CriarHistoria(nome, projetoId, descricao);
         }
         catch (error) {
             console.error(`Um erro ocorreu ao tentar criar a história: ${error}`)
         }
     }
+
+    function validarFormulario()
+    {
+        return nome && descricao && projetoId !== 0
+    }
+
+    useEffect(() => {
+        async function carregarProjetos() {
+
+            try
+            {
+const listaProjetos = await ProjetoAPI.listarAsync(true);
+            setProjetos(listaProjetos);
+            setProjetoId(listaProjetos[0]?.id)
+            }
+            catch (error)
+            {
+                console.error(`Erro ao carregar a história: ${error}`)
+            }
+        }
+
+        carregarProjetos();
+    }, [])
 
     return (
         <SideBar>
@@ -36,15 +61,16 @@ function NovaHistoria() {
                     </Form.Group>
 
                     <Form.Group controlId="formProjetoId">
-                        <Form.Label>Id do projeto</Form.Label>
+                        <Form.Label>Projeto</Form.Label>
                         <Form.Control
-                            type="number"
-                            placeholder="1"
+                            as="select"
                             name="projetoId"
                             value={projetoId}
-                            onChange={(e)(setProjetoId(e.target.value))}
+                            onChange={(e) => (setProjetoId(e.target.value))}
                             required
-                        />
+                        >
+                            {projetos.map((projeto) => (<option value={projeto.id}>{projeto.nome}</option>))}
+                            </Form.Control>
                     </Form.Group>
 
                     <Form.Group controlId="formDescricao">
@@ -58,8 +84,12 @@ function NovaHistoria() {
                             required
                         />
                     </Form.Group>
+
+                    <Button type="submit" disabled={!validarFormulario()}>Criar</Button>
                 </Form>
             </TopBar>
         </SideBar>
     )
 }
+
+export default NovaHistoria;
