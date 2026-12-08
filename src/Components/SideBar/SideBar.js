@@ -3,6 +3,7 @@ import Logo from "../../Assets/LogoBranco.png";
 import { SideBarItem } from "../SideBarItem/SideBarItem";
 import { MdGroup } from "react-icons/md";
 import { BsCardChecklist } from "react-icons/bs";
+import { PiChartBarHorizontal } from "react-icons/pi";
 import { MdFolder } from "react-icons/md";
 
 
@@ -20,6 +21,7 @@ export function SideBar({children}) {
                     <SideBarItem texto="Usuarios" link="/usuarios" logo={<MdGroup />} />
                     <SideBarItem texto="Tarefas" link="/tarefas" logo={<BsCardChecklist />} />
                     <SideBarItem texto="Projetos" link="/projetos" logo={<MdFolder />} />
+                    <SideBarItem texto="Historias" link="/historias" logo={<PiChartBarHorizontal />} />
                 </div>
             </div>
             <div className={style.pagina_conteudo}>
