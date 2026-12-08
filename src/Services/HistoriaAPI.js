@@ -43,8 +43,8 @@ const HistoriaAPI = {
             Id: id,
             Nome: nome,
             Descricao: descricao,
-            ProjetoId: projetoId,
-            Estado: estado
+            ProjetoId: (Number) (projetoId),
+            Estado: (Number) (estado)
         }
 
         const response = await HTTPClient.put("Historia/atualizar", Historia);

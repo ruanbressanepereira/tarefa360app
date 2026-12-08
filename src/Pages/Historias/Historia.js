@@ -48,6 +48,7 @@ function Historia() {
         try {
             await HistoriaAPI.DeletarHistoria(historiaSelecionada.id)
             setHistorias(historias.filter((historia) => (historia.id !== historiaSelecionada.id)))
+            handleFecharModal()
         }
         catch (error) {
             console.error(`Um erro ocorreu ao tentar deletar a história: ${error}`)

@@ -5,17 +5,20 @@ import { TopBar } from "../../Components/TopBar/TopBar";
 import { Button, Form } from "react-bootstrap";
 import ProjetoAPI from "../../Services/ProjetoAPI";
 import style from "./NovaHistoria.module.css";
+import { useNavigate } from "react-router-dom";
 
 function NovaHistoria() {
     const [nome, setNome] = useState("");
     const [projetos, setProjetos] = useState([]);
     const [descricao, setDescricao] = useState("");
+    const navigate = useNavigate()
     const [projetoId, setProjetoId] = useState(Number)
 
     async function handleSubmit(e) {
         e.preventDefault();
         try {
             await HistoriaAPI.CriarHistoria(nome, projetoId, descricao);
+            navigate("/historias")
         }
         catch (error) {
             console.error(`Um erro ocorreu ao tentar criar a história: ${error}`)
@@ -23,7 +26,7 @@ function NovaHistoria() {
     }
 
     function validarFormulario() {
-        return nome && descricao && projetoId !== 0
+        return nome && descricao && projetoId !== null && projetoId !== undefined
     }
 
     useEffect(() => {
