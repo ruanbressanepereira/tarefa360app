@@ -1,0 +1,150 @@
+import Table from "react-bootstrap/esm/Table";
+import { Link } from "react-router-dom";
+import { SideBar } from "../../Components/SideBar/SideBar";
+import { TopBar } from "../../Components/TopBar/TopBar";
+import style from "./Sprints.module.css";
+import { MdEdit, MdDelete } from "react-icons/md";
+import { useEffect, useState } from "react";
+import SprintsAPI from "../../Services/SprintsAPI";
+import Modal from "react-bootstrap/Modal";
+import Button from "react-bootstrap/Button";
+import { Form } from "react-bootstrap";
+
+export function Sprints() {
+    const [sprints, setSprints] = useState([]);
+    const [mostrarModal, setMostrarModal] = useState(false);
+    const [sprintSelecionado, setSprintSelecionado] = useState(null);
+    const [listaOriginal, setListaOriginal] = useState([])
+    const [listaDeNomes, setListaDeNomes] = useState([]);
+    const [nome, setNome] = useState("");
+
+
+    const handleClickDeletar = (sprint) => {
+        setSprintSelecionado(sprint);
+        setMostrarModal(true);
+    };
+
+    const handleDeletar = async () => {
+        try {
+            await SprintsAPI.deletarAsync(sprintSelecionado.id);
+            setSprints(sprints.filter(u => u.id !== sprintSelecionado.id));
+        } catch (error) {
+            console.error("Erro ao deletar sprint:", error);
+        } finally {
+            handleFecharModal();
+        }
+    };
+
+    const handleFecharModal = () => {
+        setMostrarModal(false);
+        setSprintSelecionado(null);
+    };
+
+    async function carregarSprints() {
+        try {
+            const listaSprints = await SprintsAPI.listarAsync(true);
+            setSprints(listaSprints);
+            setListaDeNomes(listaSprints);
+            setListaOriginal(listaSprints);
+        } catch (error) {
+            console.error("Erro ao carregar sprints:", error);
+        }
+    }
+
+    const handleBuscarPorNome = async (nomeBuscado) => {
+        setNome(nomeBuscado);
+
+        if (!nomeBuscado) {
+            setListaDeNomes(listaOriginal);
+        }
+        else {
+            try {
+                const sprintsEncontrados = await SprintsAPI.buscarPorNomeAsync(nomeBuscado);
+                setListaDeNomes(sprintsEncontrados ?? []);
+            } catch (error) {
+                console.error("Erro ao buscar sprints:", error);
+            }
+        }
+    };
+
+    useEffect(() => {
+        carregarSprints();
+    }, []);
+
+    const formatarData = (data) => new Date(data).toLocaleDateString("pt-BR");
+
+    return (
+        <SideBar>
+            <TopBar>
+                <div className={style.pagina_conteudo}>
+                    <div className={style.pagina_cabecalho}>
+                        
+                        <div className={style.bloco_titulo}>
+                            <h3>Sprints</h3>
+
+                            <Form className={style.campo_busca}>
+                                <Form.Group>
+                                    <Form.Control
+                                        type="text"
+                                        placeholder="Nome da sprint"
+                                        value={nome}
+                                        onChange={(e) => handleBuscarPorNome(e.target.value)}
+                                    />
+                                </Form.Group>
+                            </Form>
+                        </div>
+
+
+                        <Link to="/sprints/nova" className={style.botao_novo}>+ Nova </Link>
+                    </div>
+
+
+                    <Table responsive>
+                        <thead className={style.tabela_cabecalho}>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Início</th>
+                                <th>Fim</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody className={style.tabela_corpo}>
+                            {listaDeNomes.map((sprint) => (
+                                <tr key={sprint.id}>
+                                    <td>{sprint.nome}</td>
+                                    <td>{formatarData(sprint.dataInicio)}</td>
+                                    <td>{formatarData(sprint.dataFim)}</td>
+                                    <td>
+                                        <Link to="/sprint/editar" state={sprint.id} className={style.botao_editar}>
+                                            <MdEdit />
+                                        </Link>
+                                        <button onClick={() => handleClickDeletar(sprint)} className={style.botao_deletar}>
+                                            <MdDelete />
+                                        </button>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </Table>
+
+                    <Modal show={mostrarModal} onHide={handleFecharModal}>
+                        <Modal.Header closeButton>
+                            <Modal.Title>Confirmar</Modal.Title>
+                        </Modal.Header>
+                        <Modal.Body>
+                            Tem certeza que deseja deletar a sprint {sprintSelecionado?.nome}?
+                        </Modal.Body>
+                        <Modal.Footer>
+                            <Button variant="secondary" onClick={handleFecharModal}>
+                                Cancelar
+                            </Button>
+                            <Button variant="danger" onClick={handleDeletar}>
+                                Deletar
+                            </Button>
+                        </Modal.Footer>
+                    </Modal>
+                </div>
+            </TopBar>
+        </SideBar>
+    );
+}

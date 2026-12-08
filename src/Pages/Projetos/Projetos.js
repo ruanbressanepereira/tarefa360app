@@ -54,7 +54,7 @@ export function Projetos() {
     const handleBuscarPorNome = async (nomeBuscado) => {
         setNome(nomeBuscado);
 
-        if (nomeBuscado == "") {
+        if (nomeBuscado == null) {
             setListaDeNomes(listaOriginal);
         }
         else {
