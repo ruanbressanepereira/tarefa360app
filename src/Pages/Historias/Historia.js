@@ -12,6 +12,7 @@ import { Link } from "react-router-dom";
 
 function Historia() {
     const [historias, setHistorias] = useState([])
+    const [listaOriginal, setListaOriginal] = useState([])
     const [projetos, setProjetos] = useState([])
     const [mostrarModal, setMostrarModal] = useState(false);
     const [historiaSelecionada, setHistoriaSelecionada] = useState(null)
@@ -24,6 +25,19 @@ function Historia() {
     const handleFecharModal = () => {
         setMostrarModal(false);
         setHistoriaSelecionada(null);
+    };
+
+    const handleBuscarPorNome = async (nomeBuscado) => {
+        if (nomeBuscado == "") {
+            setHistorias(listaOriginal);
+        }
+        else {
+            try {
+                setHistorias(listaOriginal.filter((lista) => (lista.nome.toLowerCase().includes(nomeBuscado.toLowerCase()))));
+            } catch (error) {
+                console.error("Erro ao buscar projetos:", error);
+            }
+        }
     };
 
     async function handleDeletar() {
