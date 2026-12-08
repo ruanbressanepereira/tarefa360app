@@ -7,6 +7,12 @@ const HistoriaAPI = {
         return response.data;
     },
 
+    async ListarEstadosValidos ()
+    {
+        const response = await HTTPClient.get(`historia/listarestados`);
+        return response.data;
+    },
+
     async ListarHistoriasInativas (projetoId)
     {
         const response = await HTTPClient.get(`historia/ListarInativo/${projetoId}`)
@@ -31,11 +37,12 @@ const HistoriaAPI = {
         return response.data;
     },
 
-    async AtualizarHistoria (id, nome, projetoId, estado)
+    async AtualizarHistoria (id, nome, descricao, projetoId, estado)
     {
         const Historia = {
             Id: id,
             Nome: nome,
+            Descricao: descricao,
             ProjetoId: projetoId,
             Estado: estado
         }
