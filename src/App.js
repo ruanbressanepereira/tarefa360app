@@ -14,6 +14,9 @@ import { EditarProjeto } from './Pages/EditarProjeto/EditarProjeto';
 import { Sprints } from './Pages/Sprints/Sprints'
 import { NovaSprint } from './Pages/NovaSprints/NovaSprint';
 import { EditarSprints} from './Pages/EditarSprints/EditarSprints';
+import Historia from './Pages/Historias/Historia';
+import NovaHistoria from './Pages/NovaHistoria/NovaHistoria';
+import { EditarHistoria } from './Pages/EditarHistoria/EditarHistoria';
 
 function App() {
   return (
@@ -32,6 +35,9 @@ function App() {
         <Route path='/sprints' element={<Sprints />} />
         <Route path='/sprints/nova' element={<NovaSprint />} />
         <Route path='/sprint/editar' element={<EditarSprints />} />
+        <Route path='/historias' element={<Historia />} />
+        <Route path='/historia/novo' element={<NovaHistoria />} />
+        <Route path='/historia/editar' element={<EditarHistoria />} />
       </Routes>
     </BrowserRouter>
   );

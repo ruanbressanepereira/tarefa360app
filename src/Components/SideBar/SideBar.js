@@ -1,9 +1,8 @@
 import style from "./SideBar.module.css";
 import Logo from "../../Assets/LogoBranco.png";
 import { SideBarItem } from "../SideBarItem/SideBarItem";
-import { MdGroup, MdOutlineInbox } from "react-icons/md";
-import { BsCardChecklist } from "react-icons/bs";
-import { MdFolder } from "react-icons/md";
+import { MdOutlineInbox } from "react-icons/md";
+import { PiChartBarHorizontal } from "react-icons/pi";
 import { LuFileCheck, LuRotateCcw, LuUsers } from "react-icons/lu";
 import { FaArrowsRotate } from "react-icons/fa6";
 
@@ -22,6 +21,7 @@ export function SideBar({ children }) {
                 <div className={style.sidebar_corpo}>
                     <SideBarItem texto="Usuarios" link="/usuarios" logo={<LuUsers />} />
                     <SideBarItem texto="Projetos" link="/projetos" logo={<MdOutlineInbox />} />
+                    <SideBarItem texto="Historias" link="/historias" logo={<PiChartBarHorizontal />} />
                     <SideBarItem texto="Tarefas" link="/tarefas" logo={<LuFileCheck />} />
                     <SideBarItem texto="Sprints" link="/sprints" logo={<FaArrowsRotate />} />
                 </div>
