@@ -31,33 +31,34 @@
     }
 }
 
+
 .pagina_cabecalho {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 16px;
-
-    & .botao_novo {
-        text-decoration: none;
-        color: #ffffff;
-        padding: 10px 20px;
-        border-radius: 10px;
-        background-color: #f08830;
-        white-space: nowrap;
-    }
+    align-items: center;
+    margin-bottom: 20px;
 }
 
-.bloco_titulo {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
 
-    & h3 {
-        margin-top: -25px;
-    }
+.botao_novo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 24px;
+    border-radius: 6px;
+    background-color: #f08830;
+
+    color: #ffffff;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
 .campo_busca {
-    width: 320px;
-    max-width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 250px;
+    margin-top: 30px;
 }
+
