@@ -9,8 +9,10 @@ import Table from "react-bootstrap/esm/Table";
 import Button from "react-bootstrap/Button";
 import { MdEdit, MdDelete } from "react-icons/md"
 import { Link } from "react-router-dom";
+import { Form } from "react-bootstrap";
 
 function Historia() {
+    const [nome, setNome] = useState("");
     const [historias, setHistorias] = useState([])
     const [listaOriginal, setListaOriginal] = useState([])
     const [projetos, setProjetos] = useState([])
@@ -28,6 +30,8 @@ function Historia() {
     };
 
     const handleBuscarPorNome = async (nomeBuscado) => {
+        setNome(nomeBuscado)
+
         if (nomeBuscado == "") {
             setHistorias(listaOriginal);
         }
@@ -54,6 +58,7 @@ function Historia() {
         try {
             const historias2 = await HistoriaAPI.ListarTodasHistorias(true)
             setHistorias(historias2)
+            setListaOriginal(historias2)
             const projetos2 = await ProjetoAPI.listarAsync(true)
             await setProjetos(projetos2)
         }
@@ -72,6 +77,18 @@ function Historia() {
                         <h3>Historias</h3>
                         <Link to='/historia/novo' className={style.botao_novo}>+ Nova</Link>
                     </div>
+
+                    <Form>
+                        <Form.Group>
+                            <Form.Label>Nome</Form.Label>
+                            <Form.Control
+                                type="text"
+                                placeholder="Nome da história"
+                                value={nome}
+                                onChange={(e) => handleBuscarPorNome(e.target.value)}
+                            />
+                        </Form.Group>
+                    </Form>
 
                     <div className={style.tabela}>
                     <Table responsive>
