@@ -8,12 +8,17 @@ import { useEffect, useState } from "react";
 import TarefaAPI from "../../Services/TarefaAPI";
 import Modal from "react-bootstrap/Modal";
 import Button from "react-bootstrap/Button";
+import { Form } from "react-bootstrap";
 
 
 export function Tarefas() {
     const [tarefas, setTarefas] = useState([]);
+    const [busca, setBusca] = useState("");
     const [mostrarModal, setMostrarModal] = useState(false);
     const [tarefaSelecionada, setTarefaSelecionada] = useState(null);
+    const tarefasFiltradas = tarefas.filter((tarefa) =>
+        tarefa.nome.toLowerCase().includes(busca.trim().toLowerCase())
+    );
 
     const handleClickDeletarTarefa = (tarefa) => {
         setTarefaSelecionada(tarefa)
@@ -62,6 +67,18 @@ export function Tarefas() {
                         <Link to='/tarefa/nova' className={style.botao_novo}>+ Nova</Link>
                     </div>
 
+                    <Form>
+                        <Form.Group>
+                            <Form.Label>Nome</Form.Label>
+                            <Form.Control
+                                type="text"
+                                placeholder="Nome da tarefa"
+                                value={busca}
+                                onChange={(e) => setBusca(e.target.value)}
+                            />
+                        </Form.Group>
+                    </Form>
+
                     <div className={style.tabela}>
                         <Table responsive>
                             <thead className={style.tabela_cabecalho}>
@@ -72,7 +89,7 @@ export function Tarefas() {
                                 </tr>
                             </thead>
                             <tbody className={style.tabela_corpo}>
-                                {tarefas.map((tarefa) => (
+                                {tarefasFiltradas.map((tarefa) => (
                                     <tr key={tarefa.id}>
                                         <td>{tarefa.nome}</td>
                                         <td>{tarefa.completa ? "Sim" : "Não"}</td>
