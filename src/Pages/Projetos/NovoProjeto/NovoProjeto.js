@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { SideBar } from "../../Components/SideBar/SideBar";
-import { TopBar } from "../../Components/TopBar/TopBar";
+import { SideBar } from "../../../Components/SideBar/SideBar";
+import { TopBar } from "../../../Components/TopBar/TopBar";
 import style from "./NovoProjeto.module.css";
 import { useNavigate } from "react-router-dom";
-import ProjetoAPI from "../../Services/ProjetoAPI";
+import ProjetoAPI from "../../../Services/ProjetoAPI";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import { BsCloudCheckFill } from "react-icons/bs";

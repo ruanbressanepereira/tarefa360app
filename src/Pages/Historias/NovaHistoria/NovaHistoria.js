@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import HistoriaAPI from "../../Services/HistoriaAPI";
-import { SideBar } from "../../Components/SideBar/SideBar";
-import { TopBar } from "../../Components/TopBar/TopBar";
+import HistoriaAPI from "../../../Services/HistoriaAPI";
+import { SideBar } from "../../../Components/SideBar/SideBar";
+import { TopBar } from "../../../Components/TopBar/TopBar";
 import { Button, Form } from "react-bootstrap";
-import ProjetoAPI from "../../Services/ProjetoAPI";
+import ProjetoAPI from "../../../Services/ProjetoAPI";
 import style from "./NovaHistoria.module.css";
 import { useNavigate } from "react-router-dom";
 

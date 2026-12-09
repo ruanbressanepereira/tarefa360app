@@ -1,11 +1,11 @@
 import Table from "react-bootstrap/esm/Table";
 import { Link } from "react-router-dom";
-import { SideBar } from "../../Components/SideBar/SideBar";
-import { TopBar } from "../../Components/TopBar/TopBar";
+import { SideBar } from "../../../Components/SideBar/SideBar";
+import { TopBar } from "../../../Components/TopBar/TopBar";
 import style from "./Projetos.module.css";
 import { MdEdit, MdDelete } from "react-icons/md";
 import { useEffect, useState } from "react";
-import ProjetoAPI from "../../Services/ProjetoAPI";
+import ProjetoAPI from "../../../Services/ProjetoAPI";
 import Modal from "react-bootstrap/Modal";
 import Button from "react-bootstrap/Button";
 import { Form } from "react-bootstrap";

@@ -2,18 +2,18 @@
 import './App.css';
 import {BrowserRouter, Route, Routes} from 'react-router-dom';
 import { Home } from './Pages/Home/Home';
-import { Usuarios } from './Pages/Usuarios/Usuarios';
-import { NovoUsuario } from './Pages/NovoUsuario/NovoUsuario';
-import { EditarUsuario } from './Pages/EditarUsuario/EditarUsuario';
-import { Tarefas } from './Pages/Tarefas/Tarefas';
-import { NovaTarefa} from './Pages/NovaTarefa/NovaTarefa';
-import { EditarTarefa } from './Pages/EditarTarefa/EditarTarefa';
-import { Projetos } from './Pages/Projetos/Projetos';
-import { NovoProjeto } from './Pages/NovoProjeto/NovoProjeto';
-import { EditarProjeto } from './Pages/EditarProjeto/EditarProjeto';
-import Historia from './Pages/Historias/Historia';
-import NovaHistoria from './Pages/NovaHistoria/NovaHistoria';
-import { EditarHistoria } from './Pages/EditarHistoria/EditarHistoria';
+import { Usuarios } from './Pages/Usuarios/ListarUsuarios/Usuarios';
+import { NovoUsuario } from './Pages/Usuarios/NovoUsuario/NovoUsuario';
+import { EditarUsuario } from './Pages/Usuarios/EditarUsuario/EditarUsuario';
+import { Tarefas } from './Pages/Tarefas/ListarTarefas/Tarefas';
+import { NovaTarefa} from './Pages/Tarefas/NovaTarefa/NovaTarefa';
+import { EditarTarefa } from './Pages/Tarefas/EditarTarefa/EditarTarefa';
+import { Projetos } from './Pages/Projetos/ListarProjetos/Projetos';
+import { NovoProjeto } from './Pages/Projetos/NovoProjeto/NovoProjeto';
+import { EditarProjeto } from './Pages/Projetos/EditarProjeto/EditarProjeto';
+import Historia from './Pages/Historias/ListarHistorias/Historia';
+import NovaHistoria from './Pages/Historias/NovaHistoria/NovaHistoria';
+import { EditarHistoria } from './Pages/Historias/EditarHistoria/EditarHistoria';
 
 function App() {
   return (
