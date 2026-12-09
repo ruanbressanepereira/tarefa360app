@@ -23,18 +23,6 @@ const ProjetoAPI = {
         }
     },
 
-    async buscarPorNomeAsync(nome){
-        try{
-            const response = await HTTPClient.get(`/Projeto/BuscarPorNome/${nome}`)
-            return response.data
-        }
-        catch(error)
-        {
-            console.error("Erro ao buscar nome: ", error)
-            throw error
-        }
-    },
-
     async criarAsync(nome, descricao) {
         try {
             const projetoCriar = {
