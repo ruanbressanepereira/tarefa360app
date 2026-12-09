@@ -11,6 +11,9 @@ import { EditarTarefa } from './Pages/EditarTarefa/EditarTarefa';
 import { Projetos } from './Pages/Projetos/Projetos';
 import { NovoProjeto } from './Pages/NovoProjeto/NovoProjeto';
 import { EditarProjeto } from './Pages/EditarProjeto/EditarProjeto';
+import Historia from './Pages/Historias/Historia';
+import NovaHistoria from './Pages/NovaHistoria/NovaHistoria';
+import { EditarHistoria } from './Pages/EditarHistoria/EditarHistoria';
 
 function App() {
   return (
@@ -26,6 +29,9 @@ function App() {
         <Route path='/projetos' element={<Projetos />} />
         <Route path='/projeto/novo' element={<NovoProjeto />} />
         <Route path='/projeto/editar' element={<EditarProjeto />} />
+        <Route path='/historias' element={<Historia />} />
+        <Route path='/historia/novo' element={<NovaHistoria />} />
+        <Route path='/historia/editar' element={<EditarHistoria />} />
       </Routes>
     </BrowserRouter>
   );

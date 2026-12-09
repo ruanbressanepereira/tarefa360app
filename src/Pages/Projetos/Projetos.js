@@ -14,7 +14,6 @@ export function Projetos() {
     const [projetos, setProjetos] = useState([]);
     const [mostrarModal, setMostrarModal] = useState(false);
     const [projetoSelecionado, setProjetoSelecionado] = useState(null);
-    const [listaOriginal, setListaOriginal] = useState([])
     const [listaDeNomes, setListaDeNomes] = useState([]);
     const [nome, setNome] = useState("");
 
@@ -32,6 +31,7 @@ export function Projetos() {
     const handleDeletar = async () => {
         try {
             await ProjetoAPI.deletarAsync(projetoSelecionado.id);
+            setListaDeNomes(projetos.filter(projeto => projeto.id !== projetoSelecionado.id));
             setProjetos(projetos.filter(projeto => projeto.id !== projetoSelecionado.id));
         } catch (error) {
             console.error("Erro ao deletar projeto:", error);
@@ -45,7 +45,6 @@ export function Projetos() {
             const listaProjetos = await ProjetoAPI.listarAsync(true);
             setProjetos(listaProjetos);
             setListaDeNomes(listaProjetos);
-            setListaOriginal(listaProjetos);
         } catch (error) {
             console.error("Erro ao carregar projetos:", error);
         }
@@ -55,12 +54,11 @@ export function Projetos() {
         setNome(nomeBuscado);
 
         if (nomeBuscado == "") {
-            setListaDeNomes(listaOriginal);
+            setListaDeNomes(projetos);
         }
         else {
             try {
-                const projetosEncontrados = await ProjetoAPI.buscarPorNomeAsync(nomeBuscado);
-                setListaDeNomes(projetosEncontrados ?? []);
+                setListaDeNomes(projetos.filter((lista) => (lista.nome.toLowerCase().includes(nomeBuscado.toLowerCase()))));
             } catch (error) {
                 console.error("Erro ao buscar projetos:", error);
             }
