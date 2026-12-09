@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { SideBar } from "../../Components/SideBar/SideBar";
-import { TopBar } from "../../Components/TopBar/TopBar";
-import ProjetoAPI from "../../Services/ProjetoAPI";
-import HistoriaAPI from "../../Services/HistoriaAPI";
+import { SideBar } from "../../../Components/SideBar/SideBar";
+import { TopBar } from "../../../Components/TopBar/TopBar";
+import ProjetoAPI from "../../../Services/ProjetoAPI";
+import HistoriaAPI from "../../../Services/HistoriaAPI";
 import style from "./Historia.module.css"
 import Modal from "react-bootstrap/Modal";
 import Table from "react-bootstrap/esm/Table";
@@ -32,7 +32,7 @@ function Historia() {
     const handleBuscarPorNome = async (nomeBuscado) => {
         setNome(nomeBuscado)
 
-        if (nomeBuscado == null) {
+        if (nomeBuscado ==="") {
             setHistorias(listaOriginal);
         }
         else {

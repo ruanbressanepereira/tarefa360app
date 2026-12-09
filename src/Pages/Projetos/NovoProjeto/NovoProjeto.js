@@ -1,15 +1,16 @@
 import { useState } from "react";
-import { SideBar } from "../../Components/SideBar/SideBar";
-import { TopBar } from "../../Components/TopBar/TopBar";
-import style from "./NovaTarefa.module.css";
+import { SideBar } from "../../../Components/SideBar/SideBar";
+import { TopBar } from "../../../Components/TopBar/TopBar";
+import style from "./NovoProjeto.module.css";
 import { useNavigate } from "react-router-dom";
-import TarefaAPI from "../../Services/TarefaAPI";
+import ProjetoAPI from "../../../Services/ProjetoAPI";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import { IoMdSave } from "react-icons/io";
 
-export function NovaTarefa() {
-    const [nome, setNome] = useState('');
+export function NovoProjeto() {
+    const [nome, setNome] = useState("");
+    const [descricao, setDescricao] = useState("");
     const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
@@ -18,31 +19,27 @@ export function NovaTarefa() {
         if (!isFormValid()) return;
 
         try {
-            await TarefaAPI.criarTarefaAsync(nome.trim());
-            navigate('/tarefas');
-        }
-        catch (error) {
-            console.error('Erro ao criar tarefa:', error);
+            await ProjetoAPI.criarAsync(nome.trim(), descricao.trim());
+            navigate("/projetos");
+        } catch (error) {
+            console.error("Erro ao criar projeto:", error);
         }
     };
 
-    const isFormValid = () => {
-        return nome.trim() !== '';
-    };
-
+    const isFormValid = () => nome.trim() !== "";
 
     return (
         <SideBar>
             <TopBar>
                 <div className={style.pagina_conteudo}>
-                    <h3>Nova Tarefa</h3>
+                    <h3>Novo Projeto</h3>
 
                     <Form onSubmit={handleSubmit}>
                         <Form.Group controlId="formNome" className="mb-3">
                             <Form.Label>Nome</Form.Label>
                             <Form.Control
                                 type="text"
-                                placeholder="Digite o nome da tarefa"
+                                placeholder="Digite o nome do projeto"
                                 name="nome"
                                 value={nome}
                                 onChange={(e) => setNome(e.target.value)}
@@ -50,15 +47,24 @@ export function NovaTarefa() {
                             />
                         </Form.Group>
 
+                        <Form.Group controlId="formDescricao" className="mb-3">
+                            <Form.Label>Descrição</Form.Label>
+                            <Form.Control
+                                as="textarea"
+                                rows={3}
+                                placeholder="Digite a descrição do projeto"
+                                name="descricao"
+                                value={descricao}
+                                onChange={(e) => setDescricao(e.target.value)}
+                            />
+                        </Form.Group>
 
                         <Button variant="primary" type="submit" disabled={!isFormValid()}>
                             <IoMdSave /> Salvar
                         </Button>
-
                     </Form>
                 </div>
             </TopBar>
         </SideBar>
     );
 }
-

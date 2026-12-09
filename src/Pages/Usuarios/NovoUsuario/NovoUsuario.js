@@ -1,75 +1,58 @@
-import { useLocation, useNavigate } from "react-router-dom";
-import { SideBar } from "../../Components/SideBar/SideBar";
-import { TopBar } from "../../Components/TopBar/TopBar";
-import style from "./EditarUsuario.module.css";
 import { useEffect, useState } from "react";
-import UsuarioAPI from '../../Services/UsuarioAPI';
+import { SideBar } from "../../../Components/SideBar/SideBar";
+import { TopBar } from "../../../Components/TopBar/TopBar";
+import style from "./NovoUsuario.module.css";
+import { useNavigate } from "react-router-dom";
+import UsuarioAPI from "../../../Services/UsuarioAPI";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
-import { BsCloudCheckFill } from "react-icons/bs";
+import { IoMdSave } from "react-icons/io";
 
-export function EditarUsuario() {
-    const location = useLocation();
-    const navigate = useNavigate();
-
-    const [id] = useState(location.state);
-
+export function NovoUsuario() {
     const [nome, setNome] = useState('');
     const [email, setEmail] = useState('');
-    const [senha, setSenha] = useState('')
+    const [senha, setSenha] = useState('');
     const [tipoUsuario, setTipoUsuario] = useState('');
-    const [tiposUsuarios, setTiposUsuarios] = useState([]);
+    const [TiposUsuarios, setTiposUsuarios] = useState([]);
+
+    const navigate = useNavigate();
+
+
+    useEffect(() => {
+        const fetchTiposUsuarios = async () => {
+            try {
+                const tipos = await UsuarioAPI.listarTiposUsuarioAsync();
+                setTiposUsuarios(tipos);
+            }
+            catch (error) {
+                console.error('Erro ao buscar tipos de usuários:', error);
+            }
+        };
+
+        fetchTiposUsuarios();
+    }, []);
+
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         if (isFormValid()) {
-            try{
-            await UsuarioAPI.atualizarAsync(id, nome, email, tipoUsuario, senha);
+            await UsuarioAPI.criarAsync(nome, email, senha, tipoUsuario);
             navigate('/usuarios')
-            }
-            catch {
-                alert("Um erro ocorreu ao atualizar o usuário(a senha está correta?)");
-            }
         } else {
             alert('Por favor, preencha todos os campos.');
         }
     };
 
-    useEffect(() => {
-        const buscarTiposUsuarios = async () => {
-            try {
-                const tipos = await UsuarioAPI.listarTiposUsuarioAsync();
-                setTiposUsuarios(tipos);
-            } catch (error) {
-                console.error('Erro ao buscar tipos de usuários:', error);
-            }
-        };
-
-        const buscarDadosUsuario = async () => {
-            try {
-                const usuario = await UsuarioAPI.obterAsync(id);
-                setTipoUsuario(usuario.tipoUsuario)
-                setNome(usuario.nome)
-                setEmail(usuario.email)
-            } catch (error) {
-                console.error('Erro ao buscar dados do usuário:', error);
-            }
-        }
-
-        buscarDadosUsuario();
-        buscarTiposUsuarios();
-
-    }, [id]);
-
     const isFormValid = () => {
-        return nome && email && tipoUsuario;
-    }
+        return nome && email && senha && tipoUsuario;
+    };
+
 
     return (
         <SideBar>
             <TopBar>
                 <div className={style.pagina_conteudo}>
-                    <h3>Editar Usuario</h3>
+                    <h3>Novo Usuário</h3>
 
                     <Form onSubmit={handleSubmit}>
                         <div className={style.pagina_coluna1}>
@@ -111,17 +94,17 @@ export function EditarUsuario() {
                                 />
                             </Form.Group>
 
-
-                            <Form.Group controlId="formTipoUsuario" className="mb-3">
-                                <Form.Label>Tipo de Usuario</Form.Label>
+                            <Form.Group controlId="formTiposUsuario" className="mb-3">
+                                <Form.Label>Tipos de Usuário</Form.Label>
                                 <Form.Control
                                     as="select"
-                                    name="tipoUsuario"
+                                    name="tiposUsuario"
                                     value={tipoUsuario}
                                     onChange={(e) => setTipoUsuario(e.target.value)}
                                     required
                                 >
-                                    {tiposUsuarios.map((tipo) => (
+                                    <option value="">Selecione o tipo de usuário</option>
+                                    {TiposUsuarios.map((tipo) => (
                                         <option key={tipo.id} value={tipo.id}>{tipo.nome}</option>
                                     ))}
                                 </Form.Control>
@@ -130,12 +113,12 @@ export function EditarUsuario() {
                         </div>
 
                         <Button variant="primary" type="submit" disabled={!isFormValid()}>
-                            <BsCloudCheckFill />    Salvar
+                            <IoMdSave /> Salvar
                         </Button>
-                    </Form>
 
+                    </Form>
                 </div>
             </TopBar>
         </SideBar>
-    )
+    );
 }

@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { SideBar } from "../../Components/SideBar/SideBar";
-import { TopBar } from "../../Components/TopBar/TopBar";
+import { SideBar } from "../../../Components/SideBar/SideBar";
+import { TopBar } from "../../../Components/TopBar/TopBar";
 import style from "./EditarHistoria.module.css";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import { BsCloudCheckFill } from "react-icons/bs";
-import ProjetoAPI from "../../Services/ProjetoAPI";
-import HistoriaAPI from "../../Services/HistoriaAPI";
+import ProjetoAPI from "../../../Services/ProjetoAPI";
+import HistoriaAPI from "../../../Services/HistoriaAPI";
 
 export function EditarHistoria() {
     const location = useLocation();
