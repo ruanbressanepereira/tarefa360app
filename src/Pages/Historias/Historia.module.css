@@ -50,3 +50,10 @@
         background-color: #f08830;
     }
 }
+
+.campo_busca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 250px;
+}

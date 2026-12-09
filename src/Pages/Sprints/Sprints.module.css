@@ -59,6 +59,11 @@
     align-items: center;
     gap: 10px;
     width: 250px;
-    margin-top: 30px;
+    margin-top: 10px;
 }
 
+.cabecalho_acoes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}

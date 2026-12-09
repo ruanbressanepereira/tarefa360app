@@ -6,7 +6,6 @@ import { useNavigate } from "react-router-dom";
 import UsuarioAPI from "../../Services/UsuarioAPI";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
-import { BsCloudCheckFill } from "react-icons/bs";
 import { IoMdSave } from "react-icons/io";
 
 export function NovoUsuario() {

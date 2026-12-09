@@ -3,7 +3,7 @@ import Logo from "../../Assets/LogoBranco.png";
 import { SideBarItem } from "../SideBarItem/SideBarItem";
 import { MdOutlineInbox } from "react-icons/md";
 import { PiChartBarHorizontal } from "react-icons/pi";
-import { LuFileCheck, LuRotateCcw, LuUsers } from "react-icons/lu";
+import { LuFileCheck, LuUsers } from "react-icons/lu";
 import { FaArrowsRotate } from "react-icons/fa6";
 
 

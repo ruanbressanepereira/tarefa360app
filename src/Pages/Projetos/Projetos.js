@@ -53,7 +53,7 @@ export function Projetos() {
     const handleBuscarPorNome = async (nomeBuscado) => {
         setNome(nomeBuscado);
 
-        if (nomeBuscado == "") {
+        if (nomeBuscado == null) {
             setListaDeNomes(projetos);
         }
         else {
@@ -77,9 +77,9 @@ export function Projetos() {
                         <h3>Projetos</h3>
                         <Link to="/projeto/novo" className={style.botao_novo}>+ Novo</Link>
                     </div>
-                    <Form>
+
+                    <Form className={style.campo_busca}>
                         <Form.Group>
-                            <Form.Label>Nome</Form.Label>
                             <Form.Control
                                 type="text"
                                 placeholder="Nome do projeto"

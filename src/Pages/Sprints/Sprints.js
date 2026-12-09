@@ -6,6 +6,7 @@ import style from "./Sprints.module.css";
 import { MdEdit, MdDelete } from "react-icons/md";
 import { useEffect, useState } from "react";
 import SprintsAPI from "../../Services/SprintsAPI";
+import ProjetoAPI from "../../Services/ProjetoAPI";
 import Modal from "react-bootstrap/Modal";
 import Button from "react-bootstrap/Button";
 import { Form } from "react-bootstrap";
@@ -18,16 +19,24 @@ export function Sprints() {
     const [listaOriginal, setListaOriginal] = useState([])
     const [listaDeNomes, setListaDeNomes] = useState([]);
     const [nome, setNome] = useState("");
+    const [projetos, setProjetos] = useState([]);
+    const [projetoFiltro, setProjetoFiltro] = useState("");
 
 
     const handleClickDeletar = (sprint) => {
         setSprintSelecionado(sprint);
         setMostrarModal(true);
     };
+    async function carregarProjetos() {
+        const lista = await ProjetoAPI.listarAsync(true);
+        setProjetos(lista ?? []);
+    }
+
 
     const handleDeletar = async () => {
         try {
             await SprintsAPI.deletarAsync(sprintSelecionado.id);
+            setListaDeNomes(sprints.filter(sprint => sprint.id !== sprintSelecionado.id));
             setSprints(sprints.filter(u => u.id !== sprintSelecionado.id));
         } catch (error) {
             console.error("Erro ao deletar sprint:", error);
@@ -46,7 +55,6 @@ export function Sprints() {
             const listaSprints = await SprintsAPI.listarAsync(true);
             setSprints(listaSprints);
             setListaDeNomes(listaSprints);
-            setListaOriginal(listaSprints);
         } catch (error) {
             console.error("Erro ao carregar sprints:", error);
         }
@@ -60,8 +68,7 @@ export function Sprints() {
         }
         else {
             try {
-                const sprintsEncontrados = await SprintsAPI.buscarPorNomeAsync(nomeBuscado);
-                setListaDeNomes(sprintsEncontrados ?? []);
+                setSprints(listaOriginal.filter((lista) => (lista.nome.ToLowerCase().inlcudes(nomeBuscado.ToLowerCase()))));
             } catch (error) {
                 console.error("Erro ao buscar sprints:", error);
             }
@@ -70,16 +77,21 @@ export function Sprints() {
 
     useEffect(() => {
         carregarSprints();
+        carregarProjetos();
     }, []);
 
     const formatarData = (data) => new Date(data).toLocaleDateString("pt-BR");
+
+    const sprintsFiltradas = listaDeNomes.filter(
+        (s) => !projetoFiltro || s.projetoId === Number(projetoFiltro)
+    );
 
     return (
         <SideBar>
             <TopBar>
                 <div className={style.pagina_conteudo}>
                     <div className={style.pagina_cabecalho}>
-                        
+
                         <div className={style.bloco_titulo}>
                             <h3>Sprints</h3>
 
@@ -95,8 +107,21 @@ export function Sprints() {
                             </Form>
                         </div>
 
+                        <div className={style.cabecalho_acoes}>
+                            <Form.Select
+                                className={style.filtro_projeto}
+                                value={projetoFiltro}
+                                onChange={(e) => setProjetoFiltro(e.target.value)}
+                            >
+                                <option value="">Projeto</option>
+                                {projetos.map((p) => (
+                                    <option key={p.id} value={p.id}>{p.nome}</option>
+                                ))}
+                            </Form.Select>
 
-                        <Link to="/sprints/nova" className={style.botao_novo}>+ Nova </Link>
+
+                            <Link to="/sprints/nova" className={style.botao_novo}>+ Nova </Link>
+                        </div>
                     </div>
 
 
@@ -110,7 +135,7 @@ export function Sprints() {
                             </tr>
                         </thead>
                         <tbody className={style.tabela_corpo}>
-                            {listaDeNomes.map((sprint) => (
+                            {sprintsFiltradas.map((sprint) => (
                                 <tr key={sprint.id}>
                                     <td>{sprint.nome}</td>
                                     <td>{formatarData(sprint.dataInicio)}</td>

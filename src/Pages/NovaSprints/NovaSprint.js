@@ -1,17 +1,18 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { SideBar } from "../../Components/SideBar/SideBar";
 import { TopBar } from "../../Components/TopBar/TopBar";
 import style from "./NovaSprint.module.css";
 import { useNavigate } from "react-router-dom";
 import SprintsAPI from "../../Services/SprintsAPI";
+import ProjetoAPI from "../../Services/ProjetoAPI";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
-import { BsCloudCheckFill } from "react-icons/bs";
 import { IoMdSave } from "react-icons/io";
 
 export function NovaSprint() {
     const [nome, setNome] = useState("");
-    const [projeto, setProjeto] = useState("");
+    const [projetos, setProjetos] = useState([]);
+    const [projetoId, setProjetoId] = useState(Number);
     const [inicio, setInicio] = useState("");
     const [fim, setFim] = useState("");
     const navigate = useNavigate();
@@ -22,7 +23,7 @@ export function NovaSprint() {
         if (!isFormValid()) return;
 
         try {
-            await SprintsAPI.criarAsync(nome.trim(), projeto.trim(), inicio.trim(), fim.trim());
+            await SprintsAPI.criarAsync(nome.trim(), projetoId, inicio, fim);
             navigate("/sprints");
         } catch (error) {
             console.error("Erro ao criar sprints:", error);
@@ -30,6 +31,14 @@ export function NovaSprint() {
     };
 
     const isFormValid = () => nome.trim() !== "";
+
+    useEffect(() => {
+        async function carregarProjetos() {
+            const lista = await ProjetoAPI.listarAsync(true);
+            setProjetos(lista ?? []);
+        }
+        carregarProjetos();
+    }, []);
 
     return (
         <SideBar>
@@ -50,15 +59,17 @@ export function NovaSprint() {
                             />
                         </Form.Group>
 
-                        <Form.Group controlId="formProjeto" className="mb-3">
-                            <Form.Label>Projeto</Form.Label>
+                        <Form.Group controlId="formProjetoId" className="mb-3">
+                            <Form.Label>Projetos</Form.Label>
                             <Form.Control
-                                type="text"
-                                placeholder="Digite o projeto"
-                                name="projeto"
-                                value={projeto}
-                                onChange={(e) => setProjeto(e.target.value)}
-                            />
+                                as="select"
+                                placeholder="ProjetoID"
+                                value={projetoId}
+                                onChange={(e) => setProjetoId(e.target.value)}
+                                required
+                            >
+                                {projetos.map((projeto) => (<option value={projeto.id}>{projeto.nome}</option>))}
+                            </Form.Control>
                         </Form.Group>
 
                         <div className={style.pagina_coluna1}>
