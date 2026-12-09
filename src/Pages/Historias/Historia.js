@@ -32,7 +32,7 @@ function Historia() {
     const handleBuscarPorNome = async (nomeBuscado) => {
         setNome(nomeBuscado)
 
-        if (nomeBuscado == "") {
+        if (nomeBuscado ==="") {
             setHistorias(listaOriginal);
         }
         else {
