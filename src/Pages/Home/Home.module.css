@@ -4,3 +4,12 @@
 
     padding: 10px;
 }
+
+.botao {
+    position: relative;
+    
+    width: 10dvw;
+
+    left:45dvw;
+    top: 50dvh;
+}

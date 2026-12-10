@@ -6,29 +6,17 @@ import { useNavigate } from "react-router-dom";
 
 export function Home() {
 
-    const navegar = useNavigate()
+    const navigate = useNavigate()
     const usuario = JSON.parse(localStorage.getItem("Usuario"));
 
-    if (usuario === undefined || usuario === null) {
+    if (!usuario || !usuario.email || !usuario.id) {
         return <div className={style.pagina_conteudo}>
-            <Button variant="warning" type="button" onClick={() => { handleNavegarAPaginaLogin }}>Entrar</Button>
-        </div>
-    }
-
-    if (usuario.id === undefined || usuario.id === null || usuario.id === 0) {
-        return <div className={style.pagina_conteudo}>
-            <Button variant="warning" type="button" onClick={() => { handleNavegarAPaginaLogin }}>Entrar</Button>
-        </div>
-    }
-
-    if (usuario.email === undefined || usuario.email === "") {
-        return <div className={style.pagina_conteudo}>
-            <Button variant="warning" type="button" onClick={() => { handleNavegarAPaginaLogin }}>Entrar</Button>
+            <Button className={style.botao} variant="warning" type="button" onClick={() => { handleNavegarAPaginaLogin() }}>Entrar</Button>
         </div>
     }
 
     function handleNavegarAPaginaLogin() {
-        navegar("/login")
+        navigate("/login")
     }
 
     return (

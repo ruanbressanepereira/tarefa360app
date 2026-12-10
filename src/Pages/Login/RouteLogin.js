@@ -7,22 +7,11 @@ function RouteLogin ()
     
     const usuario = JSON.parse(localStorage.getItem("Usuario"));
 
-    if (usuario === undefined || usuario === null)
+    if (!usuario || !usuario.email || !usuario.id)
     {
         navigate("/login")
         return <p>Redirecionando a página login...</p>
     }
     
-    if (usuario.email === undefined || usuario.email === "" || usuario.email === null)
-    {
-        navigate("/login")
-        return <p>Redirecionando a página login...</p>
-    }
-
-    if (usuario.id === 0 || usuario.id === null || usuario.id === undefined)
-    {
-        navigate("/login")
-        return <p>Redirecionando a página login...</p>
-    }
     return Children;
 }

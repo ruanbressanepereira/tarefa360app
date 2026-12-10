@@ -11,3 +11,5 @@ const LoginAPI = {
         return response.data;
     }
 }
+
+export default LoginAPI;
