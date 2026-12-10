@@ -4,10 +4,10 @@ import { SideBar } from "../../Components/SideBar/SideBar";
 import { TopBar } from "../../Components/TopBar/TopBar";
 import style from "./EditarSprints.module.css";
 import SprintAPI from "../../Services/SprintsAPI";
+import ProjetoAPI from "../../Services/ProjetoAPI";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import { BsCloudCheckFill } from "react-icons/bs";
-import { SiYelp } from "react-icons/si";
 
 export function EditarSprints() {
     const location = useLocation();
@@ -37,8 +37,10 @@ export function EditarSprints() {
         const buscarDadosSprint = async () => {
             try {
                 const sprint = await SprintAPI.obterAsync(id);
+                console.log("sprint:", sprint);
+
                 setNome(sprint.nome);
-                setProjetos(sprint.projetos);
+                setProjetoId(sprint.projetoId ?? 0);
                 setInicio(sprint.inicio);
                 setFim(sprint.fim);
             } catch (error) {
@@ -48,10 +50,19 @@ export function EditarSprints() {
 
         if (id) {
             buscarDadosSprint();
+            
         }
-    }, [id]);
+    }, [id]);;
 
-    const isFormValid = () => nome.trim() != "";
+    useEffect(() => {
+        async function carregarProjetos() {
+            const lista = await ProjetoAPI.listarAsync(true);
+            setProjetos(lista ?? []);
+        }
+        carregarProjetos();
+    }, []);
+
+    const isFormValid = () => nome.trim() !== "";
 
     return (
         <SideBar>
@@ -63,13 +74,13 @@ export function EditarSprints() {
                         <Form.Group controlId="formNome" className="mb-3">
                             <Form.Label>Nome</Form.Label>
                             <Form.Control
-                            type="text"
-                            placeholder="Digite o novo nome da sprint"
-                            name="nome"
-                            value={nome}
-                            onChange={(e) => setNome(e.target.value)}
-                            required
-                        />
+                                type="text"
+                                placeholder="Digite o novo nome da sprint"
+                                name="nome"
+                                value={nome}
+                                onChange={(e) => setNome(e.target.value)}
+                                required
+                            />
                         </Form.Group>
 
                         <Form.Group controlId="formProjetoId" className="mb-3">
@@ -84,9 +95,35 @@ export function EditarSprints() {
                                 {projetos.map((projeto) => (<option value={projeto.id}>{projeto.nome}</option>))}
                             </Form.Control>
                         </Form.Group>
+
+                        <div className={style.pagina_coluna1}>
+                            <Form.Group controlId="formInicio" className="mb-3">
+                                <Form.Label>Início</Form.Label>
+                                <Form.Control
+                                    type="date"
+                                    name="inicio"
+                                    value={inicio}
+                                    onChange={(e) => setInicio(e.target.value)}
+                                />
+                            </Form.Group>
+
+                            <Form.Group controlId="formFim" className="mb-3">
+                                <Form.Label>Fim</Form.Label>
+                                <Form.Control
+                                    type="date"
+                                    name="fim"
+                                    value={fim}
+                                    onChange={(e) => setFim(e.target.value)}
+                                />
+                            </Form.Group>
+                        </div>
+
+                        <Button variant="primary" type="submit" disabled={!isFormValid()}>
+                            <BsCloudCheckFill /> Salvar
+                        </Button>
                     </Form>
                 </div>
-                
+
             </TopBar>
         </SideBar>
     );
