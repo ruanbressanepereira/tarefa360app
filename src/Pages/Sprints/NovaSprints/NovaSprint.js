@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
-import { SideBar } from "../../Components/SideBar/SideBar";
-import { TopBar } from "../../Components/TopBar/TopBar";
+import { SideBar } from "../../../Components/SideBar/SideBar";
+import { TopBar } from "../../../Components/TopBar/TopBar";
 import style from "./NovaSprint.module.css";
 import { useNavigate } from "react-router-dom";
-import SprintsAPI from "../../Services/SprintsAPI";
-import ProjetoAPI from "../../Services/ProjetoAPI";
+import SprintsAPI from "../../../Services/SprintsAPI";
+import ProjetoAPI from "../../../Services/ProjetoAPI";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import { IoMdSave } from "react-icons/io";
