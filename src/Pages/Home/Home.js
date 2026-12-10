@@ -7,9 +7,27 @@ import { useNavigate } from "react-router-dom";
 export function Home() {
 
     const navegar = useNavigate()
+    const usuario = JSON.parse(localStorage.getItem("Usuario"));
 
-    function handleNavegarAPaginaLogin ()
-    {
+    if (usuario === undefined || usuario === null) {
+        return <div className={style.pagina_conteudo}>
+            <Button variant="warning" type="button" onClick={() => { handleNavegarAPaginaLogin }}>Entrar</Button>
+        </div>
+    }
+
+    if (usuario.id === undefined || usuario.id === null || usuario.id === 0) {
+        return <div className={style.pagina_conteudo}>
+            <Button variant="warning" type="button" onClick={() => { handleNavegarAPaginaLogin }}>Entrar</Button>
+        </div>
+    }
+
+    if (usuario.email === undefined || usuario.email === "") {
+        return <div className={style.pagina_conteudo}>
+            <Button variant="warning" type="button" onClick={() => { handleNavegarAPaginaLogin }}>Entrar</Button>
+        </div>
+    }
+
+    function handleNavegarAPaginaLogin() {
         navegar("/login")
     }
 
@@ -18,7 +36,7 @@ export function Home() {
             <SideBar>
                 <TopBar>
                     <div className={style.pagina_conteudo}>
-                        <Button variant="warning" type="button" onClick={() => {handleNavegarAPaginaLogin}}>Entrar</Button>
+                        <h3>Home</h3>
                     </div>
                 </TopBar>
             </SideBar>
