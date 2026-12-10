@@ -6,6 +6,7 @@ import { Button, Form } from "react-bootstrap";
 import ProjetoAPI from "../../../Services/ProjetoAPI";
 import style from "./NovaHistoria.module.css";
 import { useNavigate } from "react-router-dom";
+import { IoMdSave } from "react-icons/io";
 
 function NovaHistoria() {
     const [nome, setNome] = useState("");
@@ -51,7 +52,7 @@ function NovaHistoria() {
                 <div className={style.pagina_conteudo}>
                     <h3>Nova História</h3>
                     <Form onSubmit={handleSubmit} className={style.form}>
-                        <Form.Group controlId="formNome" className="mb3">
+                        <Form.Group controlId="formNome" className="mb-3">
                             <Form.Label>Nome</Form.Label>
                             <Form.Control
                                 type="text"
@@ -62,9 +63,9 @@ function NovaHistoria() {
                                 required
                             />
                         </Form.Group>
-
-                        <Form.Group controlId="formProjetoId">
-                            <Form.Label>Projeto</Form.Label>
+                        
+                        <Form.Group controlId="formProjetoId" className="mb-3">
+                            <Form.Label>Projetos</Form.Label>
                             <Form.Control
                                 as="select"
                                 name="projetoId"
@@ -76,7 +77,7 @@ function NovaHistoria() {
                             </Form.Control>
                         </Form.Group>
 
-                        <Form.Group controlId="formDescricao">
+                        <Form.Group controlId="formDescricao" className="mb-3">
                             <Form.Label>Descrição</Form.Label>
                             <Form.Control
                                 type="text"
@@ -87,11 +88,12 @@ function NovaHistoria() {
                                 required
                             />
                         </Form.Group>
-                        <div className={style.botao}>
-                            <Button type="submit" disabled={!validarFormulario()}>Criar</Button>
-                        </div>
-                    </Form>
 
+                        <Button variant="primary" type="sumbit" disabled={!validarFormulario()}>
+                            <IoMdSave /> Salvar
+                        </Button>
+
+                    </Form>
                 </div>
             </TopBar>
         </SideBar>

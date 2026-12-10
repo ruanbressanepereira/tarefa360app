@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 import ProjetoAPI from "../../../Services/ProjetoAPI";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
-import { BsCloudCheckFill } from "react-icons/bs";
+import { IoMdSave } from "react-icons/io";
 
 export function NovoProjeto() {
     const [nome, setNome] = useState("");
@@ -60,7 +60,7 @@ export function NovoProjeto() {
                         </Form.Group>
 
                         <Button variant="primary" type="submit" disabled={!isFormValid()}>
-                            <BsCloudCheckFill /> Salvar
+                            <IoMdSave /> Salvar
                         </Button>
                     </Form>
                 </div>

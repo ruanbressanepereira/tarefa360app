@@ -79,9 +79,8 @@ function Historia() {
                         <Link to='/historia/novo' className={style.botao_novo}>+ Nova</Link>
                     </div>
 
-                    <Form>
+                    <Form className={style.campo_busca}>
                         <Form.Group>
-                            <Form.Label>Nome</Form.Label>
                             <Form.Control
                                 type="text"
                                 placeholder="Nome da história"

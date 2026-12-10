@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom";
 import TarefaAPI from "../../../Services/TarefaAPI";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
-import { BsCloudCheckFill } from "react-icons/bs";
+import { IoMdSave } from "react-icons/io";
 
 export function NovaTarefa() {
     const [nome, setNome] = useState('');
@@ -52,7 +52,7 @@ export function NovaTarefa() {
 
 
                         <Button variant="primary" type="submit" disabled={!isFormValid()}>
-                            <BsCloudCheckFill /> Salvar
+                            <IoMdSave /> Salvar
                         </Button>
 
                     </Form>

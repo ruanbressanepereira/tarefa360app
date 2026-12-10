@@ -1,7 +1,9 @@
-
 import './App.css';
 import {BrowserRouter, Route, Routes} from 'react-router-dom';
 import { Home } from './Pages/Home/Home';
+import { Sprints } from './Pages/Sprints/ListarSprints/Sprints'
+import { NovaSprint } from './Pages/Sprints/NovaSprints/NovaSprint';
+import { EditarSprints} from './Pages/Sprints/EditarSprints/EditarSprints';
 import { Usuarios } from './Pages/Usuarios/ListarUsuarios/Usuarios';
 import { NovoUsuario } from './Pages/Usuarios/NovoUsuario/NovoUsuario';
 import { EditarUsuario } from './Pages/Usuarios/EditarUsuario/EditarUsuario';
@@ -29,6 +31,9 @@ function App() {
         <Route path='/projetos' element={<Projetos />} />
         <Route path='/projeto/novo' element={<NovoProjeto />} />
         <Route path='/projeto/editar' element={<EditarProjeto />} />
+        <Route path='/sprints' element={<Sprints />} />
+        <Route path='/sprints/nova' element={<NovaSprint />} />
+        <Route path='/sprint/editar' element={<EditarSprints />} />
         <Route path='/historias' element={<Historia />} />
         <Route path='/historia/novo' element={<NovaHistoria />} />
         <Route path='/historia/editar' element={<EditarHistoria />} />
