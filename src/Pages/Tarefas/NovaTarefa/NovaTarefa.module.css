@@ -5,7 +5,17 @@
     padding: 50px;
 }
 .pagina_coluna1 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
     gap: 16px;
+}
+
+.pagina_coluna1 > * {
+    flex: 1;
+    min-width: 0;
+}
+
+@media (max-width: 600px) {
+    .pagina_coluna1 {
+        flex-direction: column;
+    }
 }

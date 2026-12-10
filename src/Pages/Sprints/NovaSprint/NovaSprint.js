@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
-import { SideBar } from "../../Components/SideBar/SideBar";
-import { TopBar } from "../../Components/TopBar/TopBar";
+import { SideBar } from "../../../Components/SideBar/SideBar";
+import { TopBar } from "../../../Components/TopBar/TopBar";
 import style from "./NovaSprint.module.css";
 import { useNavigate } from "react-router-dom";
-import SprintsAPI from "../../Services/SprintsAPI";
-import ProjetoAPI from "../../Services/ProjetoAPI";
+import SprintsAPI from "../../../Services/SprintsAPI";
+import ProjetoAPI from "../../../Services/ProjetoAPI";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import { IoMdSave } from "react-icons/io";
@@ -12,7 +12,7 @@ import { IoMdSave } from "react-icons/io";
 export function NovaSprint() {
     const [nome, setNome] = useState("");
     const [projetos, setProjetos] = useState([]);
-    const [projetoId, setProjetoId] = useState(Number);
+    const [projetoId, setProjetoId] = useState("");
     const [inicio, setInicio] = useState("");
     const [fim, setFim] = useState("");
     const navigate = useNavigate();
@@ -30,7 +30,9 @@ export function NovaSprint() {
         }
     };
 
-    const isFormValid = () => nome.trim() !== "";
+    const isFormValid = () =>
+        nome.trim() !== "" &&
+        projetoId !== "";
 
     useEffect(() => {
         async function carregarProjetos() {
@@ -68,7 +70,12 @@ export function NovaSprint() {
                                 onChange={(e) => setProjetoId(e.target.value)}
                                 required
                             >
-                                {projetos.map((projeto) => (<option value={projeto.id}>{projeto.nome}</option>))}
+                                <option value="">Selecione o projeto</option>
+                                {projetos.map((projeto) => (
+                                    <option key={projeto.id} value={projeto.id}>
+                                        {projeto.nome}
+                                    </option>
+                                ))}
                             </Form.Control>
                         </Form.Group>
 
