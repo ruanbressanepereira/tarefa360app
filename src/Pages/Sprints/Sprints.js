@@ -16,7 +16,7 @@ export function Sprints() {
     const [sprints, setSprints] = useState([]);
     const [mostrarModal, setMostrarModal] = useState(false);
     const [sprintSelecionado, setSprintSelecionado] = useState(null);
-    const [listaOriginal, setListaOriginal] = useState([])
+    const [listaOriginal,] = useState([])
     const [listaDeNomes, setListaDeNomes] = useState([]);
     const [nome, setNome] = useState("");
     const [projetos, setProjetos] = useState([]);

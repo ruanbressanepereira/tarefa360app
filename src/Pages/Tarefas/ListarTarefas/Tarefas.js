@@ -67,9 +67,8 @@ export function Tarefas() {
                         <Link to='/tarefa/nova' className={style.botao_novo}>+ Nova</Link>
                     </div>
 
-                    <Form>
+                    <Form className ={style.campo_busca}>
                         <Form.Group>
-                            <Form.Label>Nome</Form.Label>
                             <Form.Control
                                 type="text"
                                 placeholder="Nome da tarefa"
@@ -84,7 +83,7 @@ export function Tarefas() {
                             <thead className={style.tabela_cabecalho}>
                                 <tr>
                                     <th>Nome</th>
-                                    <th>Completa</th>
+                                    <th>Responsavel</th>
                                     <th>Ações</th>
                                 </tr>
                             </thead>
@@ -92,7 +91,7 @@ export function Tarefas() {
                                 {tarefasFiltradas.map((tarefa) => (
                                     <tr key={tarefa.id}>
                                         <td>{tarefa.nome}</td>
-                                        <td>{tarefa.completa ? "Sim" : "Não"}</td>
+                                        <td>{tarefa.usuarioEmail}</td>
                                         <td>
                                             <Link to='/tarefa/editar' state={tarefa.id} className={style.botao_editar}>
                                                 <MdEdit />

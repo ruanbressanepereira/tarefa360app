@@ -2,21 +2,9 @@
 import './App.css';
 import {BrowserRouter, Route, Routes} from 'react-router-dom';
 import { Home } from './Pages/Home/Home';
-import { Usuarios } from './Pages/Usuarios/Usuarios';
-import { NovoUsuario } from './Pages/NovoUsuario/NovoUsuario';
-import { EditarUsuario } from './Pages/EditarUsuario/EditarUsuario';
-import { Tarefas } from './Pages/Tarefas/Tarefas';
-import { NovaTarefa} from './Pages/NovaTarefa/NovaTarefa';
-import { EditarTarefa } from './Pages/EditarTarefa/EditarTarefa';
-import { Projetos } from './Pages/Projetos/Projetos';
-import { NovoProjeto } from './Pages/NovoProjeto/NovoProjeto';
-import { EditarProjeto } from './Pages/EditarProjeto/EditarProjeto';
 import { Sprints } from './Pages/Sprints/Sprints'
 import { NovaSprint } from './Pages/NovaSprints/NovaSprint';
 import { EditarSprints} from './Pages/EditarSprints/EditarSprints';
-import Historia from './Pages/Historias/Historia';
-import NovaHistoria from './Pages/NovaHistoria/NovaHistoria';
-import { EditarHistoria } from './Pages/EditarHistoria/EditarHistoria';
 import { Usuarios } from './Pages/Usuarios/ListarUsuarios/Usuarios';
 import { NovoUsuario } from './Pages/Usuarios/NovoUsuario/NovoUsuario';
 import { EditarUsuario } from './Pages/Usuarios/EditarUsuario/EditarUsuario';
