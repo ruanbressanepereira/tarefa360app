@@ -1,10 +1,9 @@
-
 import './App.css';
 import {BrowserRouter, Route, Routes} from 'react-router-dom';
 import { Home } from './Pages/Home/Home';
 import { Sprints } from './Pages/Sprints/ListarSprints/Sprints'
-import { NovaSprint } from './Pages/Sprints/NovaSprint/NovaSprint';
-import { EditarSprints} from './Pages/Sprints/EditarSprint/EditarSprints';
+import { NovaSprint } from './Pages/Sprints/NovaSprints/NovaSprint';
+import { EditarSprints} from './Pages/Sprints/EditarSprints/EditarSprints';
 import { Usuarios } from './Pages/Usuarios/ListarUsuarios/Usuarios';
 import { NovoUsuario } from './Pages/Usuarios/NovoUsuario/NovoUsuario';
 import { EditarUsuario } from './Pages/Usuarios/EditarUsuario/EditarUsuario';

@@ -16,7 +16,7 @@ export function Sprints() {
     const [sprints, setSprints] = useState([]);
     const [mostrarModal, setMostrarModal] = useState(false);
     const [sprintSelecionado, setSprintSelecionado] = useState(null);
-    const [listaOriginal,] = useState([])
+    const [listaOriginal] = useState([])
     const [listaDeNomes, setListaDeNomes] = useState([]);
     const [nome, setNome] = useState("");
     const [projetos, setProjetos] = useState([]);
@@ -108,8 +108,7 @@ export function Sprints() {
                         </div>
 
                         <div className={style.cabecalho_acoes}>
-                            <Form.Select
-                                className={style.filtro_projeto}
+                            <Form.Select className={style.filtro_projeto}
                                 value={projetoFiltro}
                                 onChange={(e) => setProjetoFiltro(e.target.value)}
                             >
