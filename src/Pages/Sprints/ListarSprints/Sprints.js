@@ -130,7 +130,7 @@ export function Sprints() {
                                 <th>Nome</th>
                                 <th>Início</th>
                                 <th>Fim</th>
-                                <th>Ações</th>' '
+                                <th>Ações</th>
                             </tr>
                         </thead>
                         <tbody className={style.tabela_corpo}>
