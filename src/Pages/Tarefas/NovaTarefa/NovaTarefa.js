@@ -1,125 +1,131 @@
-import { useState, useEffect } from "react"
-import { SideBar } from "../../../Components/SideBar/SideBar"
-import { TopBar } from "../../../Components/TopBar/TopBar"
-import style from "./NovaTarefa.module.css"
-import { useNavigate } from "react-router-dom"
-import TarefaAPI from "../../../Services/TarefaAPI"
-import ProjetoAPI from "../../../Services/ProjetoAPI"
-import HistoriaAPI from "../../../Services/HistoriaAPI"
-import SprintsAPI from "../../../Services/SprintsAPI"
-import UsuarioAPI from "../../../Services/UsuarioAPI"
-import Form from "react-bootstrap/Form"
-import Button from "react-bootstrap/Button"
-import { IoMdSave } from "react-icons/io"
+import { useState, useEffect } from "react";
+import { SideBar } from "../../../Components/SideBar/SideBar";
+import { TopBar } from "../../../Components/TopBar/TopBar";
+import style from "./NovaTarefa.module.css";
+import { useNavigate } from "react-router-dom";
+import TarefaAPI from "../../../Services/TarefaAPI";
+import ProjetoAPI from "../../../Services/ProjetoAPI";
+import HistoriaAPI from "../../../Services/HistoriaAPI";
+import SprintsAPI from "../../../Services/SprintsAPI";
+import UsuarioAPI from "../../../Services/UsuarioAPI";
+import Form from "react-bootstrap/Form";
+import Button from "react-bootstrap/Button";
+import { IoMdSave } from "react-icons/io";
 
 export function NovaTarefa() {
-  const [nome, setNome] = useState("")
-  const navigate = useNavigate()
-  const [projetos, setProjetos] = useState([])
-  const [projetoId, setProjetoId] = useState("")
-  const [historias, setHistorias] = useState([])
-  const [historiaId, setHistoriaId] = useState("")
-  const [sprints, setSprints] = useState([])
-  const [sprintId, setSprintId] = useState("")
-  const [descricao, setDescricao] = useState("")
-  const [usuarios, setUsuarios] = useState([])
-  const [usuarioId, setUsuarioId] = useState([])
-  const [tiposTarefas, setTiposTarefas] = useState([])
-  const [tipoTarefaId, setTipoTarefaId] = useState([])
+  const [nome, setNome] = useState("");
+  const navigate = useNavigate();
+  const [projetos, setProjetos] = useState([]);
+  const [projetoId, setProjetoId] = useState("");
+  const [historias, setHistorias] = useState([]);
+  const [historiaId, setHistoriaId] = useState("");
+  const [sprints, setSprints] = useState([]);
+  const [sprintId, setSprintId] = useState("");
+  const [descricao, setDescricao] = useState("");
+  const [usuarios, setUsuarios] = useState([]);
+  const [usuarioId, setUsuarioId] = useState("");
+  const [tiposTarefas, setTiposTarefas] = useState([]);
+  const [tipoTarefaId, setTipoTarefaId] = useState("");
+  const [concluida, setConcluida] = useState(false);
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
+    e.preventDefault();
 
-    if (!isFormValid()) return
+    if (!isFormValid()) return;
 
     try {
-      await TarefaAPI.criarTarefaAsync(
+      const tarefaId = await TarefaAPI.criarTarefaAsync(
         nome.trim(),
         descricao.trim(),
         Number(usuarioId),
         Number(sprintId),
         Number(historiaId),
         Number(projetoId),
-        Number(tipoTarefaId)
-      )
-      navigate("/tarefas")
+        Number(tipoTarefaId),
+      );
+      if (concluida) {
+        await TarefaAPI.completarTarefaAsync(tarefaId);
+      } else {
+        await TarefaAPI.reabrirTarefaAsync(tarefaId);
+      }
+      navigate("/tarefas");
     } catch (error) {
-      console.error("Erro ao criar tarefa:", error)
+      console.error("Erro ao criar tarefa:", error);
     }
-  }
-  
+  };
+
   useEffect(() => {
     async function carregarProjetos() {
       try {
-        const listaProjetos = await ProjetoAPI.listarAsync(true)
-        setProjetos(listaProjetos ?? [])
+        const listaProjetos = await ProjetoAPI.listarAsync(true);
+        setProjetos(listaProjetos ?? []);
       } catch (error) {
-        console.error("Erro ao carregar projetos:", error)
+        console.error("Erro ao carregar projetos:", error);
       }
     }
-    carregarProjetos()
-  }, [])
+    carregarProjetos();
+  }, []);
 
   useEffect(() => {
     async function carregarHistorias() {
       if (!projetoId) {
-        setHistorias([])
-        return
+        setHistorias([]);
+        return;
       }
 
       try {
-        const listaHistorias = await HistoriaAPI.ListarHistorias(projetoId)
-        setHistorias(listaHistorias ?? [])
+        const listaHistorias = await HistoriaAPI.ListarHistorias(projetoId);
+        setHistorias(listaHistorias ?? []);
       } catch (error) {
-        console.error("Erro ao carregar histórias:", error)
+        console.error("Erro ao carregar histórias:", error);
       }
     }
-    carregarHistorias()
-  }, [projetoId])
+    carregarHistorias();
+  }, [projetoId]);
 
   useEffect(() => {
     async function carregarSprints() {
       if (!projetoId) {
-        setSprints([])
-        return
+        setSprints([]);
+        return;
       }
 
       try {
-        const listaSprints = await SprintsAPI.listarAsync(true)
+        const listaSprints = await SprintsAPI.listarAsync(true);
         const sprintsFiltradas = (listaSprints ?? []).filter(
           (sprint) => sprint.projetoId === Number(projetoId),
-        )
-        setSprints(sprintsFiltradas)
+        );
+        setSprints(sprintsFiltradas);
       } catch (error) {
-        console.error("Erro ao carregar sprints:", error)
+        console.error("Erro ao carregar sprints:", error);
       }
     }
-    carregarSprints()
-  }, [projetoId])
+    carregarSprints();
+  }, [projetoId]);
 
   useEffect(() => {
     async function carregarUsuarios() {
       try {
-        const listaUsuarios = await UsuarioAPI.listarAsync(true)
-        setUsuarios(listaUsuarios ?? [])
+        const listaUsuarios = await UsuarioAPI.listarAsync(true);
+        setUsuarios(listaUsuarios ?? []);
       } catch (error) {
-        console.error("Erro ao carregar usuários:", error)
+        console.error("Erro ao carregar usuários:", error);
       }
     }
-    carregarUsuarios()
-  }, [])
+    carregarUsuarios();
+  }, []);
 
   useEffect(() => {
     async function carregarTiposTarefas() {
       try {
-        const listaTiposTarefas = await TarefaAPI.listarTiposTarefaAsync()
-        setTiposTarefas(listaTiposTarefas ?? [])
+        const listaTiposTarefas = await TarefaAPI.listarTiposTarefaAsync();
+        setTiposTarefas(listaTiposTarefas ?? []);
       } catch (error) {
-        console.error("Erro ao carregar tipos de tarefa:", error)
+        console.error("Erro ao carregar tipos de tarefa:", error);
       }
     }
-    carregarTiposTarefas()
-  }, [])
+    carregarTiposTarefas();
+  }, []);
 
   const isFormValid = () => {
     return (
@@ -130,8 +136,8 @@ export function NovaTarefa() {
       descricao !== "" &&
       usuarioId !== "" &&
       tipoTarefaId !== ""
-    )
-  }
+    );
+  };
 
   return (
     <SideBar>
@@ -245,11 +251,21 @@ export function NovaTarefa() {
                 >
                   <option value="">Selecione o usuário</option>
                   {usuarios.map((u) => (
-                    <option key={u.id} value={u.id}>{u.nome}</option>
+                    <option key={u.id} value={u.id}>
+                      {u.nome}
+                    </option>
                   ))}
                 </Form.Control>
               </Form.Group>
             </div>
+            <Form.Group controlId="formConcluida" className={"mb-3"}>
+              <Form.Check
+                type="switch"
+                label="Concluída"
+                checked={concluida}
+                onChange={(e) => setConcluida(e.target.checked)}
+              />
+            </Form.Group>
             <Button variant="primary" type="submit" disabled={!isFormValid()}>
               <IoMdSave /> Salvar
             </Button>
@@ -257,5 +273,5 @@ export function NovaTarefa() {
         </div>
       </TopBar>
     </SideBar>
-  )
+  );
 }
