@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { SideBar } from "../../Components/SideBar/SideBar";
-import { TopBar } from "../../Components/TopBar/TopBar";
+import { SideBar } from "../../../Components/SideBar/SideBar";
+import { TopBar } from "../../../Components/TopBar/TopBar";
 import style from "./NovoUsuario.module.css";
 import { useNavigate } from "react-router-dom";
-import UsuarioAPI from "../../Services/UsuarioAPI";
+import UsuarioAPI from "../../../Services/UsuarioAPI";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
-import { BsCloudCheckFill } from "react-icons/bs";
+import { IoMdSave } from "react-icons/io";
 
 export function NovoUsuario() {
     const [nome, setNome] = useState('');
@@ -113,7 +113,7 @@ export function NovoUsuario() {
                         </div>
 
                         <Button variant="primary" type="submit" disabled={!isFormValid()}>
-                            <BsCloudCheckFill /> Salvar
+                            <IoMdSave /> Salvar
                         </Button>
 
                     </Form>

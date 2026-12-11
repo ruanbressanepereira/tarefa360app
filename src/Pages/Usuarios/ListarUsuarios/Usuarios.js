@@ -1,14 +1,13 @@
 import Table from "react-bootstrap/esm/Table";
 import { Link } from 'react-router-dom';
-import { SideBar } from '../../Components/SideBar/SideBar';
-import { TopBar } from '../../Components/TopBar/TopBar';
+import { SideBar } from '../../../Components/SideBar/SideBar';
+import { TopBar } from '../../../Components/TopBar/TopBar';
 import style from "./Usuarios.module.css";
 import { MdEdit, MdDelete } from "react-icons/md"
 import { useEffect, useState } from "react";
-import UsuarioAPI from '../../Services/UsuarioAPI';
+import UsuarioAPI from '../../../Services/UsuarioAPI';
 import Modal from "react-bootstrap/Modal";
 import Button from "react-bootstrap/Button";
-import RouteLogin from "../Login/RouteLogin";
 
 export function Usuarios() {
     const [usuarios, setUsuarios] = useState([]);

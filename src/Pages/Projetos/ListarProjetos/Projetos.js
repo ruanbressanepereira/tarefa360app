@@ -1,11 +1,11 @@
 import Table from "react-bootstrap/esm/Table";
 import { Link } from "react-router-dom";
-import { SideBar } from "../../Components/SideBar/SideBar";
-import { TopBar } from "../../Components/TopBar/TopBar";
+import { SideBar } from "../../../Components/SideBar/SideBar";
+import { TopBar } from "../../../Components/TopBar/TopBar";
 import style from "./Projetos.module.css";
 import { MdEdit, MdDelete } from "react-icons/md";
 import { useEffect, useState } from "react";
-import ProjetoAPI from "../../Services/ProjetoAPI";
+import ProjetoAPI from "../../../Services/ProjetoAPI";
 import Modal from "react-bootstrap/Modal";
 import Button from "react-bootstrap/Button";
 import { Form } from "react-bootstrap";
@@ -53,7 +53,7 @@ export function Projetos() {
     const handleBuscarPorNome = async (nomeBuscado) => {
         setNome(nomeBuscado);
 
-        if (nomeBuscado == "") {
+        if (nomeBuscado === "") {
             setListaDeNomes(projetos);
         }
         else {
@@ -77,9 +77,9 @@ export function Projetos() {
                         <h3>Projetos</h3>
                         <Link to="/projeto/novo" className={style.botao_novo}>+ Novo</Link>
                     </div>
-                    <Form>
+
+                    <Form className={style.campo_busca}>
                         <Form.Group>
-                            <Form.Label>Nome</Form.Label>
                             <Form.Control
                                 type="text"
                                 placeholder="Nome do projeto"
