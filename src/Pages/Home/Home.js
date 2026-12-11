@@ -3,31 +3,34 @@ import { TopBar } from "../../Components/TopBar/TopBar";
 import { Button } from "react-bootstrap"
 import style from "./Home.module.css";
 import { useNavigate } from "react-router-dom";
+import centroEsquerdo from "../../Assets/centroEsquerdo.png"
+import inferiorDireito from "../../Assets/inferiorDireito.png";
+import superiorDireito from "../../Assets/superiorDireito.png"
+import { useEffect } from "react";
 
 export function Home() {
 
     const navigate = useNavigate()
     const usuario = JSON.parse(localStorage.getItem("Usuario"));
 
-    if (!usuario || !usuario.email || !usuario.id) {
-        return <div className={style.pagina_conteudo}>
-            <Button className={style.botao} variant="warning" type="button" onClick={() => { handleNavegarAPaginaLogin() }}>Entrar</Button>
-        </div>
-    }
-
     function handleNavegarAPaginaLogin() {
         navigate("/login")
     }
 
-    return (
-        <div className={style.conteudo}>
-            <SideBar>
-                <TopBar>
-                    <div className={style.pagina_conteudo}>
-                        <h3>Home</h3>
-                    </div>
-                </TopBar>
-            </SideBar>
-        </div>
+    useEffect( () => {
+        if (usuario && usuario.id && usuario.email)
+        {
+            navigate("/usuarios");
+        }
+    }, []
     )
+
+    return <div>
+        <div className={style.pagina_conteudo}>
+            <Button className={style.botao} variant="warning" type="button" onClick={() => { handleNavegarAPaginaLogin() }}>Entrar</Button>
+        </div>
+        <img src={centroEsquerdo} className={style.centroEsquerdo} />
+        <img src={inferiorDireito} className={style.inferiorDireito} />
+        <img src={superiorDireito} className={style.superiorDireito} />
+    </div>
 }

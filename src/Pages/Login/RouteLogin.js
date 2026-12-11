@@ -1,17 +1,23 @@
-import { Children } from "react";
+import { Children, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
-function RouteLogin ()
-{
+function RouteLogin({children}) {
     const navigate = useNavigate()
-    
+
     const usuario = JSON.parse(localStorage.getItem("Usuario"));
 
-    if (!usuario || !usuario.email || !usuario.id)
-    {
-        navigate("/login")
+    useEffect(() => {
+        if (!usuario || !usuario.email || !usuario.id) {
+            navigate("/login");
+        }
+        console.log(usuario);
+    })
+
+    if (!usuario || !usuario.email || !usuario.id) {
         return <p>Redirecionando a página login...</p>
     }
-    
-    return Children;
+
+    return <>{children}</>;
 }
+
+export default RouteLogin;

@@ -8,8 +8,33 @@
 .botao {
     position: relative;
     
-    width: 10dvw;
+    width: 20dvw;
 
-    left:45dvw;
+    left:37.5dvw;
     top: 50dvh;
+}
+
+.centroEsquerdo
+{
+    position: relative;
+    top: 0dvh;
+    overflow: hidden;
+    position: absolute;
+    height: 100dvh;
+}
+
+.inferiorDireito
+{
+    right: 0dvw;
+    bottom: 0dvh;
+    position: absolute;
+    height: 25dvh;
+}
+
+.superiorDireito
+{
+    position: absolute;
+    top: 0dvh;
+    right: 0dvw;
+    height: 50dvh;
 }

@@ -4,6 +4,10 @@ import style from "./Login.module.css"
 import Button from "react-bootstrap/esm/Button";
 import LoginAPI from "../../Services/LoginAPI";
 import { useNavigate } from "react-router-dom";
+import centroEsquerdo from "../../Assets/centroEsquerdo.png";
+import inferiorDireito from "../../Assets/inferiorDireito.png";
+import superiorDireito from "../../Assets/superiorDireito.png";
+
 function Login() {
     const [email, setEmail] = useState("");
     const [senha, setSenha] = useState("");
@@ -14,9 +18,9 @@ function Login() {
         try {
             const UsuarioObtido = await LoginAPI.FazerLogin(email, senha);
 
-            localStorage.setItem("Usuario", UsuarioObtido);
+            localStorage.setItem("Usuario", JSON.stringify(UsuarioObtido));
 
-            navigate("/");
+            navigate("/usuarios");
         }
         catch (error) {
             alert(`Um erro ocorreu ao tentar fazer login: ${error}`)
@@ -29,14 +33,14 @@ function Login() {
     }
 
     useEffect(() => {
-    const usuario = JSON.parse(localStorage.getItem("Usuario"));
+        const usuario = JSON.parse(localStorage.getItem("Usuario"));
 
-    if (!usuario) return;
-    if (!usuario.id || usuario.id === 0) return;
-    if (!usuario.email) return;
+        if (!usuario) return;
+        if (!usuario.id || usuario.id === 0) return;
+        if (!usuario.email) return;
 
-    navigate("/");
-}, [navigate]);
+        navigate("/usuarios");
+    }, [navigate]);
 
 
     return <>
@@ -63,9 +67,13 @@ function Login() {
             </Form.Group>
 
             <div>
-            <Button type="submit" variant="warning" disabled={!validacao()}>Entrar</Button>
+                <Button type="submit" variant="warning" disabled={!validacao()}>Entrar</Button>
             </div>
         </Form>
+
+        <img src={centroEsquerdo} className={style.centroEsquerdo} />
+        <img src={inferiorDireito} className={style.inferiorDireito} />
+        <img src={superiorDireito} className={style.superiorDireito} />
     </>
 }
 
