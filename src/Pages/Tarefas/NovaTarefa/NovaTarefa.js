@@ -1,79 +1,143 @@
-import { useState, useEffect } from "react";
-import { SideBar } from "../../../Components/SideBar/SideBar";
-import { TopBar } from "../../../Components/TopBar/TopBar";
-import style from "./NovaTarefa.module.css";
-import { useNavigate } from "react-router-dom";
-import TarefaAPI from "../../../Services/TarefaAPI";
-import ProjetoAPI from "../../../Services/ProjetoAPI";
-import HistoriaAPI from "../../../Services/HistoriaAPI";
-import SprintsAPI from "../../../Services/SprintsAPI";
-import Form from "react-bootstrap/Form";
-import Button from "react-bootstrap/Button";
-import { IoMdSave } from "react-icons/io";
+import { useState, useEffect } from "react"
+import { SideBar } from "../../../Components/SideBar/SideBar"
+import { TopBar } from "../../../Components/TopBar/TopBar"
+import style from "./NovaTarefa.module.css"
+import { useNavigate } from "react-router-dom"
+import TarefaAPI from "../../../Services/TarefaAPI"
+import ProjetoAPI from "../../../Services/ProjetoAPI"
+import HistoriaAPI from "../../../Services/HistoriaAPI"
+import SprintsAPI from "../../../Services/SprintsAPI"
+import UsuarioAPI from "../../../Services/UsuarioAPI"
+import Form from "react-bootstrap/Form"
+import Button from "react-bootstrap/Button"
+import { IoMdSave } from "react-icons/io"
 
 export function NovaTarefa() {
-  const [nome, setNome] = useState("");
-  const navigate = useNavigate();
-  const [projetos, setProjetos] = useState([]);
-  const [projetoId, setProjetoId] = useState("");
-  const [historias, setHistorias] = useState([]);
-  const [historiaId, setHistoriaId] = useState("");
-  const [sprints, setSprints] = useState([]);
-  const [sprintId, setSprintId] = useState("");
+  const [nome, setNome] = useState("")
+  const navigate = useNavigate()
+  const [projetos, setProjetos] = useState([])
+  const [projetoId, setProjetoId] = useState("")
+  const [historias, setHistorias] = useState([])
+  const [historiaId, setHistoriaId] = useState("")
+  const [sprints, setSprints] = useState([])
+  const [sprintId, setSprintId] = useState("")
+  const [descricao, setDescricao] = useState("")
+  const [usuarios, setUsuarios] = useState([])
+  const [usuarioId, setUsuarioId] = useState([])
+  const [tiposTarefas, setTiposTarefas] = useState([])
+  const [tipoTarefaId, setTipoTarefaId] = useState([])
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
+    e.preventDefault()
 
-    if (!isFormValid()) return;
+    if (!isFormValid()) return
 
     try {
       await TarefaAPI.criarTarefaAsync(
         nome.trim(),
-        undefined,
-        undefined,
+        descricao.trim(),
+        Number(usuarioId),
         Number(sprintId),
         Number(historiaId),
         Number(projetoId),
-      );
-      navigate("/tarefas");
+        Number(tipoTarefaId)
+      )
+      navigate("/tarefas")
     } catch (error) {
-      console.error("Erro ao criar tarefa:", error);
+      console.error("Erro ao criar tarefa:", error)
     }
-  };
+  }
+  
   useEffect(() => {
-    async function carregar() {
+    async function carregarProjetos() {
       try {
-        const listaProjetos = await ProjetoAPI.listarAsync(true);
-        setProjetos(listaProjetos ?? []);
-        const listaHistorias = await HistoriaAPI.ListarHistorias(projetoId);
-        setHistorias(listaHistorias ?? []);
-        const listaSprints = await SprintsAPI.ListarSprints(true);
-        const sprintsFiltradas = (listaSprints ?? []).filter(
-          (sprint) => sprint.projetoId === Number(projetoId),
-        );
-        setSprints(sprintsFiltradas);
+        const listaProjetos = await ProjetoAPI.listarAsync(true)
+        setProjetos(listaProjetos ?? [])
       } catch (error) {
-        console.error("Erro ao carregar projetos:", error);
+        console.error("Erro ao carregar projetos:", error)
       }
     }
-    carregar();
-  }, [projetoId, historiaId, sprintId]);
+    carregarProjetos()
+  }, [])
+
+  useEffect(() => {
+    async function carregarHistorias() {
+      if (!projetoId) {
+        setHistorias([])
+        return
+      }
+
+      try {
+        const listaHistorias = await HistoriaAPI.ListarHistorias(projetoId)
+        setHistorias(listaHistorias ?? [])
+      } catch (error) {
+        console.error("Erro ao carregar histórias:", error)
+      }
+    }
+    carregarHistorias()
+  }, [projetoId])
+
+  useEffect(() => {
+    async function carregarSprints() {
+      if (!projetoId) {
+        setSprints([])
+        return
+      }
+
+      try {
+        const listaSprints = await SprintsAPI.listarAsync(true)
+        const sprintsFiltradas = (listaSprints ?? []).filter(
+          (sprint) => sprint.projetoId === Number(projetoId),
+        )
+        setSprints(sprintsFiltradas)
+      } catch (error) {
+        console.error("Erro ao carregar sprints:", error)
+      }
+    }
+    carregarSprints()
+  }, [projetoId])
+
+  useEffect(() => {
+    async function carregarUsuarios() {
+      try {
+        const listaUsuarios = await UsuarioAPI.listarAsync(true)
+        setUsuarios(listaUsuarios ?? [])
+      } catch (error) {
+        console.error("Erro ao carregar usuários:", error)
+      }
+    }
+    carregarUsuarios()
+  }, [])
+
+  useEffect(() => {
+    async function carregarTiposTarefas() {
+      try {
+        const listaTiposTarefas = await TarefaAPI.listarTiposTarefaAsync()
+        setTiposTarefas(listaTiposTarefas ?? [])
+      } catch (error) {
+        console.error("Erro ao carregar tipos de tarefa:", error)
+      }
+    }
+    carregarTiposTarefas()
+  }, [])
 
   const isFormValid = () => {
     return (
       nome.trim() !== "" &&
       projetoId !== "" &&
       historiaId !== "" &&
-      sprintId !== ""
-    );
-  };
+      sprintId !== "" &&
+      descricao !== "" &&
+      usuarioId !== "" &&
+      tipoTarefaId !== ""
+    )
+  }
 
   return (
     <SideBar>
       <TopBar>
         <div className={style.pagina_conteudo}>
           <h3>Nova Tarefa</h3>
-
           <Form onSubmit={handleSubmit}>
             <Form.Group controlId="formNome" className="mb-3">
               <Form.Label>Nome</Form.Label>
@@ -141,6 +205,51 @@ export function NovaTarefa() {
                 </Form.Control>
               </Form.Group>
             </div>
+            <Form.Group controlId="formDescricao" className="mb-3">
+              <Form.Label>Descrição</Form.Label>
+              <Form.Control
+                as="textarea"
+                rows={3}
+                placeholder="Digite a descrição do projeto"
+                name="descricao"
+                value={descricao}
+                onChange={(e) => setDescricao(e.target.value)}
+              />
+            </Form.Group>
+            <div className={style.pagina_coluna2}>
+              <Form.Group controlId="formTipoUsuario" className="mb-3">
+                <Form.Label>Tipo da tarefa</Form.Label>
+                <Form.Control
+                  as="select"
+                  name="tipoTarefaId"
+                  value={tipoTarefaId}
+                  onChange={(e) => setTipoTarefaId(e.target.value)}
+                  required
+                >
+                  <option value="">Selecione o tipo da tarefa</option>
+                  {tiposTarefas.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.nome}
+                    </option>
+                  ))}
+                </Form.Control>
+              </Form.Group>
+              <Form.Group controlId="formUsuario" className="mb-3">
+                <Form.Label>Usuario</Form.Label>
+                <Form.Control
+                  as="select"
+                  name="usuarioId"
+                  value={usuarioId}
+                  onChange={(e) => setUsuarioId(e.target.value)}
+                  required
+                >
+                  <option value="">Selecione o usuário</option>
+                  {usuarios.map((u) => (
+                    <option key={u.id} value={u.id}>{u.nome}</option>
+                  ))}
+                </Form.Control>
+              </Form.Group>
+            </div>
             <Button variant="primary" type="submit" disabled={!isFormValid()}>
               <IoMdSave /> Salvar
             </Button>
@@ -148,5 +257,5 @@ export function NovaTarefa() {
         </div>
       </TopBar>
     </SideBar>
-  );
+  )
 }

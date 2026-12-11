@@ -23,6 +23,16 @@ const TarefaAPI = {
             throw error
         }
     },
+    async listarTiposTarefaAsync() {
+        try {
+            const response = await HTTPClient.get(`/Tarefa/ListarTiposTarefa`)
+            return response.data
+        }
+        catch (error) {
+            console.error("Erro ao listar tipos de tarefas:", error)
+            throw error
+        }
+    },
 
     async criarTarefaAsync(nome, descricao, usuarioId, sprintId, historiaId, projetoId, tipo) {
         try {
