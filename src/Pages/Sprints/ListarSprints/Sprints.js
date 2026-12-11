@@ -68,7 +68,7 @@ export function Sprints() {
         }
         else {
             try {
-                setSprints(listaOriginal.filter((lista) => (lista.nome.ToLowerCase().inlcudes(nomeBuscado.ToLowerCase()))));
+                setSprints(listaOriginal.filter((lista) => (lista.nome.ToLowerCase().includes(nomeBuscado.ToLowerCase()))));
             } catch (error) {
                 console.error("Erro ao buscar sprints:", error);
             }
@@ -92,7 +92,7 @@ export function Sprints() {
                 <div className={style.pagina_conteudo}>
                     <div className={style.pagina_cabecalho}>
 
-                        <div className={style.bloco_titulo}>
+                        <div>
                             <h3>Sprints</h3>
 
                             <Form className={style.campo_busca}>
@@ -107,12 +107,12 @@ export function Sprints() {
                             </Form>
                         </div>
 
-                        <div className={style.cabecalho_acoes}>
-                            <Form.Select className={style.filtro_projeto}
+                        <div className={style.projeto_filtro}>
+                            <Form.Select
                                 value={projetoFiltro}
                                 onChange={(e) => setProjetoFiltro(e.target.value)}
                             >
-                                <option value="">Projeto</option>
+                                <option value="">Projetos</option>
                                 {projetos.map((p) => (
                                     <option key={p.id} value={p.id}>{p.nome}</option>
                                 ))}
@@ -130,7 +130,7 @@ export function Sprints() {
                                 <th>Nome</th>
                                 <th>Início</th>
                                 <th>Fim</th>
-                                <th>Ações</th>
+                                <th>Ações</th>' '
                             </tr>
                         </thead>
                         <tbody className={style.tabela_corpo}>
