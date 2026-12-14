@@ -32,7 +32,7 @@ function Historia() {
     const handleBuscarPorNome = async (nomeBuscado) => {
         setNome(nomeBuscado)
 
-        if (nomeBuscado ==="") {
+        if (nomeBuscado === "") {
             setHistorias(listaOriginal);
         }
         else {
@@ -91,32 +91,33 @@ function Historia() {
                     </Form>
 
                     <div className={style.tabela}>
-                    <Table responsive>
-                        <thead className={style.tabela_cabecalho}>
-                            <tr>
-                                <th>Nome</th>
-                                <th>Projeto</th>
-                                <th>Descrição</th>
-                            </tr>
-                        </thead>
-                        <tbody className={style.tabela_corpo}>
-                            {historias.map((historia) => (
-                                <tr key={historia.id}>
-                                    <td>{historia.nome}</td>
-                                    <td>{projetos.filter(p => p.id === historia.projetoId)[0]?.nome}</td>
-                                    <td>{historia.descricao}</td>
-                                    <td>
-                                        <Link to="/historia/editar" state={historia.id} className={style.botao_editar}>
-                                            <MdEdit />
-                                        </Link>
-                                        <button onClick={() => handleClickDeletar(historia)} className={style.botao_deletar}>
-                                            <MdDelete />
-                                        </button>
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>    
-                    </Table>
+                        <Table responsive>
+                            <thead className={style.tabela_cabecalho}>
+                                    <tr>
+                                        <th scope="col" className={style.coluna4x4}>Nome</th>
+                                        <th scope="col" className={style.coluna4x4}>Projeto</th>
+                                        <th scope="col" className={style.coluna4x4}>Descrição</th>
+                                        <th scope="col" className={style.coluna4x4}>Ações</th>
+                                    </tr>
+                            </thead>
+                            <tbody className={style.tabela_corpo}>
+                                {historias.map((historia) => (
+                                    <tr key={historia.id}>
+                                        <td scope="row" className={style.coluna4x4}>{historia.nome}</td>
+                                        <td scope="row" className={style.coluna4x4}>{projetos.filter(p => p.id === historia.projetoId)[0]?.nome}</td>
+                                        <td scope="row" className={style.coluna4x4}>{historia.descricao}</td>
+                                        <td scope="row" className={style.coluna4x4}>
+                                            <Link to="/historia/editar" state={historia.id} className={style.botao_editar}>
+                                                <MdEdit />
+                                            </Link>
+                                            <button onClick={() => handleClickDeletar(historia)} className={style.botao_deletar}>
+                                                <MdDelete />
+                                            </button>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </Table>
                     </div>
 
                     <Modal show={mostrarModal} onHide={handleFecharModal}>
