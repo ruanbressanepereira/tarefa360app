@@ -4,6 +4,7 @@ import style from "./Login.module.css"
 import Button from "react-bootstrap/esm/Button";
 import LoginAPI from "../../Services/LoginAPI";
 import { useNavigate } from "react-router-dom";
+import LogoAzul from "../../Assets/LogoAzul.png"
 import centroEsquerdo from "../../Assets/centroEsquerdo.png";
 import inferiorDireito from "../../Assets/inferiorDireito.png";
 import superiorDireito from "../../Assets/superiorDireito.png";
@@ -45,35 +46,36 @@ function Login() {
 
     return <>
         <Form className={style.pagina_conteudo} onSubmit={handleSubmit}>
+            <img src={LogoAzul} className={style.logo} />
             <Form.Group controlId="formEmail" className="mb-3">
-                <Form.Label>Email</Form.Label>
                 <Form.Control
                     type="email"
                     name="email"
-                    placeholder="Digite seu email"
+                    placeholder="Email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required />
             </Form.Group>
 
             <Form.Group controlId="formSenha" className="mb-3">
-                <Form.Label>Senha</Form.Label>
                 <Form.Control
                     type="password"
                     name="senha"
+                    placeholder="Senha"
                     value={senha}
                     onChange={(e) => setSenha(e.target.value)}
                     required />
             </Form.Group>
 
             <div>
-                <Button type="submit" variant="warning" disabled={!validacao()}>Entrar</Button>
+                <Button type="submit" variant="warning" disabled={!validacao()}>Enviar</Button>
             </div>
         </Form>
 
         <img src={centroEsquerdo} className={style.centroEsquerdo} />
         <img src={inferiorDireito} className={style.inferiorDireito} />
         <img src={superiorDireito} className={style.superiorDireito} />
+        
     </>
 }
 

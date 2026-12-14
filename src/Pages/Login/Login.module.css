@@ -1,4 +1,5 @@
 .pagina_conteudo{
+    position: relative;
     width: 100%;
     height: 100%;
 
@@ -34,4 +35,12 @@
     top: 0dvh;
     right: 0dvw;
     height: 50dvh;
+}
+
+.logo
+{
+    left: 41dvw;
+    top: -20dvh;
+    position:relative;
+    height: 7.5dvh;
 }
