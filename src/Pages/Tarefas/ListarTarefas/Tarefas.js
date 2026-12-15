@@ -21,15 +21,8 @@ export function Tarefas() {
   const [busca, setBusca] = useState("");
   const [mostrarModal, setMostrarModal] = useState(false);
   const [tarefaSelecionada, setTarefaSelecionada] = useState(null);
-<<<<<<< HEAD
   const [tarefasFiltradas, setTarefasFiltradas] = useState([])
   const tarefaBusca = tarefasFiltradas.filter((t) => t.nome.toLowerCase().includes(busca.trim().toLowerCase()))
-=======
-
-  const tarefasFiltradas = tarefas.filter((tarefa) =>
-    tarefa.nome.toLowerCase().includes(busca.trim().toLowerCase()),
-  );
->>>>>>> 685901b9fd0f77d3a80c98c94072608c5f60ddf1
 
   const handleClickDeletarTarefa = (tarefa) => {
     setTarefaSelecionada(tarefa);

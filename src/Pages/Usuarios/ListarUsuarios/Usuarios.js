@@ -76,22 +76,6 @@ export function Usuarios() {
             </Form.Group>
           </Form>
 
-<<<<<<< HEAD
-            <Table responsive className={style.tabela}>
-              <thead className={style.tabela_cabecalho}>
-                <tr>
-                  <th scope="col" className={style.coluna3x3}>Nome</th>
-                  <th scope="col" className={style.coluna3x3}>Email</th>
-                  <th scope="col" className={style.coluna3x3}>Ações</th>
-                </tr>
-              </thead>
-              <tbody className={style.tabela_corpo}>
-                {usuariosFiltrados.map((usuario) => (
-                  <tr key={usuario.id}>
-                    <td className={style.coluna3x3}>{usuario.nome}</td>
-                    <td className={style.coluna3x3}>{usuario.email}</td>
-                    <td className={style.coluna3x3}>
-=======
           <Table responsive>
             <thead className={style.tabela_cabecalho}>
               <tr>
@@ -107,7 +91,6 @@ export function Usuarios() {
                   <td className={style.colunaEmail}>{usuario.email}</td>
                   <td className={style.colunaAcoes}>
                     <div className={style.botoes}>
->>>>>>> 685901b9fd0f77d3a80c98c94072608c5f60ddf1
                       <Link
                         to="/usuario/editar"
                         state={usuario.id}
