@@ -6,6 +6,7 @@
 
 }
 
+
 .tabela {
     margin-top: 30px;
 }
@@ -35,9 +36,11 @@
 .pagina_cabecalho {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 20px;
+    align-items: center;
+    margin-bottom: 35px;
+}
 
-    & .botao_novo {
+.botao_novo {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -57,6 +60,10 @@
     align-items: center;
     gap: 10px;
     width: 250px;
+<<<<<<< HEAD
+=======
+    margin-top: 40px;
+>>>>>>> 685901b9fd0f77d3a80c98c94072608c5f60ddf1
 }
 
 .cabecalho_acoes {
@@ -64,6 +71,28 @@
     align-items: center;
     gap: 12px;
 }
+<<<<<<< HEAD
 .coluna4x4 {
     width: 30%;
+=======
+
+.colunaNome {
+    width: 20%;
+    text-align: left;
+}
+
+.colunaInicio {
+    width: 30%;
+    text-align: center;
+}
+
+.colunaFim {
+    width: 40%;
+    text-align: center;
+}
+
+.colunaAcoes {
+    width: 30%;
+    text-align: center;
+>>>>>>> 685901b9fd0f77d3a80c98c94072608c5f60ddf1
 }

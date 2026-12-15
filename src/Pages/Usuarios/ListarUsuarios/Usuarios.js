@@ -15,6 +15,7 @@ export function Usuarios() {
   const [busca, setBusca] = useState("");
   const [mostrarModal, setMostrarModal] = useState(false);
   const [usuarioSelecionado, setUsuarioSelecionado] = useState(null);
+
   const usuariosFiltrados = usuarios.filter((usuario) =>
     usuario.nome.toLowerCase().includes(busca.trim().toLowerCase()),
   );
@@ -75,6 +76,7 @@ export function Usuarios() {
             </Form.Group>
           </Form>
 
+<<<<<<< HEAD
             <Table responsive className={style.tabela}>
               <thead className={style.tabela_cabecalho}>
                 <tr>
@@ -89,6 +91,23 @@ export function Usuarios() {
                     <td className={style.coluna3x3}>{usuario.nome}</td>
                     <td className={style.coluna3x3}>{usuario.email}</td>
                     <td className={style.coluna3x3}>
+=======
+          <Table responsive>
+            <thead className={style.tabela_cabecalho}>
+              <tr>
+                <th className={style.colunaNome}>Nome</th>
+                <th className={style.colunaEmail}>Email</th>
+                <th className={style.colunaAcoes}>Ações</th>
+              </tr>
+            </thead>
+            <tbody className={style.tabela_corpo}>
+              {usuariosFiltrados.map((usuario) => (
+                <tr key={usuario.id}>
+                  <td className={style.colunaNome}>{usuario.nome}</td>
+                  <td className={style.colunaEmail}>{usuario.email}</td>
+                  <td className={style.colunaAcoes}>
+                    <div className={style.botoes}>
+>>>>>>> 685901b9fd0f77d3a80c98c94072608c5f60ddf1
                       <Link
                         to="/usuario/editar"
                         state={usuario.id}
@@ -102,11 +121,12 @@ export function Usuarios() {
                       >
                         <MdDelete />
                       </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </Table>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </Table>
 
           <Modal show={mostrarModal} onHide={handleFecharModal}>
             <Modal.Header closeButton>
@@ -122,7 +142,6 @@ export function Usuarios() {
               <Button variant="secondary" onClick={handleFecharModal}>
                 Cancelar
               </Button>
-
               <Button variant="danger" onClick={handleDeletar}>
                 Deletar
               </Button>
