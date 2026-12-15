@@ -104,7 +104,7 @@ function Historia() {
                                         <th scope="col" className={style.colunanome}>Nome</th>
                                         <th scope="col" className={style.coluna4x4}>Projeto</th>
                                         <th scope="col" className={style.coluna4x4}>Descrição</th>
-                                        <th scope="col" className={style.coluna4x4}>Ações</th>
+                                        <th scope="col" className={style.colunaacoes}>Ações</th>
                                     </tr>
                             </thead>
                             <tbody className={style.tabela_corpo}>
@@ -113,7 +113,7 @@ function Historia() {
                                         <td scope="row" className={style.colunanome}>{historia.nome}</td>
                                         <td scope="row" className={style.coluna4x4}>{projetos.filter(p => p.id === historia.projetoId)[0]?.nome}</td>
                                         <td scope="row" className={style.coluna4x4}>{historia.descricao}</td>
-                                        <td scope="row" className={style.coluna4x4}>
+                                        <td scope="row" className={style.colunaacoes}>
                                             <Link to="/historia/editar" state={historia.id} className={style.botao_editar}>
                                                 <MdEdit />
                                             </Link>

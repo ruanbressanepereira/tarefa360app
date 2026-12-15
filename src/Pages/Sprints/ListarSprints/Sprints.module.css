@@ -9,6 +9,9 @@
 
 .tabela {
     margin-top: 30px;
+    display: table;
+    table-layout: auto;
+    width: 100%;
 }
 
 
@@ -69,22 +72,7 @@
     gap: 12px;
 }
 
-.colunaNome {
-    width: 20%;
-    text-align: left;
-}
-
-.colunaInicio {
+.coluna4x4{
     width: 30%;
-    text-align: center;
-}
-
-.colunaFim {
-    width: 40%;
-    text-align: center;
-}
-
-.colunaAcoes {
-    width: 30%;
-    text-align: center;
+    border-bottom-width: 1px;
 }

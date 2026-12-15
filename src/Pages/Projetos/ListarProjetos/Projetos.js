@@ -94,17 +94,15 @@ export function Projetos() {
                     <Table responsive className={style.tabela}>
                         <thead className={style.tabela_cabecalho}>
                             <tr>
-                                <th className={style.colunaNome}>Nome</th>
-                                <th className={style.colunaDescricao}>Descrição</th>
-                                <th className={style.colunaAcoes}>Ações</th>
+                                <th className={style.coluna3x3}>Nome</th>
+                                <th className={style.coluna3x3}>Ações</th>
                             </tr>
                         </thead>
                         <tbody className={style.tabela_corpo}>
                             {listaDeNomes.map((projeto) => (
                                 <tr key={projeto.id}>
-                                    <td className={style.colunaNome}>{projeto.nome}</td>
-                                    <td className={style.colunaDescricao}>{projeto.descricao}</td>
-                                    <td className={style.colunaAcoes}>
+                                    <td className={style.coluna3x3}>{projeto.nome}</td>
+                                    <td className={style.coluna3x3}>
                                         <div className={style.botoes}>
                                             <Link to="/projeto/editar" state={projeto.id} className={style.botao_editar}>
                                                 <MdEdit />
