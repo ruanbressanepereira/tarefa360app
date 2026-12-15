@@ -96,43 +96,44 @@ function Historia() {
                             />
                         </Form.Group>
                     </Form>
-
-                    <Table responsive>
-                        <thead className={style.tabela_cabecalho}>
-                            <tr>
-                                <th className={style.coluna4x4}>Nome</th>
-                                <th className={style.coluna4x4}>Projeto</th>
-                                <th className={style.coluna4x4}>Descrição</th>
-                                <th className={style.coluna4x4}>Ações</th>
-                            </tr>
-                        </thead>
-                        <tbody className={style.tabela_corpo}>
-                            {historias.map((historia) => (
-                                <tr key={historia.id}>
-                                    <td className={style.coluna4x4}>{historia.nome}</td>
-                                    <td className={style.coluna4x4}>
-                                        {projetos.filter((p) => p.id === historia.projetoId)[0]?.nome}
-                                    </td>
-                                    <td className={style.coluna4x4}>{historia.descricao}</td>
-                                    <td className={style.coluna4x4}>
-                                        <Link
-                                            to="/historia/editar"
-                                            state={historia.id}
-                                            className={style.botao_editar}
-                                        >
-                                            <MdEdit />
-                                        </Link>
-                                        <button
-                                            onClick={() => handleClickDeletar(historia)}
-                                            className={style.botao_deletar}
-                                        >
-                                            <MdDelete />
-                                        </button>
-                                    </td>
+                    <div className={style.tabela}>
+                        <Table responsive >
+                            <thead className={style.tabela_cabecalho}>
+                                <tr>
+                                    <th className={style.coluna4x4}>Nome</th>
+                                    <th className={style.coluna4x4}>Projeto</th>
+                                    <th className={style.coluna4x4}>Descrição</th>
+                                    <th className={style.coluna4x4}>Ações</th>
                                 </tr>
-                            ))}
-                        </tbody>
-                    </Table>
+                            </thead>
+                            <tbody className={style.tabela_corpo}>
+                                {historias.map((historia) => (
+                                    <tr key={historia.id}>
+                                        <td className={style.coluna4x4}>{historia.nome}</td>
+                                        <td className={style.coluna4x4}>
+                                            {projetos.filter((p) => p.id === historia.projetoId)[0]?.nome}
+                                        </td>
+                                        <td className={style.coluna4x4}>{historia.descricao}</td>
+                                        <td className={style.coluna4x4}>
+                                            <Link
+                                                to="/historia/editar"
+                                                state={historia.id}
+                                                className={style.botao_editar}
+                                            >
+                                                <MdEdit />
+                                            </Link>
+                                            <button
+                                                onClick={() => handleClickDeletar(historia)}
+                                                className={style.botao_deletar}
+                                            >
+                                                <MdDelete />
+                                            </button>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </Table>
+                    </div>
 
                     <Modal show={mostrarModal} onHide={handleFecharModal}>
                         <Modal.Header closeButton>

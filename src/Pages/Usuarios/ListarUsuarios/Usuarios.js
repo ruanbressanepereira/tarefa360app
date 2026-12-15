@@ -75,41 +75,42 @@ export function Usuarios() {
               />
             </Form.Group>
           </Form>
-
-          <Table responsive>
-            <thead className={style.tabela_cabecalho}>
-              <tr>
-                <th className={style.coluna3x3}>Nome</th>
-                <th className={style.coluna3x3}>Email</th>
-                <th className={style.coluna3x3}>Ações</th>
-              </tr>
-            </thead>
-            <tbody className={style.tabela_corpo}>
-              {usuariosFiltrados.map((usuario) => (
-                <tr key={usuario.id}>
-                  <td className={style.coluna3x3}>{usuario.nome}</td>
-                  <td className={style.coluna3x3}>{usuario.email}</td>
-                  <td className={style.coluna3x3}>
-                    <div className={style.botoes}>
-                      <Link
-                        to="/usuario/editar"
-                        state={usuario.id}
-                        className={style.botao_editar}
-                      >
-                        <MdEdit />
-                      </Link>
-                      <button
-                        onClick={() => handleClickDeletar(usuario)}
-                        className={style.botao_deletar}
-                      >
-                        <MdDelete />
-                      </button>
-                    </div>
-                  </td>
+          <div className={style.tabela}>
+            <Table responsive>
+              <thead className={style.tabela_cabecalho}>
+                <tr>
+                  <th className={style.coluna3x3}>Nome</th>
+                  <th className={style.coluna3x3}>Email</th>
+                  <th className={style.coluna3x3}>Ações</th>
                 </tr>
-              ))}
-            </tbody>
-          </Table>
+              </thead>
+              <tbody className={style.tabela_corpo}>
+                {usuariosFiltrados.map((usuario) => (
+                  <tr key={usuario.id}>
+                    <td className={style.coluna3x3}>{usuario.nome}</td>
+                    <td className={style.coluna3x3}>{usuario.email}</td>
+                    <td className={style.coluna3x3}>
+                      <div className={style.botoes}>
+                        <Link
+                          to="/usuario/editar"
+                          state={usuario.id}
+                          className={style.botao_editar}
+                        >
+                          <MdEdit />
+                        </Link>
+                        <button
+                          onClick={() => handleClickDeletar(usuario)}
+                          className={style.botao_deletar}
+                        >
+                          <MdDelete />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </Table>
+          </div>
 
           <Modal show={mostrarModal} onHide={handleFecharModal}>
             <Modal.Header closeButton>
