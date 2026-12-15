@@ -8,6 +8,8 @@
 .tabela {
     margin-top: 30px;
     display: table;
+    table-layout: auto;
+    width: 100%;
 }
 
 .tabela_corpo svg {
@@ -56,17 +58,7 @@
     margin-top: -20px;
 }
 
-.colunaNome {
-    width: 15%;
-    text-align: left;
+.coluna3x3{
+    width: 90%;
+    border-bottom-width: 1px;
 }
-
-.colunaDescricao {
-    width: 55%;
-    text-align: center;
-}
-
- .colunaAcoes {
-    width: 10%;
-    text-align: center;
-} 

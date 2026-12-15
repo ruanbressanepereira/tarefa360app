@@ -6,6 +6,9 @@
 
 .tabela {
     margin-top: 30px;
+    display: table;
+    table-layout: auto;
+    width: 100%;
 }
 
 
@@ -59,26 +62,7 @@
     margin-bottom: 35px;
 }
 
-.colunaNome{
-    width: 20%;
-    text-align: left;
-}
-
-.colunaProjeto{
-    width: 20%;
-    text-align: center;
-}
-
-.colunaDescricao{
-    width: 40%;
-    text-align: center;
-}
-
-.colunaAcoes{
-    width: 10%;
-    text-align: center;
-}
-
-.coluna4x4 {
+.coluna4x4{
     width: 30%;
+    border-bottom-width: 1px;
 }

@@ -100,21 +100,21 @@ function Historia() {
                     <Table responsive>
                         <thead className={style.tabela_cabecalho}>
                             <tr>
-                                <th className={style.colunaNome}>Nome</th>
-                                <th className={style.colunaProjeto}>Projeto</th>
-                                <th className={style.colunaDescricao}>Descrição</th>
-                                <th className={style.colunaAcoes}>Ações</th>
+                                <th className={style.coluna4x4}>Nome</th>
+                                <th className={style.coluna4x4}>Projeto</th>
+                                <th className={style.coluna4x4}>Descrição</th>
+                                <th className={style.coluna4x4}>Ações</th>
                             </tr>
                         </thead>
                         <tbody className={style.tabela_corpo}>
                             {historias.map((historia) => (
                                 <tr key={historia.id}>
-                                    <td className={style.colunaNome}>{historia.nome}</td>
-                                    <td className={style.colunaProjeto}>
+                                    <td className={style.coluna4x4}>{historia.nome}</td>
+                                    <td className={style.coluna4x4}>
                                         {projetos.filter((p) => p.id === historia.projetoId)[0]?.nome}
                                     </td>
-                                    <td className={style.colunaDescricao}>{historia.descricao}</td>
-                                    <td className={style.colunaAcoes}>
+                                    <td className={style.coluna4x4}>{historia.descricao}</td>
+                                    <td className={style.coluna4x4}>
                                         <Link
                                             to="/historia/editar"
                                             state={historia.id}

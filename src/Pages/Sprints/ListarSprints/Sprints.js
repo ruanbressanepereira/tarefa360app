@@ -127,19 +127,19 @@ export function Sprints() {
                     <Table responsive className={style.tabela}>
                         <thead className={style.tabela_cabecalho}>
                             <tr>
-                                <th className={style.colunaNome}>Nome</th>
-                                <th className={style.colunaInicio}>Início</th>
-                                <th className={style.colunaFim}>Fim</th>
-                                <th className={style.colunaAcoes}>Ações</th>
+                                <th className={style.coluna4x4}>Nome</th>
+                                <th className={style.coluna4x4}>Início</th>
+                                <th className={style.coluna4x4}>Fim</th>
+                                <th className={style.coluna4x4}>Ações</th>
                             </tr>
                         </thead>
                         <tbody className={style.tabela_corpo}>
                             {sprintsFiltradas.map((sprint) => (
                                 <tr key={sprint.id}>
-                                    <td className={style.colunaNome}>{sprint.nome}</td>
-                                    <td className={style.colunaInicio}>{formatarData(sprint.dataInicio)}</td>
-                                    <td className={style.colunaFim}>{formatarData(sprint.dataFim)}</td>
-                                    <td className={style.colunaAcoes}>
+                                    <td className={style.coluna4x4}>{sprint.nome}</td>
+                                    <td className={style.coluna4x4}>{formatarData(sprint.dataInicio)}</td>
+                                    <td className={style.coluna4x4}>{formatarData(sprint.dataFim)}</td>
+                                    <td className={style.coluna4x4}>
                                         <div className={style.botoes}>
                                             <Link to="/sprint/editar" state={sprint.id} className={style.botao_editar}>
                                                 <MdEdit />

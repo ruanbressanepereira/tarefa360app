@@ -79,17 +79,17 @@ export function Usuarios() {
           <Table responsive>
             <thead className={style.tabela_cabecalho}>
               <tr>
-                <th className={style.colunaNome}>Nome</th>
-                <th className={style.colunaEmail}>Email</th>
-                <th className={style.colunaAcoes}>Ações</th>
+                <th className={style.coluna3x3}>Nome</th>
+                <th className={style.coluna3x3}>Email</th>
+                <th className={style.coluna3x3}>Ações</th>
               </tr>
             </thead>
             <tbody className={style.tabela_corpo}>
               {usuariosFiltrados.map((usuario) => (
                 <tr key={usuario.id}>
-                  <td className={style.colunaNome}>{usuario.nome}</td>
-                  <td className={style.colunaEmail}>{usuario.email}</td>
-                  <td className={style.colunaAcoes}>
+                  <td className={style.coluna3x3}>{usuario.nome}</td>
+                  <td className={style.coluna3x3}>{usuario.email}</td>
+                  <td className={style.coluna3x3}>
                     <div className={style.botoes}>
                       <Link
                         to="/usuario/editar"
