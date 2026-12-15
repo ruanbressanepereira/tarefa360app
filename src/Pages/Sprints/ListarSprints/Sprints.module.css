@@ -6,6 +6,7 @@
 
 }
 
+
 .tabela {
     margin-top: 30px;
 }
@@ -36,9 +37,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 35px;
 }
-
 
 .botao_novo {
     display: inline-flex;
@@ -59,11 +59,31 @@
     align-items: center;
     gap: 10px;
     width: 250px;
-    margin-top: 10px;
+    margin-top: 40px;
 }
 
 .cabecalho_acoes {
     display: flex;
     align-items: center;
     gap: 12px;
+}
+
+.colunaNome {
+    width: 20%;
+    text-align: left;
+}
+
+.colunaInicio {
+    width: 30%;
+    text-align: center;
+}
+
+.colunaFim {
+    width: 40%;
+    text-align: center;
+}
+
+.colunaAcoes {
+    width: 30%;
+    text-align: center;
 }

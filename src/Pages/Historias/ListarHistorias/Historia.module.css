@@ -33,6 +33,7 @@
 .pagina_cabecalho {
     display: flex;
     justify-content: space-between;
+    margin-bottom: 35px;
 
     & .botao_novo {
         text-decoration: none;
@@ -56,4 +57,25 @@
     align-items: center;
     gap: 10px;
     width: 250px;
+    margin-bottom: 35px;
+}
+
+.colunaNome{
+    width: 20%;
+    text-align: left;
+}
+
+.colunaProjeto{
+    width: 20%;
+    text-align: center;
+}
+
+.colunaDescricao{
+    width: 40%;
+    text-align: center;
+}
+
+.colunaAcoes{
+    width: 10%;
+    text-align: center;
 }

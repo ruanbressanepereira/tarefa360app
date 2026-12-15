@@ -15,6 +15,7 @@ export function Tarefas() {
   const [busca, setBusca] = useState("");
   const [mostrarModal, setMostrarModal] = useState(false);
   const [tarefaSelecionada, setTarefaSelecionada] = useState(null);
+
   const tarefasFiltradas = tarefas.filter((tarefa) =>
     tarefa.nome.toLowerCase().includes(busca.trim().toLowerCase()),
   );
@@ -75,40 +76,40 @@ export function Tarefas() {
             </Form.Group>
           </Form>
 
-          <div className={style.tabela}>
-            <Table responsive>
-              <thead className={style.tabela_cabecalho}>
-                <tr>
-                  <th>Nome</th>
-                  <th>Responsavel</th>
-                  <th>Ações</th>
+          <Table responsive>
+            <thead className={style.tabela_cabecalho}>
+              <tr>
+                <th className={style.colunaNome}>Nome</th>
+                <th className={style.colunaResponsavel}>Responsavel</th>
+                <th className={style.colunaAcoes}>Ações</th>
+              </tr>
+            </thead>
+            <tbody className={style.tabela_corpo}>
+              {tarefasFiltradas.map((tarefa) => (
+                <tr key={tarefa.id}>
+                  <td className={style.colunaNome}>{tarefa.nome}</td>
+                  <td className={style.colunaResponsavel}>
+                    {tarefa.usuarioEmail}
+                  </td>
+                  <td className={style.colunaAcoes}>
+                    <Link
+                      to="/tarefa/editar"
+                      state={tarefa.id}
+                      className={style.botao_editar}
+                    >
+                      <MdEdit />
+                    </Link>
+                    <button
+                      onClick={() => handleClickDeletarTarefa(tarefa)}
+                      className={style.botao_deletar}
+                    >
+                      <MdDelete />
+                    </button>
+                  </td>
                 </tr>
-              </thead>
-              <tbody className={style.tabela_corpo}>
-                {tarefasFiltradas.map((tarefa) => (
-                  <tr key={tarefa.id}>
-                    <td>{tarefa.nome}</td>
-                    <td>{tarefa.usuarioEmail}</td>
-                    <td>
-                      <Link
-                        to="/tarefa/editar"
-                        state={tarefa.id}
-                        className={style.botao_editar}
-                      >
-                        <MdEdit />
-                      </Link>
-                      <button
-                        onClick={() => handleClickDeletarTarefa(tarefa)}
-                        className={style.botao_deletar}
-                      >
-                        <MdDelete />
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </Table>
-          </div>
+              ))}
+            </tbody>
+          </Table>
 
           <Modal show={mostrarModal} onHide={handleFecharModal}>
             <Modal.Header closeButton>
@@ -123,7 +124,6 @@ export function Tarefas() {
               <Button variant="secondary" onClick={handleFecharModal}>
                 Cancelar
               </Button>
-
               <Button variant="danger" onClick={handleDeletarTarefa}>
                 Deletar
               </Button>

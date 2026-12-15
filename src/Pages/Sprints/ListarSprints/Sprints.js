@@ -127,25 +127,27 @@ export function Sprints() {
                     <Table responsive>
                         <thead className={style.tabela_cabecalho}>
                             <tr>
-                                <th>Nome</th>
-                                <th>Início</th>
-                                <th>Fim</th>
-                                <th>Ações</th>
+                                <th className={style.colunaNome}>Nome</th>
+                                <th className={style.colunaInicio}>Início</th>
+                                <th className={style.colunaFim}>Fim</th>
+                                <th className={style.colunaAcoes}>Ações</th>
                             </tr>
                         </thead>
                         <tbody className={style.tabela_corpo}>
                             {sprintsFiltradas.map((sprint) => (
                                 <tr key={sprint.id}>
-                                    <td>{sprint.nome}</td>
-                                    <td>{formatarData(sprint.dataInicio)}</td>
-                                    <td>{formatarData(sprint.dataFim)}</td>
-                                    <td>
-                                        <Link to="/sprint/editar" state={sprint.id} className={style.botao_editar}>
-                                            <MdEdit />
-                                        </Link>
-                                        <button onClick={() => handleClickDeletar(sprint)} className={style.botao_deletar}>
-                                            <MdDelete />
-                                        </button>
+                                    <td className={style.colunaNome}>{sprint.nome}</td>
+                                    <td className={style.colunaInicio}>{formatarData(sprint.dataInicio)}</td>
+                                    <td className={style.colunaFim}>{formatarData(sprint.dataFim)}</td>
+                                    <td className={style.colunaAcoes}>
+                                        <div className={style.botoes}>
+                                            <Link to="/sprint/editar" state={sprint.id} className={style.botao_editar}>
+                                                <MdEdit />
+                                            </Link>
+                                            <button onClick={() => handleClickDeletar(sprint)} className={style.botao_deletar}>
+                                                <MdDelete />
+                                            </button>
+                                        </div>
                                     </td>
                                 </tr>
                             ))}
