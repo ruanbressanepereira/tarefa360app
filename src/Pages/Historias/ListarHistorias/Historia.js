@@ -3,26 +3,26 @@ import { SideBar } from "../../../Components/SideBar/SideBar";
 import { TopBar } from "../../../Components/TopBar/TopBar";
 import ProjetoAPI from "../../../Services/ProjetoAPI";
 import HistoriaAPI from "../../../Services/HistoriaAPI";
-import style from "./Historia.module.css"
+import style from "./Historia.module.css";
 import Modal from "react-bootstrap/Modal";
 import Table from "react-bootstrap/esm/Table";
 import Button from "react-bootstrap/Button";
-import { MdEdit, MdDelete } from "react-icons/md"
+import { MdEdit, MdDelete } from "react-icons/md";
 import { Link } from "react-router-dom";
 import { Form } from "react-bootstrap";
 
 function Historia() {
     const [nome, setNome] = useState("");
-    const [historias, setHistorias] = useState([])
-    const [listaOriginal, setListaOriginal] = useState([])
-    const [projetos, setProjetos] = useState([])
+    const [historias, setHistorias] = useState([]);
+    const [listaOriginal, setListaOriginal] = useState([]);
+    const [projetos, setProjetos] = useState([]);
     const [mostrarModal, setMostrarModal] = useState(false);
-    const [historiaSelecionada, setHistoriaSelecionada] = useState(null)
+    const [historiaSelecionada, setHistoriaSelecionada] = useState(null);
 
     const handleClickDeletar = (historia) => {
-        setHistoriaSelecionada(historia)
+        setHistoriaSelecionada(historia);
         setMostrarModal(true);
-    }
+    };
 
     const handleFecharModal = () => {
         setMostrarModal(false);
@@ -30,14 +30,17 @@ function Historia() {
     };
 
     const handleBuscarPorNome = async (nomeBuscado) => {
-        setNome(nomeBuscado)
+        setNome(nomeBuscado);
 
         if (nomeBuscado === "") {
             setHistorias(listaOriginal);
-        }
-        else {
+        } else {
             try {
-                setHistorias(listaOriginal.filter((lista) => (lista.nome.toLowerCase().includes(nomeBuscado.toLowerCase()))));
+                setHistorias(
+                    listaOriginal.filter((lista) =>
+                        lista.nome.toLowerCase().includes(nomeBuscado.toLowerCase()),
+                    ),
+                );
             } catch (error) {
                 console.error("Erro ao buscar projetos:", error);
             }
@@ -46,37 +49,41 @@ function Historia() {
 
     async function handleDeletar() {
         try {
-            await HistoriaAPI.DeletarHistoria(historiaSelecionada.id)
-            setHistorias(historias.filter((historia) => (historia.id !== historiaSelecionada.id)))
-            handleFecharModal()
-        }
-        catch (error) {
-            console.error(`Um erro ocorreu ao tentar deletar a história: ${error}`)
+            await HistoriaAPI.DeletarHistoria(historiaSelecionada.id);
+            setHistorias(
+                historias.filter((historia) => historia.id !== historiaSelecionada.id),
+            );
+            handleFecharModal();
+        } catch (error) {
+            console.error(`Um erro ocorreu ao tentar deletar a história: ${error}`);
         }
     }
 
     async function CarregarHistorias() {
         try {
-            const historias2 = await HistoriaAPI.ListarTodasHistorias(true)
-            setHistorias(historias2)
-            setListaOriginal(historias2)
-            const projetos2 = await ProjetoAPI.listarAsync(true)
-            await setProjetos(projetos2)
-        }
-        catch (error) {
-            console.error(`Erro ocorreu ao tentar carregar histórias: ${error}`)
+            const historias2 = await HistoriaAPI.ListarTodasHistorias(true);
+            setHistorias(historias2);
+            setListaOriginal(historias2);
+            const projetos2 = await ProjetoAPI.listarAsync(true);
+            await setProjetos(projetos2);
+        } catch (error) {
+            console.error(`Erro ocorreu ao tentar carregar histórias: ${error}`);
         }
     }
 
-    useEffect(() => { CarregarHistorias(); }, [])
+    useEffect(() => {
+        CarregarHistorias();
+    }, []);
 
     return (
-        < SideBar >
+        <SideBar>
             <TopBar>
                 <div className={style.pagina_conteudo}>
                     <div className={style.pagina_cabecalho}>
                         <h3>Historias</h3>
-                        <Link to='/historia/novo' className={style.botao_novo}>+ Nova</Link>
+                        <Link to="/historia/novo" className={style.botao_novo}>
+                            + Nova
+                        </Link>
                     </div>
 
                     <Form className={style.campo_busca}>
@@ -94,7 +101,7 @@ function Historia() {
                         <Table responsive>
                             <thead className={style.tabela_cabecalho}>
                                     <tr>
-                                        <th scope="col" className={style.coluna4x4}>Nome</th>
+                                        <th scope="col" className={style.colunanome}>Nome</th>
                                         <th scope="col" className={style.coluna4x4}>Projeto</th>
                                         <th scope="col" className={style.coluna4x4}>Descrição</th>
                                         <th scope="col" className={style.coluna4x4}>Ações</th>
@@ -103,7 +110,7 @@ function Historia() {
                             <tbody className={style.tabela_corpo}>
                                 {historias.map((historia) => (
                                     <tr key={historia.id}>
-                                        <td scope="row" className={style.coluna4x4}>{historia.nome}</td>
+                                        <td scope="row" className={style.colunanome}>{historia.nome}</td>
                                         <td scope="row" className={style.coluna4x4}>{projetos.filter(p => p.id === historia.projetoId)[0]?.nome}</td>
                                         <td scope="row" className={style.coluna4x4}>{historia.descricao}</td>
                                         <td scope="row" className={style.coluna4x4}>
@@ -124,9 +131,12 @@ function Historia() {
                         <Modal.Header closeButton>
                             <Modal.Title>Confirmar</Modal.Title>
                         </Modal.Header>
+
                         <Modal.Body>
-                            Tem certeza que deseja deletar a historia {historiaSelecionada?.nome}?
+                            Tem certeza que deseja deletar a historia {historiaSelecionada?.nome}
+                            ?
                         </Modal.Body>
+
                         <Modal.Footer>
                             <Button variant="secondary" onClick={handleFecharModal}>
                                 Cancelar
@@ -138,8 +148,8 @@ function Historia() {
                     </Modal>
                 </div>
             </TopBar>
-        </SideBar >
-    )
+        </SideBar>
+    );
 }
 
 export default Historia;
