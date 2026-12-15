@@ -1,11 +1,11 @@
 import Table from "react-bootstrap/esm/Table";
 import { Link } from "react-router-dom";
-import { SideBar } from "../../Components/SideBar/SideBar";
-import { TopBar } from "../../Components/TopBar/TopBar";
+import { SideBar } from "../../../Components/SideBar/SideBar";
+import { TopBar } from "../../../Components/TopBar/TopBar";
 import style from "./Projetos.module.css";
 import { MdEdit, MdDelete } from "react-icons/md";
 import { useEffect, useState } from "react";
-import ProjetoAPI from "../../Services/ProjetoAPI";
+import ProjetoAPI from "../../../Services/ProjetoAPI";
 import Modal from "react-bootstrap/Modal";
 import Button from "react-bootstrap/Button";
 import { Form } from "react-bootstrap";
@@ -14,7 +14,6 @@ export function Projetos() {
     const [projetos, setProjetos] = useState([]);
     const [mostrarModal, setMostrarModal] = useState(false);
     const [projetoSelecionado, setProjetoSelecionado] = useState(null);
-    const [listaOriginal, setListaOriginal] = useState([])
     const [listaDeNomes, setListaDeNomes] = useState([]);
     const [nome, setNome] = useState("");
 
@@ -32,6 +31,7 @@ export function Projetos() {
     const handleDeletar = async () => {
         try {
             await ProjetoAPI.deletarAsync(projetoSelecionado.id);
+            setListaDeNomes(projetos.filter(projeto => projeto.id !== projetoSelecionado.id));
             setProjetos(projetos.filter(projeto => projeto.id !== projetoSelecionado.id));
         } catch (error) {
             console.error("Erro ao deletar projeto:", error);
@@ -45,7 +45,6 @@ export function Projetos() {
             const listaProjetos = await ProjetoAPI.listarAsync(true);
             setProjetos(listaProjetos);
             setListaDeNomes(listaProjetos);
-            setListaOriginal(listaProjetos);
         } catch (error) {
             console.error("Erro ao carregar projetos:", error);
         }
@@ -54,13 +53,12 @@ export function Projetos() {
     const handleBuscarPorNome = async (nomeBuscado) => {
         setNome(nomeBuscado);
 
-        if (nomeBuscado == "") {
-            setListaDeNomes(listaOriginal);
+        if (nomeBuscado === "") {
+            setListaDeNomes(projetos);
         }
         else {
             try {
-                const projetosEncontrados = await ProjetoAPI.buscarPorNomeAsync(nomeBuscado);
-                setListaDeNomes(projetosEncontrados ?? []);
+                setListaDeNomes(projetos.filter((lista) => (lista.nome.toLowerCase().includes(nomeBuscado.toLowerCase()))));
             } catch (error) {
                 console.error("Erro ao buscar projetos:", error);
             }
@@ -76,12 +74,14 @@ export function Projetos() {
             <TopBar>
                 <div className={style.pagina_conteudo}>
                     <div className={style.pagina_cabecalho}>
-                        <h3>Projetos</h3>
+
+                        <h3 className={style.bloco_titulo}>Projetos</h3>
+
                         <Link to="/projeto/novo" className={style.botao_novo}>+ Novo</Link>
                     </div>
-                    <Form>
+
+                    <Form className={style.campo_busca}>
                         <Form.Group>
-                            <Form.Label>Nome</Form.Label>
                             <Form.Control
                                 type="text"
                                 placeholder="Nome do projeto"
@@ -91,26 +91,28 @@ export function Projetos() {
                         </Form.Group>
                     </Form>
 
-                    <Table responsive>
+                    <Table responsive className={style.tabela}>
                         <thead className={style.tabela_cabecalho}>
                             <tr>
-                                <th>Nome</th>
-                                <th>Descrição</th>
-                                <th>Ações</th>
+                                <th className={style.colunaNome}>Nome</th>
+                                <th className={style.colunaDescricao}>Descrição</th>
+                                <th className={style.colunaAcoes}>Ações</th>
                             </tr>
                         </thead>
                         <tbody className={style.tabela_corpo}>
                             {listaDeNomes.map((projeto) => (
                                 <tr key={projeto.id}>
-                                    <td>{projeto.nome}</td>
-                                    <td>{projeto.descricao}</td>
-                                    <td>
-                                        <Link to="/projeto/editar" state={projeto.id} className={style.botao_editar}>
-                                            <MdEdit />
-                                        </Link>
-                                        <button onClick={() => handleClickDeletar(projeto)} className={style.botao_deletar}>
-                                            <MdDelete />
-                                        </button>
+                                    <td className={style.colunaNome}>{projeto.nome}</td>
+                                    <td className={style.colunaDescricao}>{projeto.descricao}</td>
+                                    <td className={style.colunaAcoes}>
+                                        <div className={style.botoes}>
+                                            <Link to="/projeto/editar" state={projeto.id} className={style.botao_editar}>
+                                                <MdEdit />
+                                            </Link>
+                                            <button onClick={() => handleClickDeletar(projeto)} className={style.botao_deletar}>
+                                                <MdDelete />
+                                            </button>
+                                        </div>
                                     </td>
                                 </tr>
                             ))}
@@ -135,6 +137,6 @@ export function Projetos() {
                     </Modal>
                 </div>
             </TopBar>
-        </SideBar>
+        </SideBar >
     );
 }

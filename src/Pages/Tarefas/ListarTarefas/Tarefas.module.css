@@ -1,0 +1,83 @@
+.pagina_conteudo {
+    width: 100%;
+    height: 100%;
+
+    padding: 50px;
+
+}
+
+.tabela {
+    margin-top: 30px;
+}
+
+
+.tabela_corpo svg {
+    color: #212529;
+
+    margin: 5px;
+    font-size: 25px;
+}
+
+.botao_editar svg:hover {
+    color: #f08830;
+}
+
+.botao_deletar {
+    border: none;
+    background: none;
+
+    & svg:hover {
+        color: #e4504b;
+    }
+}
+
+
+.pagina_cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+
+.botao_novo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 24px;
+    border-radius: 6px;
+    background-color: #f08830;
+
+    color: #ffffff;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.campo_busca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 250px;
+    margin-bottom: 35px;
+}
+
+.cabecalho_acoes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.colunaNome{
+    width: 15%;
+    text-align: left;
+}
+.colunaResponsavel{
+    width: 55%;
+    text-align: center;
+}
+
+.colunaAcoes{
+    width: 10%;
+    text-align: center;
+}

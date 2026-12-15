@@ -3,12 +3,17 @@
     height: 100%;
 
     padding: 50px;
+
 }
 
 .tabela {
     margin-top: 30px;
+
 }
 
+.tabela_cabecalho {
+    text-align: left;
+}
 
 .tabela_corpo svg {
     color: #212529;
@@ -30,25 +35,46 @@
     }
 }
 
+
 .pagina_cabecalho {
     display: flex;
     justify-content: space-between;
+    margin-bottom: 35px;
 
     & .botao_novo {
         text-decoration: none;
-
-
         color: #ffffff;
-
-
-        padding: 10px;
-        padding-left: 20px;
-        padding-right: 20px;
-
-
+        padding: 10px 20px;
         border-radius: 10px;
         background-color: #f08830;
     }
-
 }
 
+.campo_busca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 250px;
+    margin-bottom: 35px;
+}
+
+.cabecalho_acoes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.colunaNome {
+    width: 15%;
+    text-align: left;
+}
+
+.colunaEmail {
+    width: 55%;
+    text-align: center;
+}
+
+.colunaAcoes {
+    width: 10%;
+    text-align: center;
+}

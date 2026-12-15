@@ -1,0 +1,25 @@
+.pagina_conteudo {
+    width: 100%;
+    height: 100%;
+    padding: 50px
+}
+
+.pagina_coluna1,
+.pagina_coluna2 {
+    display: flex;
+    gap: 16px
+}
+
+.pagina_coluna1>*,
+.pagina_coluna2>* {
+    flex: 1;
+    min-width: 0
+}
+
+@media(max-width:600px) {
+
+    .pagina_coluna1,
+    .pagina_coluna2 {
+        flex-direction: column
+    }
+}

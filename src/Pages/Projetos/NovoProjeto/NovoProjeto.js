@@ -1,19 +1,17 @@
-import { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import { SideBar } from "../../Components/SideBar/SideBar";
-import { TopBar } from "../../Components/TopBar/TopBar";
-import style from "./EditarProjeto.module.css";
-import ProjetoAPI from "../../Services/ProjetoAPI";
+import { useState } from "react";
+import { SideBar } from "../../../Components/SideBar/SideBar";
+import { TopBar } from "../../../Components/TopBar/TopBar";
+import style from "./NovoProjeto.module.css";
+import { useNavigate } from "react-router-dom";
+import ProjetoAPI from "../../../Services/ProjetoAPI";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
-import { BsCloudCheckFill } from "react-icons/bs";
+import { IoMdSave } from "react-icons/io";
 
-export function EditarProjeto() {
-    const location = useLocation();
-    const navigate = useNavigate();
-    const [id] = useState(location.state);
+export function NovoProjeto() {
     const [nome, setNome] = useState("");
     const [descricao, setDescricao] = useState("");
+    const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -21,28 +19,12 @@ export function EditarProjeto() {
         if (!isFormValid()) return;
 
         try {
-            await ProjetoAPI.atualizarAsync(id, nome.trim(), descricao.trim());
+            await ProjetoAPI.criarAsync(nome.trim(), descricao.trim());
             navigate("/projetos");
         } catch (error) {
-            console.error("Erro ao atualizar projeto:", error);
+            console.error("Erro ao criar projeto:", error);
         }
     };
-
-    useEffect(() => {
-        const buscarDadosProjeto = async () => {
-            try {
-                const projeto = await ProjetoAPI.obterAsync(id);
-                setNome(projeto.nome);
-                setDescricao(projeto.descricao || "");
-            } catch (error) {
-                console.error("Erro ao buscar dados do projeto:", error);
-            }
-        };
-
-        if (id) {
-            buscarDadosProjeto();
-        }
-    }, [id]);
 
     const isFormValid = () => nome.trim() !== "";
 
@@ -50,7 +32,7 @@ export function EditarProjeto() {
         <SideBar>
             <TopBar>
                 <div className={style.pagina_conteudo}>
-                    <h3>Editar Projeto</h3>
+                    <h3>Novo Projeto</h3>
 
                     <Form onSubmit={handleSubmit}>
                         <Form.Group controlId="formNome" className="mb-3">
@@ -78,7 +60,7 @@ export function EditarProjeto() {
                         </Form.Group>
 
                         <Button variant="primary" type="submit" disabled={!isFormValid()}>
-                            <BsCloudCheckFill /> Salvar
+                            <IoMdSave /> Salvar
                         </Button>
                     </Form>
                 </div>
