@@ -95,6 +95,7 @@ export function Projetos() {
                             <thead className={style.tabela_cabecalho}>
                                 <tr>
                                     <th className={style.coluna3x3}>Nome</th>
+                                    <th className={style.coluna3x3}>Descrição</th>
                                     <th className={style.coluna3x3}>Ações</th>
                                 </tr>
                             </thead>
@@ -102,6 +103,7 @@ export function Projetos() {
                                 {listaDeNomes.map((projeto) => (
                                     <tr key={projeto.id}>
                                         <td className={style.coluna3x3}>{projeto.nome}</td>
+                                        <td className={style.coluna3x3}>{projeto.descricao}</td>
                                         <td className={style.coluna3x3}>
                                             <div className={style.botoes}>
                                                 <Link to="/projeto/editar" state={projeto.id} className={style.botao_editar}>

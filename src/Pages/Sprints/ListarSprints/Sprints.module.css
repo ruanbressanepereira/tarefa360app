@@ -12,6 +12,7 @@
     display: table;
     table-layout: auto;
     width: 100%;
+    
 }
 
 
@@ -72,7 +73,30 @@
     gap: 12px;
 }
 
-.coluna4x4{
+.colunanome{
+    width: 50%;
+    border-bottom-width: 1px;
+    
+}
+.colunainicio{
+    width: 15%;
+    border-bottom-width: 1px;
+    
+}
+.colunafim{
+    width: 10%;
+    text-align: right;
+    border-bottom-width: 1px;
+    
+}
+.colunafim2{
+    width: 10%;
+    border-bottom-width: 1px;
+    
+}
+.colunaacoes{
     width: 30%;
     border-bottom-width: 1px;
+    text-align: right;
+    
 }
