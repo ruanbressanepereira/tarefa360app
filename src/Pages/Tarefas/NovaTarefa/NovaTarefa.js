@@ -166,7 +166,7 @@ export function NovaTarefa() {
                 onChange={(e) => setProjetoId(e.target.value)}
                 required
               >
-                <option value="">Selecione o projeto</option>
+                <option value="">Projeto</option>
                 {projetos.map((projeto) => (
                   <option key={projeto.id} value={projeto.id}>
                     {projeto.nome}

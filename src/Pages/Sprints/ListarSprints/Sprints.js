@@ -124,22 +124,22 @@ export function Sprints() {
                     </div>
 
 
-                    <Table responsive>
+                    <Table responsive className={style.tabela}>
                         <thead className={style.tabela_cabecalho}>
                             <tr>
-                                <th>Nome</th>
-                                <th>Início</th>
-                                <th>Fim</th>
-                                <th>Ações</th>
+                                <th scope="col" className={style.coluna4x4}>Nome</th>
+                                <th scope="col" className={style.coluna4x4}>Início</th>
+                                <th scope="col" className={style.coluna4x4}>Fim</th>
+                                <th scope="col" className={style.coluna4x4}>Ações</th>
                             </tr>
                         </thead>
                         <tbody className={style.tabela_corpo}>
                             {sprintsFiltradas.map((sprint) => (
                                 <tr key={sprint.id}>
-                                    <td>{sprint.nome}</td>
-                                    <td>{formatarData(sprint.dataInicio)}</td>
-                                    <td>{formatarData(sprint.dataFim)}</td>
-                                    <td>
+                                    <td className={style.coluna4x4}>{sprint.nome}</td>
+                                    <td className={style.coluna4x4}>{formatarData(sprint.dataInicio)}</td>
+                                    <td className={style.coluna4x4}>{formatarData(sprint.dataFim)}</td>
+                                    <td className={style.coluna4x4}>
                                         <Link to="/sprint/editar" state={sprint.id} className={style.botao_editar}>
                                             <MdEdit />
                                         </Link>

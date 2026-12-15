@@ -94,18 +94,19 @@ function Historia() {
                     <Table responsive>
                         <thead className={style.tabela_cabecalho}>
                             <tr>
-                                <th>Nome</th>
-                                <th>Projeto</th>
-                                <th>Descrição</th>
+                                <th scope="col" className={style.coluna4x4}>Nome</th>
+                                <th scope="col" className={style.coluna4x4}>Projeto</th>
+                                <th scope="col" className={style.coluna4x4}>Descrição</th>
+                                <th scope="col" className={style.coluna4x4}>Ações</th>
                             </tr>
                         </thead>
                         <tbody className={style.tabela_corpo}>
                             {historias.map((historia) => (
                                 <tr key={historia.id}>
-                                    <td>{historia.nome}</td>
-                                    <td>{projetos.filter(p => p.id === historia.projetoId)[0]?.nome}</td>
-                                    <td>{historia.descricao}</td>
-                                    <td>
+                                    <td className={style.coluna4x4}>{historia.nome}</td>
+                                    <td className={style.coluna4x4}>{projetos.filter(p => p.id === historia.projetoId)[0]?.nome}</td>
+                                    <td className={style.coluna4x4}>{historia.descricao}</td>
+                                    <td className={style.coluna4x4}>
                                         <Link to="/historia/editar" state={historia.id} className={style.botao_editar}>
                                             <MdEdit />
                                         </Link>

@@ -89,20 +89,20 @@ export function Projetos() {
                         </Form.Group>
                     </Form>
 
-                    <Table responsive>
+                    <Table responsive className={style.tabela}>
                         <thead className={style.tabela_cabecalho}>
                             <tr>
-                                <th>Nome</th>
-                                <th>Descrição</th>
-                                <th>Ações</th>
+                                <th className={style.coluna3x3}>Nome</th>
+                                <th className={style.coluna3x3}>Descrição</th>
+                                <th className={style.coluna3x3}>Ações</th>
                             </tr>
                         </thead>
                         <tbody className={style.tabela_corpo}>
                             {listaDeNomes.map((projeto) => (
                                 <tr key={projeto.id}>
-                                    <td>{projeto.nome}</td>
-                                    <td>{projeto.descricao}</td>
-                                    <td>
+                                    <td className={style.coluna3x3} scope="row">{projeto.nome}</td>
+                                    <td className={style.coluna3x3}>{projeto.descricao}</td>
+                                    <td className={style.coluna3x3}>
                                         <Link to="/projeto/editar" state={projeto.id} className={style.botao_editar}>
                                             <MdEdit />
                                         </Link>

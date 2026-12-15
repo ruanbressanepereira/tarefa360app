@@ -1,7 +1,6 @@
 .pagina_conteudo {
     width: 100%;
     height: 100%;
-
     padding: 50px;
 }
 
@@ -56,4 +55,8 @@
     align-items: center;
     gap: 10px;
     width: 250px;
+}
+
+.coluna4x4 {
+    width: 30%;
 }

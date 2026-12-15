@@ -75,21 +75,20 @@ export function Usuarios() {
             </Form.Group>
           </Form>
 
-          <div className={style.tabela}>
-            <Table responsive>
+            <Table responsive className={style.tabela}>
               <thead className={style.tabela_cabecalho}>
                 <tr>
-                  <th>Nome</th>
-                  <th>Email</th>
-                  <th>Ações</th>
+                  <th scope="col" className={style.coluna3x3}>Nome</th>
+                  <th scope="col" className={style.coluna3x3}>Email</th>
+                  <th scope="col" className={style.coluna3x3}>Ações</th>
                 </tr>
               </thead>
               <tbody className={style.tabela_corpo}>
                 {usuariosFiltrados.map((usuario) => (
                   <tr key={usuario.id}>
-                    <td>{usuario.nome}</td>
-                    <td>{usuario.email}</td>
-                    <td>
+                    <td className={style.coluna3x3}>{usuario.nome}</td>
+                    <td className={style.coluna3x3}>{usuario.email}</td>
+                    <td className={style.coluna3x3}>
                       <Link
                         to="/usuario/editar"
                         state={usuario.id}
@@ -108,7 +107,6 @@ export function Usuarios() {
                 ))}
               </tbody>
             </Table>
-          </div>
 
           <Modal show={mostrarModal} onHide={handleFecharModal}>
             <Modal.Header closeButton>
