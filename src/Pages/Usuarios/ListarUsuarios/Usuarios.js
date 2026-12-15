@@ -15,6 +15,7 @@ export function Usuarios() {
   const [busca, setBusca] = useState("");
   const [mostrarModal, setMostrarModal] = useState(false);
   const [usuarioSelecionado, setUsuarioSelecionado] = useState(null);
+
   const usuariosFiltrados = usuarios.filter((usuario) =>
     usuario.nome.toLowerCase().includes(busca.trim().toLowerCase()),
   );
@@ -74,35 +75,36 @@ export function Usuarios() {
               />
             </Form.Group>
           </Form>
-
           <div className={style.tabela}>
             <Table responsive>
               <thead className={style.tabela_cabecalho}>
                 <tr>
-                  <th>Nome</th>
-                  <th>Email</th>
-                  <th>Ações</th>
+                  <th className={style.coluna3x3}>Nome</th>
+                  <th className={style.coluna3x3}>Email</th>
+                  <th className={style.coluna3x3}>Ações</th>
                 </tr>
               </thead>
               <tbody className={style.tabela_corpo}>
                 {usuariosFiltrados.map((usuario) => (
                   <tr key={usuario.id}>
-                    <td>{usuario.nome}</td>
-                    <td>{usuario.email}</td>
-                    <td>
-                      <Link
-                        to="/usuario/editar"
-                        state={usuario.id}
-                        className={style.botao_editar}
-                      >
-                        <MdEdit />
-                      </Link>
-                      <button
-                        onClick={() => handleClickDeletar(usuario)}
-                        className={style.botao_deletar}
-                      >
-                        <MdDelete />
-                      </button>
+                    <td className={style.coluna3x3}>{usuario.nome}</td>
+                    <td className={style.coluna3x3}>{usuario.email}</td>
+                    <td className={style.coluna3x3}>
+                      <div className={style.botoes}>
+                        <Link
+                          to="/usuario/editar"
+                          state={usuario.id}
+                          className={style.botao_editar}
+                        >
+                          <MdEdit />
+                        </Link>
+                        <button
+                          onClick={() => handleClickDeletar(usuario)}
+                          className={style.botao_deletar}
+                        >
+                          <MdDelete />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -124,7 +126,6 @@ export function Usuarios() {
               <Button variant="secondary" onClick={handleFecharModal}>
                 Cancelar
               </Button>
-
               <Button variant="danger" onClick={handleDeletar}>
                 Deletar
               </Button>

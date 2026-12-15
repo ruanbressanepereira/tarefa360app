@@ -6,8 +6,12 @@
 
 }
 
+
 .tabela {
     margin-top: 30px;
+    display: table;
+    table-layout: auto;
+    width: 100%;
 }
 
 
@@ -36,9 +40,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 35px;
 }
-
 
 .botao_novo {
     display: inline-flex;
@@ -54,16 +57,22 @@
     white-space: nowrap;
 }
 
+
 .campo_busca {
     display: flex;
     align-items: center;
     gap: 10px;
     width: 250px;
-    margin-top: 10px;
+    margin-top: 40px;
 }
 
 .cabecalho_acoes {
     display: flex;
     align-items: center;
     gap: 12px;
+}
+
+.coluna4x4{
+    width: 30%;
+    border-bottom-width: 1px;
 }

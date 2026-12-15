@@ -1,19 +1,14 @@
 .pagina_conteudo {
     width: 100%;
     height: 100%;
-
     padding: 50px;
 }
 
 .tabela {
     margin-top: 30px;
-    overflow: hidden;
     display: table;
-
     table-layout: auto;
-    width: 105%;
-    max-width: 100dvw;
-    text-align: center;
+    width: 100%;
 }
 
 
@@ -40,6 +35,7 @@
 .pagina_cabecalho {
     display: flex;
     justify-content: space-between;
+    margin-bottom: 35px;
 
     & .botao_novo {
         text-decoration: none;
@@ -63,9 +59,10 @@
     align-items: center;
     gap: 10px;
     width: 250px;
+    margin-bottom: 35px;
 }
 
-.coluna4x4 {
-    border-bottom-width: 1px;
+.coluna4x4{
     width: 30%;
+    border-bottom-width: 1px;
 }

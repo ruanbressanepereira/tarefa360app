@@ -74,7 +74,9 @@ export function Projetos() {
             <TopBar>
                 <div className={style.pagina_conteudo}>
                     <div className={style.pagina_cabecalho}>
-                        <h3>Projetos</h3>
+
+                        <h3 className={style.bloco_titulo}>Projetos</h3>
+
                         <Link to="/projeto/novo" className={style.botao_novo}>+ Novo</Link>
                     </div>
 
@@ -88,33 +90,33 @@ export function Projetos() {
                             />
                         </Form.Group>
                     </Form>
-
-                    <Table responsive>
-                        <thead className={style.tabela_cabecalho}>
-                            <tr>
-                                <th>Nome</th>
-                                <th>Descrição</th>
-                                <th>Ações</th>
-                            </tr>
-                        </thead>
-                        <tbody className={style.tabela_corpo}>
-                            {listaDeNomes.map((projeto) => (
-                                <tr key={projeto.id}>
-                                    <td>{projeto.nome}</td>
-                                    <td>{projeto.descricao}</td>
-                                    <td>
-                                        <Link to="/projeto/editar" state={projeto.id} className={style.botao_editar}>
-                                            <MdEdit />
-                                        </Link>
-                                        <button onClick={() => handleClickDeletar(projeto)} className={style.botao_deletar}>
-                                            <MdDelete />
-                                        </button>
-                                    </td>
+                    <div className={style.tabela}>
+                        <Table responsive>
+                            <thead className={style.tabela_cabecalho}>
+                                <tr>
+                                    <th className={style.coluna3x3}>Nome</th>
+                                    <th className={style.coluna3x3}>Ações</th>
                                 </tr>
-                            ))}
-                        </tbody>
-                    </Table>
-
+                            </thead>
+                            <tbody className={style.tabela_corpo}>
+                                {listaDeNomes.map((projeto) => (
+                                    <tr key={projeto.id}>
+                                        <td className={style.coluna3x3}>{projeto.nome}</td>
+                                        <td className={style.coluna3x3}>
+                                            <div className={style.botoes}>
+                                                <Link to="/projeto/editar" state={projeto.id} className={style.botao_editar}>
+                                                    <MdEdit />
+                                                </Link>
+                                                <button onClick={() => handleClickDeletar(projeto)} className={style.botao_deletar}>
+                                                    <MdDelete />
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </Table>
+                    </div>
                     <Modal show={mostrarModal} onHide={handleFecharModal}>
                         <Modal.Header closeButton>
                             <Modal.Title>Confirmar</Modal.Title>
@@ -133,6 +135,6 @@ export function Projetos() {
                     </Modal>
                 </div>
             </TopBar>
-        </SideBar>
+        </SideBar >
     );
 }

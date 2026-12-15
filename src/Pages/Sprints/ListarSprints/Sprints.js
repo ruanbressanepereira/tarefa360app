@@ -122,35 +122,37 @@ export function Sprints() {
                             <Link to="/sprints/nova" className={style.botao_novo}>+ Nova </Link>
                         </div>
                     </div>
-
-
-                    <Table responsive>
-                        <thead className={style.tabela_cabecalho}>
-                            <tr>
-                                <th>Nome</th>
-                                <th>Início</th>
-                                <th>Fim</th>
-                                <th>Ações</th>
-                            </tr>
-                        </thead>
-                        <tbody className={style.tabela_corpo}>
-                            {sprintsFiltradas.map((sprint) => (
-                                <tr key={sprint.id}>
-                                    <td>{sprint.nome}</td>
-                                    <td>{formatarData(sprint.dataInicio)}</td>
-                                    <td>{formatarData(sprint.dataFim)}</td>
-                                    <td>
-                                        <Link to="/sprint/editar" state={sprint.id} className={style.botao_editar}>
-                                            <MdEdit />
-                                        </Link>
-                                        <button onClick={() => handleClickDeletar(sprint)} className={style.botao_deletar}>
-                                            <MdDelete />
-                                        </button>
-                                    </td>
+                    <div className={style.tabela}>
+                        <Table responsive>
+                            <thead className={style.tabela_cabecalho}>
+                                <tr>
+                                    <th className={style.coluna4x4}>Nome</th>
+                                    <th className={style.coluna4x4}>Início</th>
+                                    <th className={style.coluna4x4}>Fim</th>
+                                    <th className={style.coluna4x4}>Ações</th>
                                 </tr>
-                            ))}
-                        </tbody>
-                    </Table>
+                            </thead>
+                            <tbody className={style.tabela_corpo}>
+                                {sprintsFiltradas.map((sprint) => (
+                                    <tr key={sprint.id}>
+                                        <td className={style.coluna4x4}>{sprint.nome}</td>
+                                        <td className={style.coluna4x4}>{formatarData(sprint.dataInicio)}</td>
+                                        <td className={style.coluna4x4}>{formatarData(sprint.dataFim)}</td>
+                                        <td className={style.coluna4x4}>
+                                            <div className={style.botoes}>
+                                                <Link to="/sprint/editar" state={sprint.id} className={style.botao_editar}>
+                                                    <MdEdit />
+                                                </Link>
+                                                <button onClick={() => handleClickDeletar(sprint)} className={style.botao_deletar}>
+                                                    <MdDelete />
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </Table>
+                    </div>
 
                     <Modal show={mostrarModal} onHide={handleFecharModal}>
                         <Modal.Header closeButton>

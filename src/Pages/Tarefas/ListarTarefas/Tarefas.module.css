@@ -8,6 +8,9 @@
 
 .tabela {
     margin-top: 30px;
+    display: table;
+    table-layout: auto;
+    width: 100%
 }
 
 
@@ -36,7 +39,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 35px;
 }
 
 
@@ -59,11 +62,16 @@
     align-items: center;
     gap: 10px;
     width: 250px;
-    margin-top: 10px;
+    margin-bottom: 35px;
 }
 
 .cabecalho_acoes {
     display: flex;
     align-items: center;
     gap: 12px;
+}
+
+.coluna3x3{
+    width: 45%;
+    border-bottom-width: 1px;
 }

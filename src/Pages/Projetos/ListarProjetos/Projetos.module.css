@@ -7,6 +7,9 @@
 
 .tabela {
     margin-top: 30px;
+    display: table;
+    table-layout: auto;
+    width: 100%;
 }
 
 .tabela_corpo svg {
@@ -32,6 +35,7 @@
 .pagina_cabecalho {
     display: flex;
     justify-content: space-between;
+    margin-bottom: 35px;
 
     & .botao_novo {
         text-decoration: none;
@@ -41,10 +45,20 @@
         background-color: #f08830;
     }
 }
+
 .campo_busca {
     display: flex;
     align-items: center;
     gap: 10px;
     width: 250px;
-    margin-top: 10px;
+    margin-bottom: 35px;
+}
+
+.bloco_titulo h3 {
+    margin-top: -20px;
+}
+
+.coluna3x3{
+    width: 90%;
+    border-bottom-width: 1px;
 }
