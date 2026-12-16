@@ -60,9 +60,9 @@
     margin-bottom: 35px;
 }
 
-.coluna4x4 {
-    border-bottom-width: 1px;
+.coluna4x4{
     width: 30%;
+    border-bottom-width: 1px;
 }
 
 .cabecalho_acoes {
