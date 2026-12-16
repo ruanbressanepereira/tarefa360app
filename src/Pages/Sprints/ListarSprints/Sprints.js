@@ -16,7 +16,7 @@ export function Sprints() {
     const [sprints, setSprints] = useState([]);
     const [mostrarModal, setMostrarModal] = useState(false);
     const [sprintSelecionado, setSprintSelecionado] = useState(null);
-    const [listaOriginal] = useState([])
+    const [listaOriginal, setListaOriginal] = useState([])
     const [listaDeNomes, setListaDeNomes] = useState([]);
     const [nome, setNome] = useState("");
     const [projetos, setProjetos] = useState([]);
@@ -54,6 +54,7 @@ export function Sprints() {
         try {
             const listaSprints = await SprintsAPI.listarAsync(true);
             setSprints(listaSprints);
+            setListaOriginal(listaSprints);
             setListaDeNomes(listaSprints);
         } catch (error) {
             console.error("Erro ao carregar sprints:", error);
@@ -64,11 +65,11 @@ export function Sprints() {
         setNome(nomeBuscado);
 
         if (!nomeBuscado) {
-            setListaDeNomes(listaOriginal);
+            setListaDeNomes(sprints);
         }
         else {
             try {
-                setSprints(listaOriginal.filter((lista) => (lista.nome.ToLowerCase().inlcudes(nomeBuscado.ToLowerCase()))));
+                setListaDeNomes(sprints.filter((lista) => (lista.nome.toLowerCase().includes(nomeBuscado.toLowerCase()))));
             } catch (error) {
                 console.error("Erro ao buscar sprints:", error);
             }
