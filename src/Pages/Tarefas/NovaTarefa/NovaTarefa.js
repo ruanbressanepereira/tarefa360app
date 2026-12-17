@@ -216,7 +216,7 @@ export function NovaTarefa() {
               <Form.Control
                 as="textarea"
                 rows={3}
-                placeholder="Digite a descrição do projeto"
+                placeholder="Digite a descrição da tarefa"
                 name="descricao"
                 value={descricao}
                 onChange={(e) => setDescricao(e.target.value)}

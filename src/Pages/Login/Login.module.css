@@ -1,4 +1,4 @@
-.pagina_conteudo{
+.pagina_conteudo {
     position: relative;
     width: 100%;
     height: 100%;
@@ -10,10 +10,16 @@
     place-content: center;
     align-items: center;
     place-items: center;
+
+    & .input {
+        border: none;
+        background-color: transparent;
+        border-bottom: 1px gray solid;
+        border-radius: 0;
+    }
 }
 
-.centroEsquerdo
-{
+.centroEsquerdo {
     position: relative;
     top: 0dvh;
     overflow: hidden;
@@ -21,26 +27,23 @@
     height: 100dvh;
 }
 
-.inferiorDireito
-{
+.inferiorDireito {
     right: 0dvw;
     bottom: 0dvh;
     position: absolute;
     height: 25dvh;
 }
 
-.superiorDireito
-{
+.superiorDireito {
     position: absolute;
     top: 0dvh;
     right: 0dvw;
     height: 50dvh;
 }
 
-.logo
-{
+.logo {
     left: 41dvw;
-    top: -20dvh;
-    position:relative;
+    top: -15dvh;
+    position: relative;
     height: 7.5dvh;
 }
