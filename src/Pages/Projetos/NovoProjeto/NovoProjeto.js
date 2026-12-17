@@ -41,6 +41,8 @@ export function NovoProjeto() {
                                 type="text"
                                 placeholder="Digite o nome do projeto"
                                 name="nome"
+                                maxLength={100}
+                                minLength={3}
                                 value={nome}
                                 onChange={(e) => setNome(e.target.value)}
                                 required
@@ -52,6 +54,7 @@ export function NovoProjeto() {
                             <Form.Control
                                 as="textarea"
                                 rows={3}
+                                maxLength={500}
                                 placeholder="Digite a descrição do projeto"
                                 name="descricao"
                                 value={descricao}

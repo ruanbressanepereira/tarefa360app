@@ -77,6 +77,8 @@ export function EditarSprints() {
                                 type="text"
                                 placeholder="Digite o novo nome da sprint"
                                 name="nome"
+                                maxLength={100}
+                                minLength={3}
                                 value={nome}
                                 onChange={(e) => setNome(e.target.value)}
                                 required

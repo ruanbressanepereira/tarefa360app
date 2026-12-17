@@ -58,6 +58,8 @@ function NovaHistoria() {
                                 type="text"
                                 placeholder="Criar pagina de usuários"
                                 name="nome"
+                                maxLength={100}
+                                minLength={3}
                                 value={nome}
                                 onChange={(e) => (setNome(e.target.value))}
                                 required
@@ -83,6 +85,7 @@ function NovaHistoria() {
                                 type="text"
                                 placeholder="Criar pagina de usuários, incluindo login, lista de usuários, perfis, etc."
                                 name="descricao"
+                                maxLength={500}
                                 value={descricao}
                                 onChange={(e) => (setDescricao(e.target.value))}
                                 required

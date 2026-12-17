@@ -62,6 +62,8 @@ export function NovoUsuario() {
                                     type="text"
                                     placeholder="Digite seu nome"
                                     name="nome"
+                                    maxLength={100}
+                                    minLength={3}
                                     value={nome}
                                     onChange={(e) => setNome(e.target.value)}
                                     required
@@ -74,6 +76,7 @@ export function NovoUsuario() {
                                     type="email"
                                     placeholder="Digite seu email"
                                     name="email"
+                                    maxLength={200}
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     required
@@ -88,6 +91,8 @@ export function NovoUsuario() {
                                     type="password"
                                     placeholder="******"
                                     name="senha"
+                                    maxLength={100}
+                                    minLength={3}
                                     value={senha}
                                     onChange={(e) => setSenha(e.target.value)}
                                     required

@@ -213,6 +213,8 @@ export function EditarTarefa() {
                 <Form.Control
                   as="select"
                   name="sprintId"
+                  minLength={3}
+                  maxLength={100}
                   value={sprintId}
                   onChange={(e) => setSprintId(e.target.value)}
                   required
@@ -231,6 +233,7 @@ export function EditarTarefa() {
               <Form.Control
                 as="textarea"
                 rows={3}
+                maxLength={500}
                 placeholder="Digite a descrição da tarefa"
                 name="descricao"
                 value={descricao}
