@@ -16,7 +16,7 @@ export function Sprints() {
     const [sprints, setSprints] = useState([]);
     const [mostrarModal, setMostrarModal] = useState(false);
     const [sprintSelecionado, setSprintSelecionado] = useState(null);
-    const [listaOriginal, setListaOriginal] = useState([])
+    const [ , setListaOriginal] = useState([])
     const [listaDeNomes, setListaDeNomes] = useState([]);
     const [nome, setNome] = useState("");
     const [projetos, setProjetos] = useState([]);
@@ -79,6 +79,7 @@ export function Sprints() {
     useEffect(() => {
         carregarSprints();
         carregarProjetos();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const formatarData = (data) => new Date(data).toLocaleDateString("pt-BR");
