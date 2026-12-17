@@ -197,6 +197,8 @@ export function NovaTarefa() {
                 <Form.Label>Sprint</Form.Label>
                 <Form.Control
                   as="select"
+                  minLength={3}
+                  maxLength={100}
                   name="sprintId"
                   value={sprintId}
                   onChange={(e) => setSprintId(e.target.value)}
@@ -216,6 +218,7 @@ export function NovaTarefa() {
               <Form.Control
                 as="textarea"
                 rows={3}
+                maxLength={500}
                 placeholder="Digite a descrição da tarefa"
                 name="descricao"
                 value={descricao}

@@ -73,6 +73,8 @@ export function EditarHistoria() {
                                 type="text"
                                 placeholder="Digite o nome da história"
                                 name="nome"
+                                maxLength={100}
+                                minLength={3}
                                 value={nome}
                                 onChange={(e) => setNome(e.target.value)}
                                 required
@@ -85,6 +87,7 @@ export function EditarHistoria() {
                                 type="text"
                                 placeholder="Digite a descrição da história"
                                 name="descricao"
+                                maxLength={500}
                                 value={descricao}
                                 onChange={(e) => setDescricao(e.target.value)}
                                 required
