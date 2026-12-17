@@ -50,6 +50,7 @@ function Login() {
             <Form.Group controlId="formEmail" className="mb-3">
                 <Form.Control
                     type="email"
+                    className={style.input}
                     name="email"
                     placeholder="Email"
                     value={email}
@@ -60,6 +61,7 @@ function Login() {
             <Form.Group controlId="formSenha" className="mb-3">
                 <Form.Control
                     type="password"
+                    className={style.input}
                     name="senha"
                     placeholder="Senha"
                     value={senha}
