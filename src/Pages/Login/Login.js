@@ -51,6 +51,7 @@ function Login() {
                 <Form.Control
                     type="email"
                     className={style.input}
+                    maxLength={200}
                     name="email"
                     placeholder="Email"
                     value={email}
@@ -63,6 +64,8 @@ function Login() {
                     type="password"
                     className={style.input}
                     name="senha"
+                    maxLength={100}
+                    minLength={3}
                     placeholder="Senha"
                     value={senha}
                     onChange={(e) => setSenha(e.target.value)}
