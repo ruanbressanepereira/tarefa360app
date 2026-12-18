@@ -48,7 +48,7 @@
     align-items: center;
     gap: 8px;
 
-    padding: 8px 24px;
+    padding: 8px 40px;
     border-radius: 6px;
     background-color: #f08830;
 
@@ -58,20 +58,40 @@
 }
 
 .campo_busca {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    position: relative;
     width: 250px;
-    margin-bottom: 35px;
+    margin-top: 40px;
+
+    & .botao_limpar {
+        position: absolute;
+        right: 0.6rem;
+        margin-top: -25px;
+        display: flex;
+        align-items: center;
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        color: #9a9a9a;
+        font-size: 1rem;
+    }
 }
 
 .cabecalho_acoes {
     display: flex;
     align-items: center;
     gap: 12px;
+
+    & .filtro_sprints{
+        width: 120px;
+    }
+
+    & .filtro_historia{
+        width: 120px;
+    }
 }
 
-.coluna3x3{
+.coluna3x3 {
     width: 45%;
     border-bottom-width: 1px;
 }

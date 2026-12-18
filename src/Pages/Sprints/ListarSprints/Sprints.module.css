@@ -6,13 +6,11 @@
 
 }
 
-
 .tabela {
     margin-top: 30px;
     display: table;
     table-layout: auto;
     width: 100%;
-    
 }
 
 
@@ -49,54 +47,79 @@
     align-items: center;
     gap: 8px;
 
-    padding: 8px 24px;
+    padding: 8px 40px;
     border-radius: 6px;
     background-color: #f08830;
 
     color: #ffffff;
     text-decoration: none;
     white-space: nowrap;
+
+
 }
 
 
 .campo_busca {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    position: relative;
     width: 250px;
     margin-top: 40px;
+
+
+    & .botao_limpar {
+        position: absolute;
+        right: 0.6rem;
+        margin-top: -25px;
+        display: flex;
+        align-items: center;
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        color: #9a9a9a;
+        font-size: 1rem;
+    }
 }
 
 .cabecalho_acoes {
     display: flex;
     align-items: center;
     gap: 12px;
+    margin-bottom: 70px;
+
+    & .filtro_projeto {
+        width: 120px;
+    }
 }
 
-.colunanome{
+
+.colunanome {
     width: 50%;
     border-bottom-width: 1px;
-    
+
 }
-.colunainicio{
+
+.colunainicio {
     width: 15%;
     border-bottom-width: 1px;
-    
+
 }
-.colunafim{
+
+.colunafim {
     width: 10%;
     text-align: right;
     border-bottom-width: 1px;
-    
+
 }
-.colunafim2{
+
+.colunafim2 {
     width: 10%;
     border-bottom-width: 1px;
-    
+
 }
-.colunaacoes{
+
+.colunaacoes {
     width: 30%;
     border-bottom-width: 1px;
     text-align: right;
-    
+
 }

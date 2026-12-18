@@ -7,6 +7,7 @@ import ProjetoAPI from "../../../Services/ProjetoAPI";
 import style from "./NovaHistoria.module.css";
 import { useNavigate } from "react-router-dom";
 import { IoMdSave } from "react-icons/io";
+import { MdClose } from "react-icons/md"
 
 function NovaHistoria() {
     const [nome, setNome] = useState("");
@@ -54,18 +55,30 @@ function NovaHistoria() {
                     <Form onSubmit={handleSubmit} className={style.form}>
                         <Form.Group controlId="formNome" className="mb-3">
                             <Form.Label>Nome</Form.Label>
-                            <Form.Control
-                                type="text"
-                                placeholder="Criar pagina de usuários"
-                                name="nome"
-                                maxLength={100}
-                                minLength={3}
-                                value={nome}
-                                onChange={(e) => (setNome(e.target.value))}
-                                required
-                            />
+                            <div className={style.campo_icone}>
+                                <Form.Control
+                                    type="text"
+                                    placeholder="Criar pagina de usuários"
+                                    name="nome"
+                                    maxLength={100}
+                                    minLength={3}
+                                    value={nome}
+                                    onChange={(e) => (setNome(e.target.value))}
+                                    required
+                                />
+                                {nome && (
+                                    <button
+                                        type="button"
+                                        className={style.botao_limpar}
+                                        onClick={() => setNome("")}
+                                        aria-label="Limpar nome"
+                                    >
+                                        <MdClose />
+                                    </button>
+                                )}
+                            </div>
                         </Form.Group>
-                        
+
                         <Form.Group controlId="formProjetoId" className="mb-3">
                             <Form.Label>Projetos</Form.Label>
                             <Form.Control
@@ -81,15 +94,28 @@ function NovaHistoria() {
 
                         <Form.Group controlId="formDescricao" className="mb-3">
                             <Form.Label>Descrição</Form.Label>
-                            <Form.Control
-                                type="text"
-                                placeholder="Criar pagina de usuários, incluindo login, lista de usuários, perfis, etc."
-                                name="descricao"
-                                maxLength={500}
-                                value={descricao}
-                                onChange={(e) => (setDescricao(e.target.value))}
-                                required
-                            />
+                            <div className={style.campo_icone}>
+                                <Form.Control
+                                    type="text"
+                                    placeholder="Criar pagina de usuários, incluindo login, lista de usuários, perfis, etc."
+                                    name="descricao"
+                                    maxLength={500}
+                                    value={descricao}
+                                    onChange={(e) => (setDescricao(e.target.value))}
+                                    required
+                                />
+
+                                {descricao && (
+                                    <button
+                                        type="button"
+                                        className={style.botao_limpar}
+                                        onClick={() => setDescricao("")}
+                                        aria-label="Limpar nome"
+                                    >
+                                        <MdClose />
+                                    </button>
+                                )}
+                            </div>
                         </Form.Group>
 
                         <Button variant="primary" type="sumbit" disabled={!validarFormulario()}>

@@ -19,9 +19,9 @@ export function SideBar({ children }) {
                 </div>
 
                 <div className={style.sidebar_corpo}>
-                    <SideBarItem texto="Usuarios" link="/usuarios" logo={<LuUsers />} />
+                    <SideBarItem texto="Usuários" link="/usuarios" logo={<LuUsers />} />
                     <SideBarItem texto="Projetos" link="/projetos" logo={<MdOutlineInbox />} />
-                    <SideBarItem texto="Historias" link="/historias" logo={<PiChartBarHorizontal />} />
+                    <SideBarItem texto="Histórias" link="/historias" logo={<PiChartBarHorizontal />} />
                     <SideBarItem texto="Tarefas" link="/tarefas" logo={<LuFileCheck />} />
                     <SideBarItem texto="Sprints" link="/sprints" logo={<FaArrowsRotate />} />
                 </div>

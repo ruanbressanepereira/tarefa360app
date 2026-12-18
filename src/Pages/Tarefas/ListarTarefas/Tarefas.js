@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { SideBar } from "../../../Components/SideBar/SideBar";
 import { TopBar } from "../../../Components/TopBar/TopBar";
 import style from "./Tarefas.module.css";
-import { MdEdit, MdDelete } from "react-icons/md";
+import { MdEdit, MdDelete, MdClose } from "react-icons/md";
 import { useEffect, useState } from "react";
 import TarefaAPI from "../../../Services/TarefaAPI";
 import HistoriaAPI from "../../../Services/HistoriaAPI";
@@ -129,7 +129,7 @@ export function Tarefas() {
                   handleFiltrar(tarefaSprint, historiaId);
                 }}
               >
-                <option value="">Historia</option>
+                <option value="">História</option>
                 {historias.map((p) => (
                   <option key={p.id} value={p.id}>{p.nome}</option>
                 ))}
@@ -148,6 +148,17 @@ export function Tarefas() {
                 value={busca}
                 onChange={(e) => setBusca(e.target.value)}
               />
+
+              {busca && (
+                <button
+                  type="button"
+                  className={style.botao_limpar}
+                  onClick={() => setBusca("")}
+                  aria-label="Limpar busca"
+                >
+                  <MdClose />
+                </button>
+              )}
             </Form.Group>
 
           </Form>
@@ -157,7 +168,7 @@ export function Tarefas() {
               <thead className={style.tabela_cabecalho}>
                 <tr>
                   <th className={style.coluna3x3}>Nome</th>
-                  <th className={style.coluna3x3}>Responsavel</th>
+                  <th className={style.coluna3x3}>Responsável</th>
                   <th className={style.coluna3x3}>Ações</th>
                 </tr>
               </thead>
