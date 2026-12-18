@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { SideBar } from "../../../Components/SideBar/SideBar";
 import { TopBar } from "../../../Components/TopBar/TopBar";
 import style from "./Tarefas.module.css";
-import { MdEdit, MdDelete } from "react-icons/md";
+import { MdEdit, MdDelete, MdClose } from "react-icons/md";
 import { useEffect, useState } from "react";
 import TarefaAPI from "../../../Services/TarefaAPI";
 import HistoriaAPI from "../../../Services/HistoriaAPI";
@@ -148,6 +148,17 @@ export function Tarefas() {
                 value={busca}
                 onChange={(e) => setBusca(e.target.value)}
               />
+
+              {busca && (
+                <button
+                  type="button"
+                  className={style.botao_limpar}
+                  onClick={() => setBusca("")}
+                  aria-label="Limpar busca"
+                >
+                  <MdClose />
+                </button>
+              )}
             </Form.Group>
 
           </Form>

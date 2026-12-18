@@ -10,3 +10,24 @@
     grid-template-columns: 1fr 1fr;
     gap: 16px;
 }
+
+.campo_icone {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 750px;
+}
+
+
+.botao_limpar {
+    position: absolute;
+    right: 0.6rem;
+    display: flex;
+    align-items: center;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: #9a9a9a;
+    font-size: 1rem;
+}

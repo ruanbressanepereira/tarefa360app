@@ -10,13 +10,14 @@ import ProjetoAPI from "../../../Services/ProjetoAPI";
 import Modal from "react-bootstrap/Modal";
 import Button from "react-bootstrap/Button";
 import { Form } from "react-bootstrap";
+import { MdClose } from "react-icons/md";
 
 
 export function Sprints() {
     const [sprints, setSprints] = useState([]);
     const [mostrarModal, setMostrarModal] = useState(false);
     const [sprintSelecionado, setSprintSelecionado] = useState(null);
-    const [ , setListaOriginal] = useState([])
+    const [, setListaOriginal] = useState([])
     const [listaDeNomes, setListaDeNomes] = useState([]);
     const [nome, setNome] = useState("");
     const [projetos, setProjetos] = useState([]);
@@ -97,14 +98,25 @@ export function Sprints() {
                         <div className={style.bloco_titulo}>
                             <h3>Sprints</h3>
 
-                            <Form className={style.campo_busca}>
-                                <Form.Group>
+                            <Form >
+                                <Form.Group className={style.campo_busca}>
                                     <Form.Control
                                         type="text"
                                         placeholder="Nome da sprint"
                                         value={nome}
                                         onChange={(e) => handleBuscarPorNome(e.target.value)}
                                     />
+
+                                    {nome && (
+                                        <button
+                                            type="button"
+                                            className={style.botao_limpar}
+                                            onClick={() => handleBuscarPorNome("")}
+                                            aria-label="Limpar nome"
+                                        >
+                                            <MdClose />
+                                        </button>
+                                    )}
                                 </Form.Group>
                             </Form>
                         </div>
@@ -114,7 +126,7 @@ export function Sprints() {
                                 value={projetoFiltro}
                                 onChange={(e) => setProjetoFiltro(e.target.value)}
                             >
-                                <option value="">Projeto</option>
+                                <option value="">Projetos</option>
                                 {projetos.map((p) => (
                                     <option key={p.id} value={p.id}>{p.nome}</option>
                                 ))}

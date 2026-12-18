@@ -7,6 +7,7 @@ import UsuarioAPI from '../../../Services/UsuarioAPI';
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import { BsCloudCheckFill } from "react-icons/bs";
+import { MdClose } from "react-icons/md"
 
 export function EditarUsuario() {
     const location = useLocation();
@@ -23,9 +24,9 @@ export function EditarUsuario() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         if (isFormValid()) {
-            try{
-            await UsuarioAPI.atualizarAsync(id, nome, email, tipoUsuario, senha);
-            navigate('/usuarios')
+            try {
+                await UsuarioAPI.atualizarAsync(id, nome, email, tipoUsuario, senha);
+                navigate('/usuarios')
             }
             catch {
                 alert("Um erro ocorreu ao atualizar o usuário(a senha está correta?)");
@@ -75,61 +76,102 @@ export function EditarUsuario() {
                         <div className={style.pagina_coluna1}>
                             <Form.Group controlId="formNome" className="mb-3">
                                 <Form.Label>Nome</Form.Label>
-                                <Form.Control
-                                    type="text"
-                                    placeholder="Digite seu nome"
-                                    name="nome"
-                                    minLength={3}
-                                    maxLength={100}
-                                    value={nome}
-                                    onChange={(e) => setNome(e.target.value)}
-                                    required
-                                />
+                                <div className={style.campo_icone}>
+                                    <Form.Control
+                                        type="text"
+                                        placeholder="Digite seu nome"
+                                        name="nome"
+                                        minLength={3}
+                                        maxLength={100}
+                                        value={nome}
+                                        onChange={(e) => setNome(e.target.value)}
+                                        required
+                                    />
+
+                                    {nome && (
+                                        <button
+                                            type="button"
+                                            className={style.botao_limpar}
+                                            onClick={() => setNome("")}
+                                            aria-label="Limpar nome"
+                                        >
+                                            <MdClose />
+                                        </button>
+                                    )}
+                                </div>
                             </Form.Group>
 
                             <Form.Group controlId="formEmail" className="mb-3">
                                 <Form.Label>Email</Form.Label>
-                                <Form.Control
-                                    type="email"
-                                    placeholder="Digite seu email"
-                                    name="email"
-                                    maxLength={200}
-                                    value={email}
-                                    onChange={(e) => setEmail(e.target.value)}
-                                    required
-                                />
+                                <div className={style.campo_icone}>
+
+                                    <Form.Control
+                                        type="email"
+                                        placeholder="Digite seu email"
+                                        name="email"
+                                        maxLength={200}
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
+                                        required
+                                    />
+
+                                    {email && (
+                                        <button
+                                            type="button"
+                                            className={style.botao_limpar}
+                                            onClick={() => setEmail("")}
+                                            aria-label="Limpar nome"
+                                        >
+                                            <MdClose />
+                                        </button>
+                                    )}
+                                </div>
                             </Form.Group>
                         </div>
 
                         <div className={style.pagina_coluna2}>
                             <Form.Group controlId="formSenha" className="mb-3">
                                 <Form.Label>Senha</Form.Label>
-                                <Form.Control
-                                    type="password"
-                                    placeholder="******"
-                                    name="senha"
-                                    maxLength={100}
-                                    minLength={3}
-                                    value={senha}
-                                    onChange={(e) => setSenha(e.target.value)}
-                                    required
-                                />
+                                <div className={style.campo_icone}>
+                                    <Form.Control
+                                        type="password"
+                                        placeholder="******"
+                                        name="senha"
+                                        maxLength={100}
+                                        minLength={3}
+                                        value={senha}
+                                        onChange={(e) => setSenha(e.target.value)}
+                                        required
+                                    />
+                                    {senha && (
+                                        <button
+                                            type="button"
+                                            className={style.botao_limpar}
+                                            onClick={() => setSenha("")}
+                                            aria-label="Limpar nome"
+                                        >
+                                            <MdClose />
+                                        </button>
+                                    )}
+                                </div>
                             </Form.Group>
 
 
                             <Form.Group controlId="formTipoUsuario" className="mb-3">
                                 <Form.Label>Tipo de Usuario</Form.Label>
-                                <Form.Control
-                                    as="select"
-                                    name="tipoUsuario"
-                                    value={tipoUsuario}
-                                    onChange={(e) => setTipoUsuario(e.target.value)}
-                                    required
-                                >
-                                    {tiposUsuarios.map((tipo) => (
-                                        <option key={tipo.id} value={tipo.id}>{tipo.nome}</option>
-                                    ))}
-                                </Form.Control>
+                                <div className={style.campo_tipoDeUsuario}>
+                                    <Form.Control
+                                        as="select"
+                                        name="tipoUsuario"
+                                        value={tipoUsuario}
+                                        onChange={(e) => setTipoUsuario(e.target.value)}
+                                        required
+                                    >
+                                        {tiposUsuarios.map((tipo) => (
+                                            <option key={tipo.id} value={tipo.id}>{tipo.nome}</option>
+                                        ))}
+                                    </Form.Control>
+                                </div>
                             </Form.Group>
 
                         </div>

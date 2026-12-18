@@ -11,6 +11,7 @@ import UsuarioAPI from "../../../Services/UsuarioAPI";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import { IoMdSave } from "react-icons/io";
+import { MdClose } from "react-icons/md";
 
 export function NovaTarefa() {
   const [nome, setNome] = useState("");
@@ -147,14 +148,27 @@ export function NovaTarefa() {
           <Form onSubmit={handleSubmit}>
             <Form.Group controlId="formNome" className="mb-3">
               <Form.Label>Nome</Form.Label>
-              <Form.Control
-                type="text"
-                placeholder="Digite o nome da tarefa"
-                name="nome"
-                value={nome}
-                onChange={(e) => setNome(e.target.value)}
-                required
-              />
+              <div className={style.campo_icone}>
+                <Form.Control
+                  type="text"
+                  placeholder="Digite o nome da tarefa"
+                  name="nome"
+                  value={nome}
+                  onChange={(e) => setNome(e.target.value)}
+                  required
+                />
+
+                {nome && (
+                  <button
+                    type="button"
+                    className={style.botao_limpar}
+                    onClick={() => setNome("")}
+                    aria-label="Limpar nome"
+                  >
+                    <MdClose />
+                  </button>
+                )}
+              </div>
             </Form.Group>
 
             <Form.Group controlId="formProjeto" className="mb-3">
@@ -213,18 +227,33 @@ export function NovaTarefa() {
                 </Form.Control>
               </Form.Group>
             </div>
+
             <Form.Group controlId="formDescricao" className="mb-3">
               <Form.Label>Descrição</Form.Label>
-              <Form.Control
-                as="textarea"
-                rows={3}
-                maxLength={500}
-                placeholder="Digite a descrição da tarefa"
-                name="descricao"
-                value={descricao}
-                onChange={(e) => setDescricao(e.target.value)}
-              />
+              <div className={style.campo_icone}>
+                <Form.Control
+                  as="textarea"
+                  rows={3}
+                  maxLength={500}
+                  placeholder="Digite a descrição da tarefa"
+                  name="descricao"
+                  value={descricao}
+                  onChange={(e) => setDescricao(e.target.value)}
+                />
+
+                {descricao && (
+                  <button
+                    type="button"
+                    className={style.botao_limpar}
+                    onClick={() => setDescricao("")}
+                    aria-label="Limpar nome"
+                  >
+                    <MdClose />
+                  </button>
+                )}
+              </div>
             </Form.Group>
+
             <div className={style.pagina_coluna2}>
               <Form.Group controlId="formTipoUsuario" className="mb-3">
                 <Form.Label>Tipo da tarefa</Form.Label>
@@ -243,6 +272,7 @@ export function NovaTarefa() {
                   ))}
                 </Form.Control>
               </Form.Group>
+
               <Form.Group controlId="formUsuario" className="mb-3">
                 <Form.Label>Usuario</Form.Label>
                 <Form.Control
@@ -261,6 +291,7 @@ export function NovaTarefa() {
                 </Form.Control>
               </Form.Group>
             </div>
+            
             <Form.Group controlId="formConcluida" className={"mb-3"}>
               <Form.Check
                 type="switch"

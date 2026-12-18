@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { SideBar } from "../../../Components/SideBar/SideBar";
 import { TopBar } from "../../../Components/TopBar/TopBar";
 import style from "./Usuarios.module.css";
-import { MdEdit, MdDelete } from "react-icons/md";
+import { MdEdit, MdDelete, MdClose } from "react-icons/md";
 import { useEffect, useState } from "react";
 import UsuarioAPI from "../../../Services/UsuarioAPI";
 import Modal from "react-bootstrap/Modal";
@@ -73,6 +73,17 @@ export function Usuarios() {
                 value={busca}
                 onChange={(e) => setBusca(e.target.value)}
               />
+
+              {busca && (
+                <button
+                  type="button"
+                  className={style.botao_limpar}
+                  onClick={() => setBusca("")}
+                  aria-label="Limpar nome"
+                >
+                  <MdClose />
+                </button>
+              )}
             </Form.Group>
           </Form>
           <div className={style.tabela}>
@@ -133,6 +144,6 @@ export function Usuarios() {
           </Modal>
         </div>
       </TopBar>
-    </SideBar>
+    </SideBar >
   );
 }
