@@ -101,7 +101,7 @@ function Historia() {
             <TopBar>
                 <div className={style.pagina_conteudo}>
                     <div className={style.pagina_cabecalho}>
-                        <h3>Historias</h3>
+                        <h3>Histórias</h3>
 
                         <div className={style.cabecalho_acoes}>
                             <Form.Select className={style.filtro_projeto}

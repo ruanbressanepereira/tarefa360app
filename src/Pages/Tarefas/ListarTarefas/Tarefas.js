@@ -129,7 +129,7 @@ export function Tarefas() {
                   handleFiltrar(tarefaSprint, historiaId);
                 }}
               >
-                <option value="">Historia</option>
+                <option value="">História</option>
                 {historias.map((p) => (
                   <option key={p.id} value={p.id}>{p.nome}</option>
                 ))}
@@ -168,7 +168,7 @@ export function Tarefas() {
               <thead className={style.tabela_cabecalho}>
                 <tr>
                   <th className={style.coluna3x3}>Nome</th>
-                  <th className={style.coluna3x3}>Responsavel</th>
+                  <th className={style.coluna3x3}>Responsável</th>
                   <th className={style.coluna3x3}>Ações</th>
                 </tr>
               </thead>

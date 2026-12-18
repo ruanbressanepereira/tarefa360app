@@ -46,8 +46,8 @@
     & .botao_novo {
         text-decoration: none;
         color: #ffffff;
-        padding: 10px 20px;
-        border-radius: 10px;
+        padding: 10px 40px;
+        border-radius: 6px;
         background-color: #f08830;
     }
 }

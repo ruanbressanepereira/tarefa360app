@@ -42,7 +42,7 @@
         align-items: center;
         gap: 8px;
 
-        padding: 8px 24px;
+        padding: 8px 40px;
         border-radius: 6px;
         background-color: #f08830;
 
@@ -81,4 +81,8 @@
     display: flex;
     align-items: center;
     gap: 12px;
+
+    & .filtro_projeto{
+        width: 120px;
+    }
 }

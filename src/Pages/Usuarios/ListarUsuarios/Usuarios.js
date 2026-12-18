@@ -91,7 +91,7 @@ export function Usuarios() {
               <thead className={style.tabela_cabecalho}>
                 <tr>
                   <th className={style.coluna3x3}>Nome</th>
-                  <th className={style.coluna3x3}>Email</th>
+                  <th className={style.coluna3x3}>E-mail</th>
                   <th className={style.coluna3x3}>Ações</th>
                 </tr>
               </thead>
