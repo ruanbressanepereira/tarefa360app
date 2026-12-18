@@ -27,7 +27,9 @@ export function Home() {
 
     return <div>
         <div className={style.pagina_conteudo}>
-            <Button className={style.botao} variant="warning" type="button" onClick={() => { handleNavegarAPaginaLogin() }}>Entrar</Button>
+            <div>
+            <button className={style.botao} variant="warning" onClick={() => { handleNavegarAPaginaLogin() }}>Entrar</button>
+            </div>
         </div>
         <img src={centroEsquerdo} className={style.centroEsquerdo} />
         <img src={inferiorDireito} className={style.inferiorDireito} />
