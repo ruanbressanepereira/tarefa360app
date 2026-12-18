@@ -18,11 +18,13 @@ import { EditarProjeto } from './Pages/Projetos/EditarProjeto/EditarProjeto';
 import Historia from './Pages/Historias/ListarHistorias/Historia';
 import NovaHistoria from './Pages/Historias/NovaHistoria/NovaHistoria';
 import { EditarHistoria } from './Pages/Historias/EditarHistoria/EditarHistoria';
+import Esqueciasenha from './Pages/Esqueciasenha/Esqueciasenha';
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path='/Login/Esqueciasenha' element={<Esqueciasenha />} />
         <Route path='/Login' element={<Login />} />
         <Route path='/' element={<Home />} />
         <Route path='/usuarios' element={<RouteLogin><Usuarios /></RouteLogin>} />

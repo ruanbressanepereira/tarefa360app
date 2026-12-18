@@ -1,17 +1,22 @@
 .pagina_conteudo{
-    width: 100%;
-    height: 100%;
+    width: 100dvw;
+    height: 100dvh;
 
     padding: 10px;
+
+    place-content: center;
+    background-color: aliceblue;
 }
 
 .botao {
-    position: relative;
-    
+    position:absolute;
+    left: 40dvw;
     width: 20dvw;
 
-    left:37.5dvw;
-    top: 50dvh;
+    background-color: #f08830;
+    color: white;
+    height: 5dvh;
+    border: 0px none;
 }
 
 .centroEsquerdo
