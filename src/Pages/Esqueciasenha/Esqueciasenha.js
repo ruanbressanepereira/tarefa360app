@@ -21,7 +21,7 @@ function Esqueciasenha() {
             if (senhaRecuperada)
             {
                 const usuario = await UsuarioAPI.obterPorEmail(email);
-                const response = await UsuarioAPI.alterarSenhaAsync(usuario.id, novaSenha, senhaRecuperada);
+                await UsuarioAPI.alterarSenhaAsync(usuario.id, novaSenha, senhaRecuperada);
                 alert("Senha alterada com sucesso");
                 navigate("/Login");
                 return;
