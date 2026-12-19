@@ -23,11 +23,12 @@ const ProjetoAPI = {
         }
     },
 
-    async criarAsync(nome, descricao) {
+    async criarAsync(nome, descricao, usuarioId) {
         try {
             const projetoCriar = {
                 Nome: nome,
-                Descricao: descricao
+                Descricao: descricao,
+                UsuarioId: usuarioId
             }
             const response = await HTTPClient.post(`/Projeto/Criar`, projetoCriar)
             return response.data

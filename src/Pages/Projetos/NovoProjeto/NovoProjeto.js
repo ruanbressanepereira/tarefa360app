@@ -18,9 +18,10 @@ export function NovoProjeto() {
         e.preventDefault();
 
         if (!isFormValid()) return;
+        const usuarioId = await JSON.parse(localStorage.getItem("Usuario")).id
 
         try {
-            await ProjetoAPI.criarAsync(nome.trim(), descricao.trim());
+            await ProjetoAPI.criarAsync(nome.trim(), descricao.trim(), usuarioId);
             navigate("/projetos");
         } catch (error) {
             console.error("Erro ao criar projeto:", error);
