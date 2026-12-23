@@ -106,8 +106,18 @@ const UsuarioAPI = {
             console.error("Erro ao restaurar usuário:", error)
             throw error
         }
+    },
+    async obterPorEmail(email)
+    {
+        try {
+            const response = await HTTPClient.put(`/Usuario/obterporemail`, email)
+            return response.data
+        }
+        catch (error) {
+            console.error("Erro ao obter usuário:", error)
+            throw error
+        }
     }
-
 
 }
 

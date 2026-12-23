@@ -9,6 +9,12 @@ const LoginAPI = {
         }
         const response = await HTTPClient.post("/login", Itens);
         return response.data;
+    },
+
+    async RecuperarSenha(email)
+    {
+        const response = await HTTPClient.post("/login/esqueciasenha", email);
+        return response.data;
     }
 }
 

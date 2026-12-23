@@ -5,8 +5,8 @@
     top: 0;
     bottom: 0;
 
-    width: 80%;
-    height: 10vh;
+    width: 80dvw;
+    height: 10dvh;
 
     display: flex;
     justify-content: flex-end;

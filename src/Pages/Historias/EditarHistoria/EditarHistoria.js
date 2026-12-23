@@ -8,6 +8,7 @@ import Button from "react-bootstrap/Button";
 import { BsCloudCheckFill } from "react-icons/bs";
 import ProjetoAPI from "../../../Services/ProjetoAPI";
 import HistoriaAPI from "../../../Services/HistoriaAPI";
+import { MdClose } from "react-icons/md"
 
 export function EditarHistoria() {
     const location = useLocation();
@@ -58,7 +59,7 @@ export function EditarHistoria() {
         }
     }, [id]);
 
-    const isFormValid = () => { return nome && descricao && projetoId !== null && projetoId !== undefined && (Number)(estado) > 0};
+    const isFormValid = () => { return nome && descricao && projetoId !== null && projetoId !== undefined && (Number)(estado) > 0 };
 
     return (
         <SideBar>
@@ -69,47 +70,75 @@ export function EditarHistoria() {
                     <Form onSubmit={handleSubmit}>
                         <Form.Group controlId="formNome" className="mb-3">
                             <Form.Label>Nome</Form.Label>
-                            <Form.Control
-                                type="text"
-                                placeholder="Digite o nome da história"
-                                name="nome"
-                                value={nome}
-                                onChange={(e) => setNome(e.target.value)}
-                                required
-                            />
+                            <div className={style.campo_icone}>
+                                <Form.Control
+                                    type="text"
+                                    placeholder="Digite o nome da história"
+                                    name="nome"
+                                    maxLength={100}
+                                    minLength={3}
+                                    value={nome}
+                                    onChange={(e) => setNome(e.target.value)}
+                                    required
+                                />
+                                {nome && (
+                                    <button
+                                        type="button"
+                                        className={style.botao_limpar}
+                                        onClick={() => setNome("")}
+                                        aria-label="Limpar nome"
+                                    >
+                                        <MdClose />
+                                    </button>
+                                )}
+                            </div>
                         </Form.Group>
 
                         <Form.Group controlId="formDescricao" className="mb-3">
                             <Form.Label>Descrição</Form.Label>
-                            <Form.Control
-                                type="text"
-                                placeholder="Digite a descrição da história"
-                                name="descricao"
-                                value={descricao}
-                                onChange={(e) => setDescricao(e.target.value)}
-                                required
-                            />
+                            <div className={style.campo_icone}>
+                                <Form.Control
+                                    type="text"
+                                    placeholder="Digite a descrição da história"
+                                    name="descricao"
+                                    maxLength={500}
+                                    value={descricao}
+                                    onChange={(e) => setDescricao(e.target.value)}
+                                    required
+                                />
+
+                                {descricao && (
+                                    <button
+                                        type="button"
+                                        className={style.botao_limpar}
+                                        onClick={() => setDescricao("")}
+                                        aria-label="Limpar nome"
+                                    >
+                                        <MdClose />
+                                    </button>
+                                )}
+                            </div>
                         </Form.Group>
 
                         <Form.Group controlId="formProjetoId" className="mb-3">
                             <Form.Label>Projeto</Form.Label>
                             <Form.Control
-                            as="select"
-                            name="projetoId"
-                            value={projetoId}
-                            onChange={(e) => setProjetoId(e.target.value)}
-                            required>
+                                as="select"
+                                name="projetoId"
+                                value={projetoId}
+                                onChange={(e) => setProjetoId(e.target.value)}
+                                required>
                                 {projetos.map((projeto) => (<option value={projeto.id}>{projeto.nome}</option>))}
                             </Form.Control>
                         </Form.Group>
 
                         <Form.Group controlId="formEstado" className="mb-3">
                             <Form.Control
-                            as="select"
-                            name="estado"
-                            value={estado}
-                            onChange={(e) => setEstado(e.target.value)}
-                            required>
+                                as="select"
+                                name="estado"
+                                value={estado}
+                                onChange={(e) => setEstado(e.target.value)}
+                                required>
                                 {estadosValidos.map((estados) => (<option value={estados.estado}>{estados.nome}</option>))}
                             </Form.Control>
                         </Form.Group>

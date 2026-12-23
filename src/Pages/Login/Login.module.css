@@ -12,7 +12,10 @@
     place-items: center;
 
     & .input {
+        margin-top: 5dvh;
+        width: 20dvw;
         border: none;
+        padding: 0px;
         background-color: transparent;
         border-bottom: 1px gray solid;
         border-radius: 0;
@@ -42,8 +45,33 @@
 }
 
 .logo {
-    left: 41dvw;
+    left: 39dvw;
     top: -15dvh;
     position: relative;
-    height: 7.5dvh;
+    width: 20dvw;
+}
+
+.botao
+{
+    margin-top: 4dvh;
+    background-color: #f08830;
+    color: white;
+    width: 20dvw;
+    height: 5dvh;
+    border: 0px none;
+}
+
+.esqueciasenha
+{
+    position: relative;
+    top: 4dvh;
+    left: 4.75dvw;
+    color: #f08830;
+    box-sizing: content-box;
+
+    text-decoration: none;
+    & .esqueciasenha :hover
+    {
+        color: #f08830;
+    }
 }

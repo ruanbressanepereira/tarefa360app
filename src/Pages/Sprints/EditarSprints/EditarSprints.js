@@ -8,6 +8,7 @@ import ProjetoAPI from "../../../Services/ProjetoAPI";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import { BsCloudCheckFill } from "react-icons/bs";
+import { MdClose } from "react-icons/md";
 
 export function EditarSprints() {
     const location = useLocation();
@@ -50,7 +51,7 @@ export function EditarSprints() {
 
         if (id) {
             buscarDadosSprint();
-            
+
         }
     }, [id]);;
 
@@ -73,14 +74,28 @@ export function EditarSprints() {
                     <Form onSubmit={handleSubmit}>
                         <Form.Group controlId="formNome" className="mb-3">
                             <Form.Label>Nome</Form.Label>
-                            <Form.Control
-                                type="text"
-                                placeholder="Digite o novo nome da sprint"
-                                name="nome"
-                                value={nome}
-                                onChange={(e) => setNome(e.target.value)}
-                                required
-                            />
+                            <div className={style.campo_icone}>
+                                <Form.Control
+                                    type="text"
+                                    placeholder="Digite o novo nome da sprint"
+                                    name="nome"
+                                    maxLength={100}
+                                    minLength={3}
+                                    value={nome}
+                                    onChange={(e) => setNome(e.target.value)}
+                                    required
+                                />
+                                {nome && (
+                                    <button
+                                        type="button"
+                                        className={style.botao_limpar}
+                                        onClick={() => setNome("")}
+                                        aria-label="Limpar nome"
+                                    >
+                                        <MdClose />
+                                    </button>
+                                )}
+                            </div>
                         </Form.Group>
 
                         <Form.Group controlId="formProjetoId" className="mb-3">

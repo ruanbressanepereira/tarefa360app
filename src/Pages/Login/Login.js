@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import Form from "react-bootstrap/Form";
 import style from "./Login.module.css"
-import Button from "react-bootstrap/esm/Button";
 import LoginAPI from "../../Services/LoginAPI";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import LogoAzul from "../../Assets/LogoAzul.png"
 import centroEsquerdo from "../../Assets/centroEsquerdo.png";
 import inferiorDireito from "../../Assets/inferiorDireito.png";
@@ -46,13 +45,14 @@ function Login() {
 
     return <>
         <Form className={style.pagina_conteudo} onSubmit={handleSubmit}>
-            <img src={LogoAzul} className={style.logo} />
+            <img src={LogoAzul} className={style.logo} alt="LogoAzul"/>
             <Form.Group controlId="formEmail" className="mb-3">
                 <Form.Control
                     type="email"
                     className={style.input}
+                    maxLength={200}
                     name="email"
-                    placeholder="Email"
+                    placeholder="e-mail"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required />
@@ -63,20 +63,25 @@ function Login() {
                     type="password"
                     className={style.input}
                     name="senha"
-                    placeholder="Senha"
+                    maxLength={100}
+                    minLength={3}
+                    placeholder="senha"
                     value={senha}
                     onChange={(e) => setSenha(e.target.value)}
                     required />
             </Form.Group>
 
             <div>
-                <Button type="submit" variant="warning" disabled={!validacao()}>Enviar</Button>
+                <button type="submit" disabled={!validacao()} className={style.botao}>Entrar</button>
+            </div>
+            <div>
+            <Link to="esqueciasenha" className={style.esqueciasenha}>esqueci minha senha</Link>
             </div>
         </Form>
 
-        <img src={centroEsquerdo} className={style.centroEsquerdo} />
-        <img src={inferiorDireito} className={style.inferiorDireito} />
-        <img src={superiorDireito} className={style.superiorDireito} />
+        <img src={centroEsquerdo} className={style.centroEsquerdo} alt="centroEsquerdo"/>
+        <img src={inferiorDireito} className={style.inferiorDireito} alt="inferiorDireito"/>
+        <img src={superiorDireito} className={style.superiorDireito} alt="superiorDireito"/>
         
     </>
 }
