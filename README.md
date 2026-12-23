@@ -4,5 +4,5 @@ Ainda há erros, mas preferi manter da maneira que ficou quando tivemos que sair
 
 # Usando o programa
 Primeiro, você irá precisar ter o .NET (preferencialmente o 6) e o Node.js instalados 
-Após isso, você irá ter que também usar o git clone no [outro repositório] (https://github.com/ruanbressanepereira/tarefa360api)
+Após isso, você irá ter que também usar o git clone no [outro repositório](https://github.com/ruanbressanepereira/tarefa360api)
 Você irá precisar deixar a API e o APP rodando ao mesmo tempo para funcionarem.
