@@ -1,20 +1,8 @@
-# Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+# Introdução
+Esta foi uma parte de um projeto em grupo, feito por mim e dois colegas na Itera360.
+Ainda há erros, mas preferi manter da maneira que ficou quando tivemos que sair(alguns como não ter limite de caracteres em nomes/descrições, neste caso, isto é algo que NUNCA deve ser mantido em produção real, mas aqui não é um projeto para produção)
 
-# Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
-
-# Build and Test
-TODO: Describe and show how to build your code and run the tests. 
-
-# Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
-
-If you want to learn more about creating good readme files then refer the following [guidelines](https://docs.microsoft.com/en-us/azure/devops/repos/git/create-a-readme?view=azure-devops). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
+# Usando o programa
+Primeiro, você irá precisar ter o .NET (preferencialmente o 6) e o Node.js instalados 
+Após isso, você irá ter que também usar o git clone no outro repositório(o de API)
+Você irá precisar deixar a API e o APP rodando ao mesmo tempo para funcionarem.
